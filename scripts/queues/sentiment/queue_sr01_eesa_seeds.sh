@@ -27,8 +27,25 @@ wait_other_queue() {
   say "STOP: queue_sr01_seeds_rest.sh not finished after 30 h"; exit 1
 }
 
+# GPU rest: 1 h once 20 h of GPU work have passed since the last rest. The clock starts with the
+# ArSarcasm-v2 SR01 seeds queue (its "queue start" line), which runs straight into this one.
+REST=results/sentiment/queue_sr01_eesa_seeds.last_rest     # epoch seconds of the last rest (or of the chain's start)
+if [ ! -f "$REST" ]; then
+  start=$(grep "SR01 seeds 43/44 for Qwen3, Fanar, Falcon-H1: queue start" results/sentiment/queue_sr01.log | head -1 | sed -n 's/^\[\([^]]*\)\].*/\1/p')
+  date -d "${start:-now}" +%s > "$REST"
+fi
+rest_if_due() {
+  local last now
+  last=$(cat "$REST"); now=$(date +%s)
+  if [ $((now - last)) -ge 72000 ]; then
+    say "GPU rest: 1 h (20 h since $(date -d @"$last" '+%F %T'))"; sleep 3600
+    date +%s > "$REST"; say "GPU rest over"
+  fi
+}
+
 # Wait (up to 60 min) while another process holds the GPU.
 gpu_free() {
+  rest_if_due
   sleep 30
   for i in $(seq 1 12); do
     free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)
