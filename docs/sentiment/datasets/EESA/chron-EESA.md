@@ -385,3 +385,48 @@ Same measures as the SG01-EASA table. Quality rows from `src.sentiment.measure_q
 - **Aya repeats phrasing most:** Self-BLEU 0.434, the highest EESA set.
 - **More dialectal than EESA, almost no English:** dialectness 0.84–0.91 (EESA 0.61), MSA share under 1%; CMI 0.6–6.7 against 22.6, and 94% of Aya's texts have no switch.
 - **Random examples give slightly cleaner sets:** the judge confirms more of their NEU comments (46–57% against 34–44%), Qwen3 repeats less (1.5% against 4.2%; MTLD 121 against 92) and copies no dev text. Otherwise the two sets look alike: one topic (1.3–1.9 of 19), 32–67% mention dislikes, CMI 0.9–7.3, Aya repeats phrasing (Self-BLEU 0.387).
+
+
+## Retrieval (SR14-EASA) nearest train comments as few-shot examples
+**Setup (D-039):** no text is generated. For every EESA dev and test comment (the query), the k most similar EESA train comments are looked up and shown to the LLM with their labels as few-shot examples.
+- Pool: the 2,463 EESA train comments only (NEG 24.1% / NEU 31.6% / POS 44.3%). Dev and test comments are queries, never examples; no dev or test comment has an exact copy in train.
+- Retrievers: **OpenAI** text-embedding-3-large (3,072 dimensions, through OpenRouter; the one exception to the zero-cost rule), **E5** multilingual-e5-large (1,024 dimensions, local), **BM25** (word overlap, no model; tokens = word runs, Latin lower-cased, no Arabic normalisation). Embedding retrievers use cosine similarity.
+- k = 4 / 8 / 16; the examples are the first k of one list of 16 per query, most similar shown last. Built by `python -m src.sentiment.retrieval` (`data/processed/sentiment/retrieval/eesa/`, log `retrieval_log.json`).
+- FAISS and numpy search return the same examples: identical for OpenAI; for E5 they differ only on exact score ties (same example set for 99.5% of dev and 100% of test queries).
+- Classification results (SR14-EASA) are in `docs/sentiment/chron-EESA.md`.
+
+**What the retrieved examples look like** (`python -m src.sentiment.retrieval_stats`, `results/quality/sentiment/sr14_eesa_retrieval_stats.json`; no model. Same label = mean share of a query's examples that carry the query's gold label. Label vote = accuracy of a majority vote over the example labels, with no LLM. Gold labels of dev and test are used for these numbers only; they chose nothing.)
+
+| Retriever | Split | Same label, k = 4 / 8 / 16 | Label vote, k = 4 / 8 / 16 | No example of the gold class, k = 4 / 8 / 16 | Train comments used, k = 4 / 8 / 16 |
+|---|---|---|---|---|---|
+| OpenAI | dev | 78.4% / 76.8% / 74.6% | 82.89 / 84.35 / 84.11 | 4.2% / 2.2% / 0.5% | 57.5% / 76.3% / 89.0% |
+| OpenAI | test | 77.9% / 75.9% / 73.9% | 82.27 / 83.99 / 82.64 | 5.3% / 2.1% / 0.5% | 56.9% / 76.3% / 88.9% |
+| E5 | dev | 76.2% / 73.1% / 71.2% | 82.52 / 81.30 / 80.44 | 4.5% / 1.3% / 0.1% | 54.9% / 70.9% / 83.0% |
+| E5 | test | 75.3% / 73.2% / 71.0% | 79.83 / 81.66 / 81.42 | 5.3% / 1.8% / 0.6% | 55.3% / 71.0% / 83.8% |
+| BM25 | dev | 64.3% / 62.7% / 60.7% | 70.54 / 72.13 / 72.13 | 8.7% / 2.3% / 0.5% | 62.3% / 83.9% / 95.1% |
+| BM25 | test | 65.3% / 62.8% / 60.0% | 71.27 / 72.98 / 74.08 | 7.1% / 2.4% / 0.5% | 63.5% / 83.9% / 94.8% |
+
+**Same label per gold class** (test, k = 4 / 16) and class mix of the shown examples (test, k = 16; train pool NEG 24.1% / NEU 31.6% / POS 44.3%)
+
+| Retriever | NEG queries | NEU queries | POS queries | Examples shown: NEG / NEU / POS |
+|---|---|---|---|---|
+| OpenAI | 70.4% / 64.6% | 66.8% / 60.1% | 89.9% / 88.7% | 21.0% / 27.8% / 51.2% |
+| E5 | 66.2% / 63.5% | 62.8% / 54.5% | 89.2% / 86.8% | 21.8% / 26.4% / 51.8% |
+| BM25 | 59.4% / 52.6% | 57.7% / 51.0% | 74.0% / 70.5% | 24.8% / 29.0% / 46.2% |
+
+**Overlap between retrievers** (mean Jaccard of the two example sets per query, test, k = 16): OpenAI and E5 0.21, OpenAI and BM25 0.14, E5 and BM25 0.11.
+
+**What the numbers say:**
+- **The embedding retrievers find same-label comments:** 71–78% of the examples carry the query's gold label with OpenAI and E5, 60–65% with BM25. A random train comment would match about 35% of the time (from the class shares).
+- **The nearest examples are the cleanest:** the same-label share falls by 4–5 points from k = 4 to k = 16 for every retriever.
+- **NEU and NEG queries get the most mixed examples:** 60–70% same label with OpenAI against 89–90% for POS. With E5 at k = 16 only 54.5% of a NEU query's examples are NEU.
+- **The examples lean to POS:** 51–52% of the examples the embedding retrievers show are POS (train 44.3%), and NEU is under-shown (26–28% against 31.6%). BM25 stays close to the train mix.
+- **A label vote with no LLM is already strong with embeddings:** 82.3–84.0 test accuracy with OpenAI, 79.8–81.7 with E5, 71.3–74.1 with BM25. The zero-shot LLMs reach 76.60 on average.
+- **The LLM adds little to the OpenAI examples and much to the BM25 ones:** the 5 LLMs reach 85.45 (OpenAI), 85.04 (E5) and 84.42 (BM25) on average. That is about 1.5–3 points above the OpenAI label vote and 10–13 above the BM25 vote. Fanar with OpenAI examples (83.13) is only 0.5 above the vote at its k (82.64).
+- **The three retrievers show mostly different examples:** Jaccard 0.11–0.21, yet the LLM scores are within about 1 point. Which train comments are shown matters less than that some similar labelled comments are shown.
+- **Most of train is used:** at k = 16, 83–95% of the 2,463 train comments are an example for at least one query; at k = 4, 55–64%.
+- **At k = 4 some queries have no example of their class:** 5.3% (OpenAI, E5) and 7.1% (BM25) of the test queries; at k = 16 under 1%.
+
+**Takeaway: the retrieved examples are label-informative (71–78% same label with embeddings, 60–65% with BM25; chance about 35%), most for POS and least for NEU, and they over-show POS. A plain vote over the example labels gives 82–84 test accuracy with OpenAI embeddings, so much of the SR14 gain over zero-shot can come from the example labels themselves. With BM25 the vote is about 10 points lower and the LLMs still score about the same, so the LLMs do more than copy the majority label.**
+
+Limits: the label vote and the same-label shares use dev and test gold labels (analysis only). The comparison of the LLM means with the vote mixes k values (each LLM uses its dev-chosen k). Dialectness, MTLD, topics and the other quality rows do not apply: the examples are real EESA train comments (first row of the tables above).

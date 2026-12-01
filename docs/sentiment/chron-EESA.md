@@ -617,6 +617,7 @@ Full rows: `docs/sentiment/tables/sentiment_summary_EESA.csv` (runs SR00-EnPromp
 - **NEU stays the hard class** (68.0–83.0 F1); Aya and Fanar still under-predict NEU (163 and 148 against 258 gold).
 - **FAISS search gives the same result as numpy search for E5:** the same k is chosen for every LLM, and test predictions differ in at most 1 of 818 comments (mean 85.04 both).
 - **Dev agrees with test** (chosen-k dev and test within 2.4 points).
+- **A vote over the example labels, with no LLM, is already strong with embeddings:** 82.3–84.0 test accuracy with OpenAI, 79.8–81.7 with E5, 71.3–74.1 with BM25 (k = 4 / 8 / 16; `python -m src.sentiment.retrieval_stats`). The LLMs are 1.5–3 points above the OpenAI vote and 10–13 above the BM25 vote on average, so part of the gain over zero-shot can come from the example labels alone, but the LLMs do more than copy the majority label. Details of the retrieved examples: `docs/sentiment/datasets/EESA/chron-EESA.md` (Retrieval (SR14-EASA)).
 
 **Takeaway: with retrieved train examples and no training the LLMs reach 81.7–88.4 test micro F1 (mean 84.4–85.5 by retriever), 8–9 points above zero-shot and 2.4–3.5 below the trained LLMs. Jais-2 with OpenAI embeddings is the best (88.39). The retriever matters little; OpenAI embeddings are slightly ahead of E5 and BM25.**
 
