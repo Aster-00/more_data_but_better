@@ -1559,6 +1559,136 @@ Per-class F1 (mean over seeds):
 | SR13-camelbert_mix_aya | 77.6 | 78.9 | 71.5 | 77.1 | 45.9 | 62.4 |
 | SR13-camelbert_mix_fanar | 77.4 | 78.8 | 71.7 | 77.6 | 46.3 | 62.5 |
 
+## SR14-EESA: RAG few-shot, no training (D-039): the 5 roster LLMs (4-bit) score EESA with the k most similar EESA train comments shown as labelled examples (prompt rag_fewshot_cls_en_v1, answer-word log-probability as SR00-EnPrompt; src/sentiment/rag_few_shot.py). Retrievers: openai (text-embedding-3-large), bm25, e5 (multilingual-e5-large, numpy search) and e5faiss (same embeddings, FAISS search). Dev scored for k = 4, 8, 16; test scored once, only for the k with the highest dev micro F1 (ties: higher dev macro F1, then smaller k), so the other k have no test row. Deterministic, one run each. Member = <LLM>_<retriever>_k<K>.
+
+| ID | Seeds | Dev F1 | Dev P | Dev R | Dev acc | Dev F1-PN | Dev F1 per seed | Test F1 | Test acc | Test F1-PN | Best epoch | Min/seed | Result folder |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SR14-EESA-jais2_openai_k8 | 1 | **87.90** | 87.75 | 88.16 | 88.63 | 89.91 | 87.90 | **88.10** | 88.39 | 90.64 | None | 11 | `sr14_eesa_openai_numpy_jais2_k8` |
+| SR14-EESA-qwen3_openai_k16 | 1 | **87.87** | 87.77 | 88.15 | 88.39 | 89.95 | 87.87 | **86.48** | 87.16 | 89.05 | None | 22 | `sr14_eesa_openai_numpy_qwen3_k16` |
+| SR14-EESA-jais2_openai_k16 | 1 | **87.56** | 87.41 | 87.76 | 88.02 | 89.41 | 87.56 | – | – | – | None | 20 | `sr14_eesa_openai_numpy_jais2_k16` |
+| SR14-EESA-jais2_e5_k4 | 1 | **87.26** | 86.79 | 87.93 | 87.78 | 88.96 | 87.26 | **87.59** | 87.78 | 89.91 | None | 8 | `sr14_eesa_e5_numpy_jais2_k4` |
+| SR14-EESA-jais2_e5faiss_k4 | 1 | **87.26** | 86.79 | 87.93 | 87.78 | 88.96 | 87.26 | **87.47** | 87.65 | 89.84 | None | 8 | `sr14_eesa_e5_faiss_jais2_k4` |
+| SR14-EESA-jais2_bm25_k16 | 1 | **87.24** | 87.03 | 87.48 | 87.90 | 89.40 | 87.24 | **87.38** | 87.53 | 89.91 | None | 33 | `sr14_eesa_bm25_jais2_k16` |
+| SR14-EESA-jais2_e5_k16 | 1 | **87.22** | 86.96 | 87.65 | 87.41 | 89.11 | 87.22 | – | – | – | None | 12 | `sr14_eesa_e5_numpy_jais2_k16` |
+| SR14-EESA-jais2_e5faiss_k16 | 1 | **87.22** | 86.96 | 87.65 | 87.41 | 89.11 | 87.22 | – | – | – | None | 11 | `sr14_eesa_e5_faiss_jais2_k16` |
+| SR14-EESA-jais2_e5_k8 | 1 | **87.08** | 86.67 | 87.65 | 87.65 | 89.01 | 87.08 | – | – | – | None | 6 | `sr14_eesa_e5_numpy_jais2_k8` |
+| SR14-EESA-jais2_e5faiss_k8 | 1 | **87.08** | 86.67 | 87.65 | 87.65 | 89.01 | 87.08 | – | – | – | None | 6 | `sr14_eesa_e5_faiss_jais2_k8` |
+| SR14-EESA-jais2_bm25_k8 | 1 | **87.01** | 86.68 | 87.49 | 87.53 | 89.30 | 87.01 | – | – | – | None | 6 | `sr14_eesa_bm25_jais2_k8` |
+| SR14-EESA-jais2_openai_k4 | 1 | **86.86** | 86.53 | 87.27 | 87.41 | 88.52 | 86.86 | – | – | – | None | 4 | `sr14_eesa_openai_numpy_jais2_k4` |
+| SR14-EESA-jais2_bm25_k4 | 1 | **86.45** | 86.10 | 86.94 | 87.16 | 88.41 | 86.45 | – | – | – | None | 4 | `sr14_eesa_bm25_jais2_k4` |
+| SR14-EESA-qwen3_openai_k8 | 1 | **86.42** | 86.38 | 86.64 | 87.04 | 88.41 | 86.42 | – | – | – | None | 7 | `sr14_eesa_openai_numpy_qwen3_k8` |
+| SR14-EESA-qwen3_e5_k8 | 1 | **86.11** | 86.17 | 86.53 | 86.55 | 87.81 | 86.11 | **85.69** | 86.19 | 88.13 | None | 14 | `sr14_eesa_e5_numpy_qwen3_k8` |
+| SR14-EESA-qwen3_e5faiss_k8 | 1 | **86.11** | 86.17 | 86.53 | 86.55 | 87.81 | 86.11 | **85.69** | 86.19 | 88.13 | None | 14 | `sr14_eesa_e5_faiss_qwen3_k8` |
+| SR14-EESA-aya_bm25_k16 | 1 | **85.67** | 87.06 | 86.36 | 86.80 | 89.46 | 85.67 | **84.53** | 85.57 | 89.07 | None | 22 | `sr14_eesa_bm25_aya_k16` |
+| SR14-EESA-qwen3_openai_k4 | 1 | **85.30** | 85.03 | 85.70 | 85.94 | 87.27 | 85.30 | – | – | – | None | 5 | `sr14_eesa_openai_numpy_qwen3_k4` |
+| SR14-EESA-qwen3_e5_k4 | 1 | **85.29** | 85.21 | 85.80 | 85.57 | 87.36 | 85.29 | – | – | – | None | 5 | `sr14_eesa_e5_numpy_qwen3_k4` |
+| SR14-EESA-qwen3_e5faiss_k4 | 1 | **85.29** | 85.21 | 85.80 | 85.57 | 87.36 | 85.29 | – | – | – | None | 5 | `sr14_eesa_e5_faiss_qwen3_k4` |
+| SR14-EESA-qwen3_e5faiss_k16 | 1 | **85.24** | 85.60 | 85.44 | 85.82 | 87.29 | 85.24 | – | – | – | None | 12 | `sr14_eesa_e5_faiss_qwen3_k16` |
+| SR14-EESA-qwen3_e5_k16 | 1 | **85.12** | 85.48 | 85.31 | 85.70 | 87.22 | 85.12 | – | – | – | None | 12 | `sr14_eesa_e5_numpy_qwen3_k16` |
+| SR14-EESA-aya_e5_k16 | 1 | **84.43** | 85.44 | 85.20 | 85.45 | 88.47 | 84.43 | **82.89** | 84.11 | 88.61 | None | 24 | `sr14_eesa_e5_numpy_aya_k16` |
+| SR14-EESA-aya_e5faiss_k16 | 1 | **84.43** | 85.44 | 85.20 | 85.45 | 88.47 | 84.43 | **83.03** | 84.23 | 88.66 | None | 23 | `sr14_eesa_e5_faiss_aya_k16` |
+| SR14-EESA-falcon_h1_openai_k4 | 1 | **84.41** | 84.54 | 85.40 | 85.33 | 87.68 | 84.41 | **82.84** | 83.86 | 86.70 | None | 14 | `sr14_eesa_openai_numpy_falcon_h1_k4` |
+| SR14-EESA-qwen3_bm25_k16 | 1 | **84.11** | 84.39 | 84.16 | 85.09 | 86.05 | 84.11 | **84.53** | 85.21 | 87.33 | None | 22 | `sr14_eesa_bm25_qwen3_k16` |
+| SR14-EESA-falcon_h1_openai_k8 | 1 | **83.67** | 83.98 | 85.03 | 84.72 | 87.27 | 83.67 | – | – | – | None | 10 | `sr14_eesa_openai_numpy_falcon_h1_k8` |
+| SR14-EESA-falcon_h1_bm25_k4 | 1 | **83.32** | 83.67 | 84.64 | 84.35 | 86.88 | 83.32 | **81.38** | 82.15 | 86.12 | None | 13 | `sr14_eesa_bm25_falcon_h1_k4` |
+| SR14-EESA-aya_openai_k16 | 1 | **83.32** | 85.34 | 84.28 | 84.72 | 88.29 | 83.32 | **83.36** | 84.72 | 89.17 | None | 22 | `sr14_eesa_openai_numpy_aya_k16` |
+| SR14-EESA-falcon_h1_e5_k16 | 1 | **83.22** | 83.63 | 84.55 | 84.23 | 87.28 | 83.22 | **83.46** | 84.35 | 87.30 | None | 36 | `sr14_eesa_e5_numpy_falcon_h1_k16` |
+| SR14-EESA-qwen3_bm25_k8 | 1 | **83.15** | 83.21 | 83.41 | 83.86 | 85.63 | 83.15 | – | – | – | None | 7 | `sr14_eesa_bm25_qwen3_k8` |
+| SR14-EESA-falcon_h1_e5faiss_k16 | 1 | **83.09** | 83.52 | 84.42 | 84.11 | 87.21 | 83.09 | **83.46** | 84.35 | 87.30 | None | 36 | `sr14_eesa_e5_faiss_falcon_h1_k16` |
+| SR14-EESA-falcon_h1_bm25_k8 | 1 | **82.92** | 82.97 | 84.27 | 83.86 | 86.85 | 82.92 | – | – | – | None | 10 | `sr14_eesa_bm25_falcon_h1_k8` |
+| SR14-EESA-falcon_h1_e5_k8 | 1 | **82.87** | 82.97 | 84.23 | 83.86 | 86.57 | 82.87 | – | – | – | None | 10 | `sr14_eesa_e5_numpy_falcon_h1_k8` |
+| SR14-EESA-falcon_h1_e5faiss_k8 | 1 | **82.87** | 82.97 | 84.23 | 83.86 | 86.57 | 82.87 | – | – | – | None | 10 | `sr14_eesa_e5_faiss_falcon_h1_k8` |
+| SR14-EESA-falcon_h1_e5_k4 | 1 | **82.40** | 82.76 | 83.77 | 83.50 | 86.56 | 82.40 | – | – | – | None | 7 | `sr14_eesa_e5_numpy_falcon_h1_k4` |
+| SR14-EESA-falcon_h1_e5faiss_k4 | 1 | **82.40** | 82.76 | 83.77 | 83.50 | 86.56 | 82.40 | – | – | – | None | 7 | `sr14_eesa_e5_faiss_falcon_h1_k4` |
+| SR14-EESA-falcon_h1_openai_k16 | 1 | **82.24** | 82.77 | 83.73 | 83.50 | 86.02 | 82.24 | – | – | – | None | 16 | `sr14_eesa_openai_numpy_falcon_h1_k16` |
+| SR14-EESA-aya_e5_k8 | 1 | **81.95** | 84.55 | 82.87 | 83.50 | 87.61 | 81.95 | – | – | – | None | 7 | `sr14_eesa_e5_numpy_aya_k8` |
+| SR14-EESA-aya_e5faiss_k8 | 1 | **81.95** | 84.55 | 82.87 | 83.50 | 87.61 | 81.95 | – | – | – | None | 7 | `sr14_eesa_e5_faiss_aya_k8` |
+| SR14-EESA-aya_bm25_k8 | 1 | **81.87** | 84.70 | 82.78 | 83.37 | 87.71 | 81.87 | – | – | – | None | 7 | `sr14_eesa_bm25_aya_k8` |
+| SR14-EESA-qwen3_bm25_k4 | 1 | **81.72** | 81.65 | 82.00 | 82.64 | 84.14 | 81.72 | – | – | – | None | 5 | `sr14_eesa_bm25_qwen3_k4` |
+| SR14-EESA-falcon_h1_bm25_k16 | 1 | **81.37** | 82.83 | 83.00 | 83.01 | 86.34 | 81.37 | – | – | – | None | 16 | `sr14_eesa_bm25_falcon_h1_k16` |
+| SR14-EESA-fanar_openai_k16 | 1 | **80.92** | 84.35 | 81.85 | 82.89 | 87.32 | 80.92 | **81.72** | 83.13 | 88.60 | None | 26 | `sr14_eesa_openai_numpy_fanar_k16` |
+| SR14-EESA-aya_e5_k4 | 1 | **80.56** | 83.97 | 81.56 | 82.40 | 87.17 | 80.56 | – | – | – | None | 5 | `sr14_eesa_e5_numpy_aya_k4` |
+| SR14-EESA-aya_e5faiss_k4 | 1 | **80.56** | 83.97 | 81.56 | 82.40 | 87.17 | 80.56 | – | – | – | None | 5 | `sr14_eesa_e5_faiss_aya_k4` |
+| SR14-EESA-aya_bm25_k4 | 1 | **80.11** | 84.82 | 81.31 | 82.15 | 87.33 | 80.11 | – | – | – | None | 5 | `sr14_eesa_bm25_aya_k4` |
+| SR14-EESA-fanar_openai_k8 | 1 | **80.04** | 83.86 | 80.65 | 81.91 | 86.31 | 80.04 | – | – | – | None | 8 | `sr14_eesa_openai_numpy_fanar_k8` |
+| SR14-EESA-aya_openai_k8 | 1 | **79.66** | 84.30 | 80.84 | 81.78 | 86.49 | 79.66 | – | – | – | None | 7 | `sr14_eesa_openai_numpy_aya_k8` |
+| SR14-EESA-fanar_e5_k16 | 1 | **78.22** | 82.02 | 79.48 | 80.44 | 85.50 | 78.22 | **81.35** | 82.76 | 88.21 | None | 28 | `sr14_eesa_e5_numpy_fanar_k16` |
+| SR14-EESA-fanar_e5faiss_k16 | 1 | **78.22** | 82.02 | 79.48 | 80.44 | 85.50 | 78.22 | **81.35** | 82.76 | 88.21 | None | 28 | `sr14_eesa_e5_faiss_fanar_k16` |
+| SR14-EESA-fanar_bm25_k16 | 1 | **77.92** | 82.13 | 78.89 | 80.32 | 85.14 | 77.92 | **80.04** | 81.66 | 87.22 | None | 27 | `sr14_eesa_bm25_fanar_k16` |
+| SR14-EESA-aya_openai_k4 | 1 | **77.39** | 83.42 | 78.75 | 79.95 | 85.75 | 77.39 | – | – | – | None | 5 | `sr14_eesa_openai_numpy_aya_k4` |
+| SR14-EESA-fanar_bm25_k8 | 1 | **77.22** | 82.33 | 78.11 | 79.58 | 84.99 | 77.22 | – | – | – | None | 8 | `sr14_eesa_bm25_fanar_k8` |
+| SR14-EESA-fanar_e5_k8 | 1 | **75.96** | 80.90 | 77.40 | 78.73 | 84.34 | 75.96 | – | – | – | None | 9 | `sr14_eesa_e5_numpy_fanar_k8` |
+| SR14-EESA-fanar_e5faiss_k8 | 1 | **75.96** | 80.90 | 77.40 | 78.73 | 84.34 | 75.96 | – | – | – | None | 8 | `sr14_eesa_e5_faiss_fanar_k8` |
+| SR14-EESA-fanar_openai_k4 | 1 | **75.30** | 81.47 | 76.16 | 78.00 | 83.92 | 75.30 | – | – | – | None | 6 | `sr14_eesa_openai_numpy_fanar_k4` |
+| SR14-EESA-fanar_e5_k4 | 1 | **73.83** | 79.84 | 75.30 | 76.89 | 83.20 | 73.83 | – | – | – | None | 6 | `sr14_eesa_e5_numpy_fanar_k4` |
+| SR14-EESA-fanar_e5faiss_k4 | 1 | **73.66** | 79.75 | 75.18 | 76.77 | 83.15 | 73.66 | – | – | – | None | 6 | `sr14_eesa_e5_faiss_fanar_k4` |
+| SR14-EESA-fanar_bm25_k4 | 1 | **72.84** | 79.99 | 74.44 | 76.04 | 82.68 | 72.84 | – | – | – | None | 6 | `sr14_eesa_bm25_fanar_k4` |
+
+Per-class F1 (mean over seeds):
+
+| ID | Dev NEG | Dev NEU | Dev POS | Test NEG | Test NEU | Test POS |
+|---|---|---|---|---|---|---|
+| SR14-EESA-jais2_openai_k8 | 87.0 | 83.9 | 92.8 | 89.8 | 83.0 | 91.5 |
+| SR14-EESA-qwen3_openai_k16 | 87.3 | 83.7 | 92.6 | 85.7 | 81.3 | 92.4 |
+| SR14-EESA-jais2_openai_k16 | 87.4 | 83.9 | 91.4 | – | – | – |
+| SR14-EESA-jais2_e5_k4 | 86.5 | 83.8 | 91.5 | 89.3 | 83.0 | 90.5 |
+| SR14-EESA-jais2_e5faiss_k4 | 86.5 | 83.8 | 91.5 | 89.3 | 82.7 | 90.4 |
+| SR14-EESA-jais2_bm25_k16 | 86.5 | 82.9 | 92.3 | 89.4 | 82.3 | 90.4 |
+| SR14-EESA-jais2_e5_k16 | 88.2 | 83.4 | 90.0 | – | – | – |
+| SR14-EESA-jais2_e5faiss_k16 | 88.2 | 83.4 | 90.0 | – | – | – |
+| SR14-EESA-jais2_e5_k8 | 86.5 | 83.2 | 91.5 | – | – | – |
+| SR14-EESA-jais2_e5faiss_k8 | 86.5 | 83.2 | 91.5 | – | – | – |
+| SR14-EESA-jais2_bm25_k8 | 87.4 | 82.4 | 91.2 | – | – | – |
+| SR14-EESA-jais2_openai_k4 | 85.9 | 83.5 | 91.1 | – | – | – |
+| SR14-EESA-jais2_bm25_k4 | 85.2 | 82.5 | 91.6 | – | – | – |
+| SR14-EESA-qwen3_openai_k8 | 85.2 | 82.4 | 91.6 | – | – | – |
+| SR14-EESA-qwen3_e5_k8 | 85.2 | 82.7 | 90.4 | 85.4 | 80.8 | 90.8 |
+| SR14-EESA-qwen3_e5faiss_k8 | 85.2 | 82.7 | 90.4 | 85.4 | 80.8 | 90.8 |
+| SR14-EESA-aya_bm25_k16 | 87.4 | 78.1 | 91.6 | 88.3 | 75.5 | 89.9 |
+| SR14-EESA-qwen3_openai_k4 | 84.1 | 81.4 | 90.5 | – | – | – |
+| SR14-EESA-qwen3_e5_k4 | 85.6 | 81.2 | 89.1 | – | – | – |
+| SR14-EESA-qwen3_e5faiss_k4 | 85.6 | 81.2 | 89.1 | – | – | – |
+| SR14-EESA-qwen3_e5faiss_k16 | 83.9 | 81.1 | 90.7 | – | – | – |
+| SR14-EESA-qwen3_e5_k16 | 83.9 | 80.9 | 90.6 | – | – | – |
+| SR14-EESA-aya_e5_k16 | 86.9 | 76.3 | 90.0 | 88.5 | 71.5 | 88.7 |
+| SR14-EESA-aya_e5faiss_k16 | 86.9 | 76.3 | 90.0 | 88.5 | 71.8 | 88.8 |
+| SR14-EESA-falcon_h1_openai_k4 | 85.0 | 77.9 | 90.4 | 84.8 | 75.1 | 88.6 |
+| SR14-EESA-qwen3_bm25_k16 | 80.9 | 80.2 | 91.2 | 83.7 | 78.9 | 90.9 |
+| SR14-EESA-falcon_h1_openai_k8 | 84.1 | 76.5 | 90.4 | – | – | – |
+| SR14-EESA-falcon_h1_bm25_k4 | 83.9 | 76.2 | 89.9 | 85.5 | 71.9 | 86.8 |
+| SR14-EESA-aya_openai_k16 | 86.6 | 73.4 | 90.0 | 89.0 | 71.7 | 89.3 |
+| SR14-EESA-falcon_h1_e5_k16 | 85.1 | 75.1 | 89.4 | 85.8 | 75.8 | 88.8 |
+| SR14-EESA-qwen3_bm25_k8 | 81.6 | 78.2 | 89.6 | – | – | – |
+| SR14-EESA-falcon_h1_e5faiss_k16 | 85.1 | 74.8 | 89.3 | 85.8 | 75.8 | 88.8 |
+| SR14-EESA-falcon_h1_bm25_k8 | 84.4 | 75.1 | 89.3 | – | – | – |
+| SR14-EESA-falcon_h1_e5_k8 | 83.6 | 75.5 | 89.5 | – | – | – |
+| SR14-EESA-falcon_h1_e5faiss_k8 | 83.6 | 75.5 | 89.5 | – | – | – |
+| SR14-EESA-falcon_h1_e5_k4 | 83.9 | 74.1 | 89.2 | – | – | – |
+| SR14-EESA-falcon_h1_e5faiss_k4 | 83.9 | 74.1 | 89.2 | – | – | – |
+| SR14-EESA-falcon_h1_openai_k16 | 81.8 | 74.7 | 90.2 | – | – | – |
+| SR14-EESA-aya_e5_k8 | 86.5 | 70.6 | 88.7 | – | – | – |
+| SR14-EESA-aya_e5faiss_k8 | 86.5 | 70.6 | 88.7 | – | – | – |
+| SR14-EESA-aya_bm25_k8 | 87.2 | 70.2 | 88.3 | – | – | – |
+| SR14-EESA-qwen3_bm25_k4 | 79.3 | 76.9 | 89.0 | – | – | – |
+| SR14-EESA-falcon_h1_bm25_k16 | 82.6 | 71.4 | 90.1 | – | – | – |
+| SR14-EESA-fanar_openai_k16 | 85.7 | 68.1 | 88.9 | 90.1 | 68.0 | 87.1 |
+| SR14-EESA-aya_e5_k4 | 86.4 | 67.3 | 87.9 | – | – | – |
+| SR14-EESA-aya_e5faiss_k4 | 86.4 | 67.3 | 87.9 | – | – | – |
+| SR14-EESA-aya_bm25_k4 | 87.2 | 65.6 | 87.5 | – | – | – |
+| SR14-EESA-fanar_openai_k8 | 85.2 | 67.5 | 87.5 | – | – | – |
+| SR14-EESA-aya_openai_k8 | 85.5 | 66.0 | 87.5 | – | – | – |
+| SR14-EESA-fanar_e5_k16 | 84.3 | 63.7 | 86.7 | 89.4 | 67.6 | 87.0 |
+| SR14-EESA-fanar_e5faiss_k16 | 84.3 | 63.7 | 86.7 | 89.4 | 67.6 | 87.0 |
+| SR14-EESA-fanar_bm25_k16 | 83.3 | 63.5 | 87.0 | 88.1 | 65.7 | 86.4 |
+| SR14-EESA-aya_openai_k4 | 85.7 | 60.7 | 85.8 | – | – | – |
+| SR14-EESA-fanar_bm25_k8 | 84.4 | 61.7 | 85.5 | – | – | – |
+| SR14-EESA-fanar_e5_k8 | 83.0 | 59.2 | 85.6 | – | – | – |
+| SR14-EESA-fanar_e5faiss_k8 | 83.0 | 59.2 | 85.6 | – | – | – |
+| SR14-EESA-fanar_openai_k4 | 83.7 | 58.0 | 84.2 | – | – | – |
+| SR14-EESA-fanar_e5_k4 | 82.7 | 55.1 | 83.7 | – | – | – |
+| SR14-EESA-fanar_e5faiss_k4 | 82.7 | 54.7 | 83.6 | – | – | – |
+| SR14-EESA-fanar_bm25_k4 | 82.9 | 53.2 | 82.5 | – | – | – |
+
 ## unassigned: not in configs/sentiment/runs.json
 
 | ID | Seeds | Dev F1 | Dev P | Dev R | Dev acc | Dev F1-PN | Dev F1 per seed | Test F1 | Test acc | Test F1-PN | Best epoch | Min/seed | Result folder |

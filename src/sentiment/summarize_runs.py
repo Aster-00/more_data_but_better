@@ -82,6 +82,19 @@ def load_logs() -> dict[str, list[dict]]:
             continue
         log = json.loads((run_dir / "train_log.json").read_text(encoding="utf-8"))
         log["folder_seed"] = run_dir.name
+        # RAG few-shot runs (SR14) have one folder per split, <prefix>_k<K>_dev and <prefix>_k<K>_test:
+        # the two are one model. Test exists only for the k chosen on dev.
+        split = re.search(r"_k\d+_(dev|test)$", run_dir.name)
+        if split:
+            key = run_dir.name[:split.start(1) - 1]
+            log["total_seconds"] = log["seconds"]
+            if groups[key]:
+                first = groups[key][0]
+                first[split.group(1)] = log[split.group(1)]
+                first["total_seconds"] += log["seconds"]
+                continue
+            groups[key].append(log)
+            continue
         groups[re.sub(r"_seed\d+$", "", run_dir.name)].append(log)
     return groups
 
@@ -143,7 +156,9 @@ def score_row(labels: dict, eval_corpus: str, split: str, scores: list[dict]) ->
 
 def own_rows(labels: dict, logs: list[dict]) -> list[dict]:
     """The dev and test rows of a model on the corpus it trained on."""
-    rows = [score_row(labels, corpus_of(logs[0]["config"]["test_data"]), s, [log[s] for log in logs]) for s in SPLITS]
+    # A split no log has is left out (SR14: only the k chosen on dev has a test run).
+    rows = [score_row(labels, corpus_of(logs[0]["config"]["test_data"]), s, [log[s] for log in logs])
+            for s in SPLITS if all(s in log for log in logs)]
     for row in rows:
         row["best_epochs"] = " / ".join(str(log.get("best_epoch")) for log in logs)
         row["minutes_per_seed"] = statistics.fmean(log["total_seconds"] for log in logs) / 60
@@ -229,10 +244,12 @@ def write_markdown(registry: dict, rows: list[dict], out_dir: Path) -> None:
                   "Test F1 | Test acc | Test F1-PN | Best epoch | Min/seed | Result folder |",
                   "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for i in ids:
-            d, t = by_id[i]["dev"], by_id[i]["test"]
+            d, t = by_id[i]["dev"], by_id[i].get("test")
+            # No test row: a k that dev did not choose (SR14).
+            test = (f"**{pm(t, 'macro_f1')}** | {pm(t, 'accuracy')} | {pm(t, 'f1_pn')}" if t else "– | – | –")
             lines.append(f"| {i} | {d['seeds']} | **{pm(d, 'macro_f1')}** | {pm(d, 'macro_precision')} | "
                          f"{pm(d, 'macro_recall')} | {pm(d, 'accuracy')} | {pm(d, 'f1_pn')} | {d['seed_f1']} | "
-                         f"**{pm(t, 'macro_f1')}** | {pm(t, 'accuracy')} | {pm(t, 'f1_pn')} | {d['best_epochs']} | "
+                         f"{test} | {d['best_epochs']} | "
                          f"{d['minutes_per_seed']:.0f} | `{d['folder']}` |")
         # Per-class F1 on both splits, so class-specific failures (e.g. POS) are visible.
         lines += ["", "Per-class F1 (mean over seeds):", "",
@@ -240,9 +257,9 @@ def write_markdown(registry: dict, rows: list[dict], out_dir: Path) -> None:
                   + " | ".join(f"Test {c}" for c in SENTIMENTS) + " |",
                   "|---" * (2 * len(SENTIMENTS) + 1) + "|"]
         for i in ids:
-            d, t = by_id[i]["dev"], by_id[i]["test"]
+            d, t = by_id[i]["dev"], by_id[i].get("test")
             lines.append(f"| {i} | " + " | ".join(f1_cell(d[f'f1_{c}']) for c in SENTIMENTS) + " | "
-                         + " | ".join(f1_cell(t[f'f1_{c}']) for c in SENTIMENTS) + " |")
+                         + " | ".join(f1_cell(t[f'f1_{c}'] if t else None) for c in SENTIMENTS) + " |")
         lines.append("")
     (out_dir / "sentiment_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

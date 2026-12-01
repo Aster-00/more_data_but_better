@@ -37,7 +37,8 @@
     "SR09-EESA": "EESA real + SG04-EESA (D-038): EESA train + 2,640 generated dislike comments (1,320 NEG / 1,320 NEU; few-shot examples = the 15 EESA dev dislike comments most 8-epoch BERT runs get wrong, dev-contaminated); 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baseline SR05-EESA real only. Member = <classifier>_<generator>.",
     "SR09-random-EESA": "EESA real + SG04-random-EESA (D-038), the size-matched control for SR09-EESA: 2,640 dislike comments with random EESA train dislike comments as examples; 7 BERTs, 3 seeds, 8 epochs. Member = <classifier>_<generator>.",
     "SR00-EnPrompt": "Zero-shot, no training (Ammar 2026-11-18): the 5 roster LLMs (4-bit) score EESA dev and test with an English prompt (prompts/sentiment/zeroshot_cls_en_v1.json); prediction = answer word (negative/neutral/positive, one token each) with the highest log-probability after the chat prompt (src/sentiment/zero_shot.py). Deterministic, one run per model. No class definitions or examples.",
-    "SR00-ArPrompt": "Zero-shot, no training (Ammar 2026-11-18): as SR00-EnPrompt, but with the Arabic (MSA) prompt (prompts/sentiment/zeroshot_cls_ar_v1.json) and answer words سلبي/محايد/إيجابي. These are 2-4 tokens each and scored as summed log-probability, so longer answer words (POS in most tokenizers) are at a disadvantage."
+    "SR00-ArPrompt": "Zero-shot, no training (Ammar 2026-11-18): as SR00-EnPrompt, but with the Arabic (MSA) prompt (prompts/sentiment/zeroshot_cls_ar_v1.json) and answer words سلبي/محايد/إيجابي. These are 2-4 tokens each and scored as summed log-probability, so longer answer words (POS in most tokenizers) are at a disadvantage.",
+    "SR14-EESA": "RAG few-shot, no training (D-039): the 5 roster LLMs (4-bit) score EESA with the k most similar EESA train comments shown as labelled examples (prompt rag_fewshot_cls_en_v1, answer-word log-probability as SR00-EnPrompt; src/sentiment/rag_few_shot.py). Retrievers: openai (text-embedding-3-large), bm25, e5 (multilingual-e5-large, numpy search) and e5faiss (same embeddings, FAISS search). Dev scored for k = 4, 8, 16; test scored once, only for the k with the highest dev micro F1 (ties: higher dev macro F1, then smaller k), so the other k have no test row. Deterministic, one run each. Member = <LLM>_<retriever>_k<K>."
   },
   "run_data": {
     "SR02": {
@@ -2800,6 +2801,246 @@
     "sr00ar_eesa_falcon_h1": {
       "run": "SR00-ArPrompt",
       "model": "falcon_h1"
+    },
+    "sr14_eesa_openai_numpy_qwen3_k4": {
+      "run": "SR14-EESA",
+      "model": "qwen3_openai_k4"
+    },
+    "sr14_eesa_openai_numpy_qwen3_k8": {
+      "run": "SR14-EESA",
+      "model": "qwen3_openai_k8"
+    },
+    "sr14_eesa_openai_numpy_qwen3_k16": {
+      "run": "SR14-EESA",
+      "model": "qwen3_openai_k16"
+    },
+    "sr14_eesa_openai_numpy_aya_k4": {
+      "run": "SR14-EESA",
+      "model": "aya_openai_k4"
+    },
+    "sr14_eesa_openai_numpy_aya_k8": {
+      "run": "SR14-EESA",
+      "model": "aya_openai_k8"
+    },
+    "sr14_eesa_openai_numpy_aya_k16": {
+      "run": "SR14-EESA",
+      "model": "aya_openai_k16"
+    },
+    "sr14_eesa_openai_numpy_jais2_k4": {
+      "run": "SR14-EESA",
+      "model": "jais2_openai_k4"
+    },
+    "sr14_eesa_openai_numpy_jais2_k8": {
+      "run": "SR14-EESA",
+      "model": "jais2_openai_k8"
+    },
+    "sr14_eesa_openai_numpy_jais2_k16": {
+      "run": "SR14-EESA",
+      "model": "jais2_openai_k16"
+    },
+    "sr14_eesa_openai_numpy_fanar_k4": {
+      "run": "SR14-EESA",
+      "model": "fanar_openai_k4"
+    },
+    "sr14_eesa_openai_numpy_fanar_k8": {
+      "run": "SR14-EESA",
+      "model": "fanar_openai_k8"
+    },
+    "sr14_eesa_openai_numpy_fanar_k16": {
+      "run": "SR14-EESA",
+      "model": "fanar_openai_k16"
+    },
+    "sr14_eesa_openai_numpy_falcon_h1_k4": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_openai_k4"
+    },
+    "sr14_eesa_openai_numpy_falcon_h1_k8": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_openai_k8"
+    },
+    "sr14_eesa_openai_numpy_falcon_h1_k16": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_openai_k16"
+    },
+    "sr14_eesa_bm25_qwen3_k4": {
+      "run": "SR14-EESA",
+      "model": "qwen3_bm25_k4"
+    },
+    "sr14_eesa_bm25_qwen3_k8": {
+      "run": "SR14-EESA",
+      "model": "qwen3_bm25_k8"
+    },
+    "sr14_eesa_bm25_qwen3_k16": {
+      "run": "SR14-EESA",
+      "model": "qwen3_bm25_k16"
+    },
+    "sr14_eesa_bm25_aya_k4": {
+      "run": "SR14-EESA",
+      "model": "aya_bm25_k4"
+    },
+    "sr14_eesa_bm25_aya_k8": {
+      "run": "SR14-EESA",
+      "model": "aya_bm25_k8"
+    },
+    "sr14_eesa_bm25_aya_k16": {
+      "run": "SR14-EESA",
+      "model": "aya_bm25_k16"
+    },
+    "sr14_eesa_bm25_jais2_k4": {
+      "run": "SR14-EESA",
+      "model": "jais2_bm25_k4"
+    },
+    "sr14_eesa_bm25_jais2_k8": {
+      "run": "SR14-EESA",
+      "model": "jais2_bm25_k8"
+    },
+    "sr14_eesa_bm25_jais2_k16": {
+      "run": "SR14-EESA",
+      "model": "jais2_bm25_k16"
+    },
+    "sr14_eesa_bm25_fanar_k4": {
+      "run": "SR14-EESA",
+      "model": "fanar_bm25_k4"
+    },
+    "sr14_eesa_bm25_fanar_k8": {
+      "run": "SR14-EESA",
+      "model": "fanar_bm25_k8"
+    },
+    "sr14_eesa_bm25_fanar_k16": {
+      "run": "SR14-EESA",
+      "model": "fanar_bm25_k16"
+    },
+    "sr14_eesa_bm25_falcon_h1_k4": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_bm25_k4"
+    },
+    "sr14_eesa_bm25_falcon_h1_k8": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_bm25_k8"
+    },
+    "sr14_eesa_bm25_falcon_h1_k16": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_bm25_k16"
+    },
+    "sr14_eesa_e5_numpy_qwen3_k4": {
+      "run": "SR14-EESA",
+      "model": "qwen3_e5_k4"
+    },
+    "sr14_eesa_e5_numpy_qwen3_k8": {
+      "run": "SR14-EESA",
+      "model": "qwen3_e5_k8"
+    },
+    "sr14_eesa_e5_numpy_qwen3_k16": {
+      "run": "SR14-EESA",
+      "model": "qwen3_e5_k16"
+    },
+    "sr14_eesa_e5_numpy_aya_k4": {
+      "run": "SR14-EESA",
+      "model": "aya_e5_k4"
+    },
+    "sr14_eesa_e5_numpy_aya_k8": {
+      "run": "SR14-EESA",
+      "model": "aya_e5_k8"
+    },
+    "sr14_eesa_e5_numpy_aya_k16": {
+      "run": "SR14-EESA",
+      "model": "aya_e5_k16"
+    },
+    "sr14_eesa_e5_numpy_jais2_k4": {
+      "run": "SR14-EESA",
+      "model": "jais2_e5_k4"
+    },
+    "sr14_eesa_e5_numpy_jais2_k8": {
+      "run": "SR14-EESA",
+      "model": "jais2_e5_k8"
+    },
+    "sr14_eesa_e5_numpy_jais2_k16": {
+      "run": "SR14-EESA",
+      "model": "jais2_e5_k16"
+    },
+    "sr14_eesa_e5_numpy_fanar_k4": {
+      "run": "SR14-EESA",
+      "model": "fanar_e5_k4"
+    },
+    "sr14_eesa_e5_numpy_fanar_k8": {
+      "run": "SR14-EESA",
+      "model": "fanar_e5_k8"
+    },
+    "sr14_eesa_e5_numpy_fanar_k16": {
+      "run": "SR14-EESA",
+      "model": "fanar_e5_k16"
+    },
+    "sr14_eesa_e5_numpy_falcon_h1_k4": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_e5_k4"
+    },
+    "sr14_eesa_e5_numpy_falcon_h1_k8": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_e5_k8"
+    },
+    "sr14_eesa_e5_numpy_falcon_h1_k16": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_e5_k16"
+    },
+    "sr14_eesa_e5_faiss_qwen3_k4": {
+      "run": "SR14-EESA",
+      "model": "qwen3_e5faiss_k4"
+    },
+    "sr14_eesa_e5_faiss_qwen3_k8": {
+      "run": "SR14-EESA",
+      "model": "qwen3_e5faiss_k8"
+    },
+    "sr14_eesa_e5_faiss_qwen3_k16": {
+      "run": "SR14-EESA",
+      "model": "qwen3_e5faiss_k16"
+    },
+    "sr14_eesa_e5_faiss_aya_k4": {
+      "run": "SR14-EESA",
+      "model": "aya_e5faiss_k4"
+    },
+    "sr14_eesa_e5_faiss_aya_k8": {
+      "run": "SR14-EESA",
+      "model": "aya_e5faiss_k8"
+    },
+    "sr14_eesa_e5_faiss_aya_k16": {
+      "run": "SR14-EESA",
+      "model": "aya_e5faiss_k16"
+    },
+    "sr14_eesa_e5_faiss_jais2_k4": {
+      "run": "SR14-EESA",
+      "model": "jais2_e5faiss_k4"
+    },
+    "sr14_eesa_e5_faiss_jais2_k8": {
+      "run": "SR14-EESA",
+      "model": "jais2_e5faiss_k8"
+    },
+    "sr14_eesa_e5_faiss_jais2_k16": {
+      "run": "SR14-EESA",
+      "model": "jais2_e5faiss_k16"
+    },
+    "sr14_eesa_e5_faiss_fanar_k4": {
+      "run": "SR14-EESA",
+      "model": "fanar_e5faiss_k4"
+    },
+    "sr14_eesa_e5_faiss_fanar_k8": {
+      "run": "SR14-EESA",
+      "model": "fanar_e5faiss_k8"
+    },
+    "sr14_eesa_e5_faiss_fanar_k16": {
+      "run": "SR14-EESA",
+      "model": "fanar_e5faiss_k16"
+    },
+    "sr14_eesa_e5_faiss_falcon_h1_k4": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_e5faiss_k4"
+    },
+    "sr14_eesa_e5_faiss_falcon_h1_k8": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_e5faiss_k8"
+    },
+    "sr14_eesa_e5_faiss_falcon_h1_k16": {
+      "run": "SR14-EESA",
+      "model": "falcon_h1_e5faiss_k16"
     }
   }
 }

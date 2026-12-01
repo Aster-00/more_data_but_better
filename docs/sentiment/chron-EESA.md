@@ -568,3 +568,56 @@ Floor: always POS = 44.38. Mean of the 7 trained BERTs (SR05-EASA, 8 epochs): 86
 **Takeaway: without training the LLMs reach 62.6–85.6 test micro F1 (mean 76.6 English, 75.6 Arabic). Only Jais-2 comes close to the trained BERTs; training adds 5.5–23.8 points for every LLM. English is the better prompt for 4 of 5 LLMs; Qwen3 is the exception.**
 
 Full rows: `docs/sentiment/tables/sentiment_summary_EESA.csv` (runs SR00-EnPrompt, SR00-ArPrompt).
+
+## SR14-EASA results: RAG few-shot, no training (EASA test micro F1; 5 LLMs, one deterministic run each)
+
+- **Question:** does showing the LLM the most similar labelled EASA train comments close the gap between zero-shot (SR00-EnPrompt, mean 76.60) and trained LLMs (SR03-EASA, mean 87.87) without training? (D-039)
+- **Setup:** 4-bit LLMs, English prompt `rag_fewshot_cls_en_v1`, the k nearest EASA train comments shown with their labels (most similar last), prediction = answer word with the highest log-probability, as SR00-EnPrompt. Retrievers: OpenAI text-embedding-3-large, BM25, multilingual-e5-large. k = 4 / 8 / 16 scored on dev; test scored once, with the k that had the highest dev micro F1 (ties: higher dev macro F1, then the smaller k). Reference: the same LLMs trained on EASA train (SR03-EASA, QLoRA, seed 42).
+
+**Dev micro F1 by k** (818 comments; **bold** = chosen k; k = 0 is SR00-EnPrompt)
+
+| Model | k = 0 | OpenAI 4 / 8 / 16 | BM25 4 / 8 / 16 | E5 4 / 8 / 16 |
+|---|---|---|---|---|
+| Jais-2 | 84.72 | 87.41 / **88.63** / 88.02 | 87.16 / 87.53 / **87.90** | **87.78** / 87.65 / 87.41 |
+| Aya | 81.42 | 79.95 / 81.78 / **84.72** | 82.15 / 83.37 / **86.80** | 82.40 / 83.50 / **85.45** |
+| Fanar | 77.75 | 78.00 / 81.91 / **82.89** | 76.04 / 79.58 / **80.32** | 76.89 / 78.73 / **80.44** |
+| Falcon-H1 | 72.98 | **85.33** / 84.72 / 83.50 | **84.35** / 83.86 / 83.01 | 83.50 / 83.86 / **84.23** |
+| Qwen3 | 59.66 | 85.94 / 87.04 / **88.39** | 82.64 / 83.86 / **85.09** | 85.57 / **86.55** / 85.70 |
+| **Mean of 5 LLMs** | **75.31** | 83.33 / 84.82 / 85.50 | 82.47 / 83.64 / 84.62 | 83.23 / 84.06 / 84.65 |
+
+**Test micro F1 with the chosen k** (818 comments)
+
+| Model | Zero-shot (SR00-EnPrompt) | OpenAI (k) | BM25 (k) | E5 (k) | Trained, real only (SR03-EASA) | Best RAG − zero-shot | Best RAG − trained |
+|---|---|---|---|---|---|---|---|
+| Jais-2 | 85.57 | **88.39** (8) | 87.53 (16) | 87.78 (4) | 91.08 | +2.82 | −2.69 |
+| Qwen3 | 62.59 | **87.16** (16) | 85.21 (16) | 86.19 (8) | 86.43 | +24.57 | +0.73 |
+| Aya | 82.03 | 84.72 (16) | **85.57** (16) | 84.11 (16) | 89.24 | +3.54 | −3.67 |
+| Falcon-H1 | 74.45 | 83.86 (4) | 82.15 (4) | **84.35** (16) | 81.05 | +9.90 | +3.30 |
+| Fanar | 78.36 | **83.13** (16) | 81.66 (16) | 82.76 (16) | 91.56 | +4.77 | −8.43 |
+| **Mean of 5 LLMs** | **76.60** | **85.45** | **84.42** | **85.04** | **87.87** | | |
+| Mean − zero-shot | | +8.85 | +7.82 | +8.44 | | | |
+| Mean − trained | | −2.42 | −3.45 | −2.83 | | | |
+
+**Per-class test F1** (OpenAI retriever, chosen k; gold NEG 197 / NEU 258 / POS 363)
+
+| Model | k | NEG F1 | NEU F1 | POS F1 | Predicted NEG / NEU / POS |
+|---|---|---|---|---|---|
+| Jais-2 | 8 | 89.8 | 83.0 | 91.5 | 213 / 260 / 345 |
+| Qwen3 | 16 | 85.7 | 81.3 | 92.4 | 188 / 283 / 347 |
+| Aya | 16 | 89.0 | 71.7 | 89.4 | 239 / 163 / 416 |
+| Falcon-H1 | 4 | 84.8 | 75.1 | 88.7 | 249 / 192 / 377 |
+| Fanar | 16 | 90.1 | 68.0 | 87.1 | 227 / 148 / 443 |
+
+- **Retrieved examples help every LLM with every retriever:** +2.0 to +24.6 test micro F1 over zero-shot; mean +7.8 to +8.9.
+- **The gap to training shrinks from 11.3 to 2.4–3.5 points on average, but does not close** for Jais-2 (−2.7), Aya (−3.7) and Fanar (−8.4).
+- **Qwen3 and Falcon-H1 reach or pass their trained versions** (+0.7 and +3.3 with their best retriever). These are the two weakest trained LLMs, one seed each, and Falcon-H1's training was unstable (D-035), so this is not evidence that RAG beats training.
+- **Qwen3 gains the most (+24.6):** zero-shot it called most comments neutral (533 NEU predicted); with examples its counts are close to gold (283).
+- **Retrievers are close:** OpenAI 85.45, E5 85.04, BM25 84.42. OpenAI is best for 3 LLMs, BM25 for Aya, E5 for Falcon-H1. With 5 LLMs and one run each the differences cannot be tested (OpenAI beats BM25 and E5 for 4 of 5 LLMs each).
+- **More examples help on average on dev** (k 4 → 16: +1.4 to +2.2 for every retriever), but not for every model: Falcon-H1 with OpenAI and BM25 is best at k = 4, and Jais-2 changes by less than 1.3 points over k.
+- **NEU stays the hard class** (68.0–83.0 F1); Aya and Fanar still under-predict NEU (163 and 148 against 258 gold).
+- **FAISS search gives the same result as numpy search for E5:** the same k is chosen for every LLM, and test predictions differ in at most 1 of 818 comments (mean 85.04 both).
+- **Dev agrees with test** (chosen-k dev and test within 2.4 points).
+
+**Takeaway: with retrieved train examples and no training the LLMs reach 81.7–88.4 test micro F1 (mean 84.4–85.5 by retriever), 8–9 points above zero-shot and 2.4–3.5 below the trained LLMs. Jais-2 with OpenAI embeddings is the best (88.39). The retriever matters little; OpenAI embeddings are slightly ahead of E5 and BM25.**
+
+Limits: one deterministic run per model (no seeds); the trained reference is one seed; the fine-tuned E5 retriever planned in D-039 is not run. Full rows: `docs/sentiment/tables/sentiment_summary_EESA.csv` (run SR14-EESA; members `<LLM>_<retriever>_k<K>`, `e5faiss` = E5 with FAISS search).
