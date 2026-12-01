@@ -1,0 +1,16 @@
+{
+  "run_name": "sr00ar_eesa_marbert_seed42",
+  "condition": "zero_shot",
+  "dev_data": "data/processed/sentiment/eesa_dev.jsonl",
+  "test_data": "data/processed/sentiment/eesa_test.jsonl",
+  "text_field": "text",
+  "model": "UBC-NLP/MARBERT",
+  "cache_dir": "F:/Thesis/models",
+  "device": "cpu",
+  "template": "prompts/sentiment/zeroshot_cloze_ar_v1.json",
+  "seed": 42,
+  "max_length": 128,
+  "batch_size": 16,
+  "limit": null,
+  "_notes": "SR00-ArPrompt, BERT members (Ammar 2026-12-01): zero-shot, no training; cloze prompt, prediction = answer word with the highest summed log-probability in the [MASK] gap, from the pre-trained masked-word head (src/sentiment/zero_shot_bert.py). Deterministic, so one run (seed only names the folder). CPU: the GPU was held by the SR01 LLM queue; the result does not depend on the device."
+}

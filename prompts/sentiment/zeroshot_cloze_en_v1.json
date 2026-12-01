@@ -1,0 +1,7 @@
+{
+  "id": "sentiment_zeroshot_cloze_en_v1",
+  "version": 1,
+  "description": "SR00 for the BERT classifiers: zero-shot sentiment cloze prompt, English wording. No examples, no class definitions, no information from EESA train/dev/test. The gap {mask} is filled with as many [MASK] tokens as the answer word has word pieces; the answer is read from the masked-word head (src/sentiment/zero_shot_bert.py). Same answer words as zeroshot_cls_en_v1. DRAFT for Ammar's review. Placeholders: {text}, {mask}.",
+  "pattern": "Comment: {text}\nThe sentiment of this YouTube comment is {mask}.",
+  "answers": {"NEG": "negative", "NEU": "neutral", "POS": "positive"}
+}

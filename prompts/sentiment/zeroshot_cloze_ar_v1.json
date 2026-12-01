@@ -1,0 +1,7 @@
+{
+  "id": "sentiment_zeroshot_cloze_ar_v1",
+  "version": 1,
+  "description": "SR00 for the BERT classifiers: zero-shot sentiment cloze prompt, Arabic (MSA) wording ('Comment: ... This YouTube comment is ___.'). No examples, no class definitions, no information from EESA train/dev/test. The gap {mask} is filled with as many [MASK] tokens as the answer word has word pieces; the answer is read from the masked-word head (src/sentiment/zero_shot_bert.py). Same answer words as zeroshot_cls_ar_v1. DRAFT for Ammar's review. Placeholders: {text}, {mask}.",
+  "pattern": "التعليق: {text}\nهذا التعليق على يوتيوب {mask}.",
+  "answers": {"NEG": "سلبي", "NEU": "محايد", "POS": "إيجابي"}
+}
