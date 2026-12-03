@@ -394,3 +394,19 @@ IDs are permanent and never reused or renumbered. `D-001` to `D-010` were the di
 - **Checks:** FAISS = numpy exactly for OpenAI; for E5 they differ only on exact score ties (duplicate train texts), up to 28 of 818 queries in example order, at most 4 in the example set. k = 0 reproduces SR00-En dev predictions exactly (30-text smoke test). No dev or test comment occurs verbatim in train.
 - **Code:** `src/sentiment/retrieval.py`, `src/sentiment/rag_few_shot.py`, configs `configs/sentiment/sr14_eesa_*.json`, queue `scripts/queues/sentiment/queue_sr14_eesa.sh`. Neighbour files in `data/processed/sentiment/retrieval/eesa/`.
 - **Addendum (2026-11-30):** the dev sweep was finished and the test runs were made on another PC (same drives as D: and E:, mapped back to F: and G: with `subst`; same GPU model). **k rule (Claude's default, set before any test run, open to change):** the k with the highest dev micro F1; ties go to the higher dev macro F1, then the smaller k. E5 with FAISS search got its own test runs although it differs from numpy search only on score ties (same k chosen, at most 1 of 818 test predictions different). Results: `docs/sentiment/progress.md` and `docs/sentiment/chron-EESA.md` (SR14-EASA). Still open: the fine-tuned E5 retriever.
+
+## D-040 [SA] — 2026-12-03 — Steering plan (neuron-chron.md) run on EESA: first stages, set-up choices
+- **Decision (Ammar, 2026-12-03):** run `docs/sentiment/neuron-chron.md` on EESA.
+- **Done:** SV01-EESA (vectors, neurons, Method 2 layers), SNG00-EESA (small neuron test) and the Method 1 calibration and layer screen for Fanar, Qwen3 and Aya; results in `docs/sentiment/progress.md` (2026-12-03).
+- **Set-up choices made while running, to be confirmed by Ammar:**
+  - Reading prompt of SV01-EESA: "Write one YouTube comment in Egyptian Arabic." EESA has no sarcasm label, so all 2,463 train comments are used and only pos / neg / neu are built.
+  - New draft prompts: `prompts/sentiment/open_eesa_nolabel_v1.json` (`open_eesa_v1` minus the sentiment sentence) and `prompts/sentiment/kl_neutral_eesa_v1.json` (30 neutral requests).
+  - SNG00-EESA alpha grid 2 / 4 / 6 / 8 for all three generators (the plan fixes only Fanar's start at 4), plus AP median and a random-neuron control at x4.
+  - 156 texts per setting and per layer (52 per class), as in the calibration decided on 2026-11-08; judge = SR01-EESA MARBERT seeds.
+  - Calibration layers and the alpha rule as decided for ArSarcasm-v2 (D-031): Fanar 21, Qwen3 18, Aya 16; smallest alpha with the lower 95% bound of the gain above 0. Picked: Fanar 0.4, Qwen3 0.1, Aya 0.4.
+- **Pending (Ammar), before any SNG / SVG set is generated or trained on:**
+  - Neurons: whether SNG01-EESA (LAPE) is still generated given that LAPE did not help in the test; which alpha (2 is the only one that does not clearly hurt); whether AP median (SNG02-EESA) goes first.
+  - Vectors: keep the KL limit of 0.1 or change it for added vectors; rerun the screen at another alpha (Fanar and Aya lower or per layer, Qwen3 at 0.4; NEU at 0.8); which layers go to the confirm stage.
+  - Set size (proposed 1,320 per generator, as SG01-EESA, not the 6,000 of ArSarcasm-v2) and training recipe (proposed 8 epochs, SR05-EESA baseline).
+  - The two draft prompts.
+- **Not done:** no SNG / SVG set, no quality rows, no training.

@@ -1,0 +1,30 @@
+{
+  "id": "sentiment_open_eesa_nolabel_v1",
+  "version": 1,
+  "condition": "open",
+  "description": "Sentiment track, EESA, vector steering without a label (Method 1 layer test and the DiffMean-only control, D-031): open_eesa_v1 with the sentence that names the sentiment removed, so any sentiment comes from the steering vector. Never used for neuron steering (D-031). DRAFT for Ammar's review. Placeholders: {variety_name} {variety_instruction}.",
+  "system": "You are an Egyptian YouTube user who writes comments under Egyptian videos: songs and music videos, TV ads, films, series and TV shows.",
+  "user": "Write one YouTube comment in {variety_name}. {variety_instruction}\nOutput only the comment itself, on one line, with no quotes, translation or explanation.",
+  "options": {
+    "variety": {
+      "egypt": {
+        "name": "Egyptian Arabic",
+        "instruction": "Write it the way Egyptians comment on YouTube: mostly in Arabic script, mixing in English words where they come naturally (for example like, dislike, subscribe, views, love, nice, or the names of songs, films, brands and stars)."
+      }
+    },
+    "sentiment": {
+      "NEG": {
+        "name": "negative",
+        "definition": "the writer criticises, mocks or insults something or someone (the video, a singer or actor, an ad, a company, or the people who disliked the video), or says it is bad, boring, fake or copied."
+      },
+      "NEU": {
+        "name": "neutral",
+        "definition": "the writer asks a question, shares information, makes a remark, or asks for something (for example to subscribe to their channel or like their comment), without praising or criticising."
+      },
+      "POS": {
+        "name": "positive",
+        "definition": "the writer praises, loves, admires or thanks someone or something (the song, a star, an ad, a film), or sends greetings and good wishes."
+      }
+    }
+  }
+}

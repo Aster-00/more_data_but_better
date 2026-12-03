@@ -1,0 +1,76 @@
+{
+  "run_name": "sv01_eesa_fanar",
+  "data_name": "EESA train",
+  "generator": "QCRI/Fanar-1-9B-Instruct",
+  "cache_dir": "F:/Thesis/models",
+  "quantization": "nf4",
+  "train_data": "data/processed/sentiment/eesa_train.jsonl",
+  "text_field": "text",
+  "varieties": [
+    "egypt"
+  ],
+  "user_prompt": "Write one YouTube comment in Egyptian Arabic.",
+  "batch_size": 8,
+  "max_text_tokens": 128,
+  "text_vector_layer_step": 2,
+  "min_group_size": 30,
+  "seed": 42,
+  "output_dir": "data/steering/sv01_eesa_fanar",
+  "vectors": {
+    "pos": {
+      "target": [
+        [
+          "POS",
+          false
+        ]
+      ],
+      "contrast": [
+        [
+          "NEG",
+          false
+        ],
+        [
+          "NEU",
+          false
+        ]
+      ]
+    },
+    "neg": {
+      "target": [
+        [
+          "NEG",
+          false
+        ]
+      ],
+      "contrast": [
+        [
+          "POS",
+          false
+        ],
+        [
+          "NEU",
+          false
+        ]
+      ]
+    },
+    "neu": {
+      "target": [
+        [
+          "NEU",
+          false
+        ]
+      ],
+      "contrast": [
+        [
+          "POS",
+          false
+        ],
+        [
+          "NEG",
+          false
+        ]
+      ]
+    }
+  },
+  "_notes": "SV01-EESA: the SV01 reading pass (configs sv01_<generator>.json) on EESA train, 2,463 comments, one variety (egypt). EESA has no sarcasm label, so every comment counts as non-sarcastic and only pos / neg / neu are built; with one variety the pooled and per_dialect vectors are the same. The neutral user turn names a YouTube comment in Egyptian Arabic (ArSarcasm: 'Write one tweet in Arabic.'). EESA train only, never dev or test."
+}

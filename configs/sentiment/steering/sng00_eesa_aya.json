@@ -1,0 +1,71 @@
+{
+  "run_name": "sng00_eesa_aya",
+  "generator": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "F:/Thesis/models",
+  "quantization": "nf4",
+  "varieties": [
+    "egypt"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "per_cell": 52,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "judge_corpus": "EESA",
+  "strip_translation": false,
+  "neurons": "data/steering/sv01_eesa_aya_neurons_pertext/neurons.pt",
+  "template": "prompts/sentiment/open_eesa_v1.json",
+  "output_dir": "data/steering/sng00_eesa_aya",
+  "settings": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "lape_a2",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 2
+    },
+    {
+      "name": "lape_a4",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 4
+    },
+    {
+      "name": "lape_a6",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 6
+    },
+    {
+      "name": "lape_a8",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 8
+    },
+    {
+      "name": "ap_median",
+      "method": "ap",
+      "intervention": "fix_median"
+    },
+    {
+      "name": "random_lape_a4",
+      "method": "random_lape",
+      "intervention": "scale",
+      "alpha": 4
+    }
+  ],
+  "_notes": "SNG00-EESA: the small generation test before SNG01-EESA / SNG02-EESA (docs/sentiment/neuron-chron.md: alpha tuned per class in a small generation test; Fanar starts at alpha = 4 from Elozeiri). Prompt with the sentiment (open_eesa_v1, as SG01-EESA), each request steered by its own class's neurons from SV01-EESA; 156 texts per setting (52 per class), same requests and seeds in every setting, sampling and batch size of SG01-EESA, judge = SR01-EESA MARBERT. Settings: no steering; LAPE neurons scaled by 2 / 4 / 6 / 8; AP neurons fixed to the class median (Kojima; no alpha); random neurons with the LAPE count per layer scaled by 4 (pilot of the SNG04 control)."
+}

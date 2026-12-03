@@ -1,0 +1,184 @@
+{
+ "_doc": "Plan of the EESA steering pilot queue (queue_steer_eesa_pilot.sh, 2026-12-03), read by scripts/system/queue_status.py. est_min from the SG01-EESA generation speed (about 1 text/s). The screen rows name the folder of the alpha the calibration picks: alphaTBD is replaced once it is known.",
+ "runs_dir": "results/sentiment/runs",
+ "logs_dir": "results/sentiment/steering/logs",
+ "drives": [
+  "F:/Thesis",
+  "G:/Thesis"
+ ],
+ "rest": {
+  "file": "results/sentiment/steering/queue_steer_eesa_pilot.last_rest",
+  "every_hours": 20,
+  "rest_hours": 1
+ },
+ "queues": [
+  {
+   "name": "EESA steering pilots (queue_steer_eesa_pilot.sh)",
+   "log": "results/sentiment/steering/queue_steer_eesa_pilot.log",
+   "runs": [
+    {
+     "run": "sng00_eesa_fanar",
+     "est_min": 36,
+     "done_file": "data/steering/sng00_eesa_fanar/summary.json",
+     "progress": {
+      "file": "data/steering/sng00_eesa_fanar/texts.jsonl",
+      "total": 1092
+     }
+    },
+    {
+     "run": "sng00_eesa_qwen3",
+     "est_min": 34,
+     "done_file": "data/steering/sng00_eesa_qwen3/summary.json",
+     "progress": {
+      "file": "data/steering/sng00_eesa_qwen3/texts.jsonl",
+      "total": 1092
+     }
+    },
+    {
+     "run": "sng00_eesa_aya",
+     "est_min": 39,
+     "done_file": "data/steering/sng00_eesa_aya/summary.json",
+     "progress": {
+      "file": "data/steering/sng00_eesa_aya/texts.jsonl",
+      "total": 1092
+     }
+    },
+    {
+     "run": "svm1_eesa_fanar_calib_a0.1",
+     "est_min": 8,
+     "done_file": "data/steering/svm1_eesa_fanar_alpha0.1/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_fanar_alpha0.1/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_fanar_calib_a0.2",
+     "est_min": 5,
+     "done_file": "data/steering/svm1_eesa_fanar_alpha0.2/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_fanar_alpha0.2/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_fanar_calib_a0.4",
+     "est_min": 5,
+     "done_file": "data/steering/svm1_eesa_fanar_alpha0.4/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_fanar_alpha0.4/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_fanar_calib_a0.8",
+     "est_min": 5,
+     "done_file": "data/steering/svm1_eesa_fanar_alpha0.8/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_fanar_alpha0.8/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_qwen3_calib_a0.1",
+     "est_min": 8,
+     "done_file": "data/steering/svm1_eesa_qwen3_alpha0.1/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_qwen3_alpha0.1/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_qwen3_calib_a0.2",
+     "est_min": 5,
+     "done_file": "data/steering/svm1_eesa_qwen3_alpha0.2/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_qwen3_alpha0.2/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_qwen3_calib_a0.4",
+     "est_min": 5,
+     "done_file": "data/steering/svm1_eesa_qwen3_alpha0.4/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_qwen3_alpha0.4/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_qwen3_calib_a0.8",
+     "est_min": 5,
+     "done_file": "data/steering/svm1_eesa_qwen3_alpha0.8/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_qwen3_alpha0.8/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_aya_calib_a0.1",
+     "est_min": 8,
+     "done_file": "data/steering/svm1_eesa_aya_alpha0.1/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_aya_alpha0.1/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_aya_calib_a0.2",
+     "est_min": 5,
+     "done_file": "data/steering/svm1_eesa_aya_alpha0.2/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_aya_alpha0.2/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_aya_calib_a0.4",
+     "est_min": 5,
+     "done_file": "data/steering/svm1_eesa_aya_alpha0.4/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_aya_alpha0.4/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_aya_calib_a0.8",
+     "est_min": 5,
+     "done_file": "data/steering/svm1_eesa_aya_alpha0.8/summary.json",
+     "progress": {
+      "file": "data/steering/svm1_eesa_aya_alpha0.8/texts.jsonl",
+      "total": 312
+     }
+    },
+    {
+     "run": "svm1_eesa_fanar_screen",
+     "est_min": 80,
+     "done_file": "data/steering/svm1_eesa_fanar_alpha0.4/screen_done",
+     "progress": {
+      "file": "data/steering/svm1_eesa_fanar_alpha0.4/texts.jsonl",
+      "total": 5304
+     }
+    },
+    {
+     "run": "svm1_eesa_qwen3_screen",
+     "est_min": 65,
+     "done_file": "data/steering/svm1_eesa_qwen3_alpha0.1/screen_done",
+     "progress": {
+      "file": "data/steering/svm1_eesa_qwen3_alpha0.1/texts.jsonl",
+      "total": 4524
+     }
+    },
+    {
+     "run": "svm1_eesa_aya_screen",
+     "est_min": 75,
+     "done_file": "data/steering/svm1_eesa_aya_alpha0.4/screen_done",
+     "progress": {
+      "file": "data/steering/svm1_eesa_aya_alpha0.4/texts.jsonl",
+      "total": 4056
+     }
+    }
+   ]
+  }
+ ]
+}

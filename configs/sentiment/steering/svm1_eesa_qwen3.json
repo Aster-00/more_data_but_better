@@ -1,0 +1,55 @@
+{
+  "run_name": "svm1_eesa_qwen3",
+  "stage": "screen",
+  "generator": "Qwen/Qwen3-8B",
+  "cache_dir": "F:/Thesis/models",
+  "quantization": "nf4",
+  "varieties": [
+    "egypt"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "per_cell": 52,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "judge_corpus": "EESA",
+  "strip_translation": false,
+  "vectors": "data/steering/sv01_eesa_qwen3/vectors.pt",
+  "mode": "per_dialect",
+  "strength": "equal",
+  "alpha": null,
+  "token_budget": null,
+  "template": "prompts/sentiment/open_eesa_nolabel_v1.json",
+  "condition": "open",
+  "layers": {
+    "below_depth": 0.8
+  },
+  "skip_layers": [],
+  "calibration": {
+    "layer": 18,
+    "alphas": [
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ]
+  },
+  "output_dir": "data/steering/svm1_eesa_qwen3",
+  "kl": {
+    "prompts": "prompts/sentiment/kl_neutral_eesa_v1.json",
+    "mode": "add",
+    "max_kl": 0.1
+  },
+  "_notes": "Method 1 layer search on EESA (docs/sentiment/neuron-chron.md; D-031 of 2026-11-08): no-label EESA prompt, SV01-EESA vectors, equal strength (alpha x the layer's mean token norm), 156 texts per layer (52 per class), sampling and batch size of SG01-EESA, judge = SR01-EESA MARBERT. alpha is set on the command line: first the calibration on the middle layer (alphas 0.1 / 0.2 / 0.4 / 0.8, each in its own folder _alpha<a>), then every layer below 0.8 of depth with the smallest alpha whose gain over the baseline has its lower 95% bound above 0. KL on neutral prompts must stay below 0.1."
+}

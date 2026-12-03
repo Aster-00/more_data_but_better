@@ -9,6 +9,8 @@ Reads a plan file (JSON) that lists the queues of a chain in the order they run:
 that have not started. Everything else is read from the logs:
   done     run folder has train_log.json; start / end from the queue log
   running  last "epoch E step S/T ... s/step" line of the run's console log
+  A run that is not a training run can name a "done_file" (its existence = done; the queue log line
+  "<run>: done" gives the end time) and "progress": {"file": <jsonl>, "total": N} (lines written so far).
   queued   starts when the run before it ends; a GPU rest is inserted where the queue script
            would take one (elapsed time since the last rest >= every_hours at a run start)
 Nothing is changed by this script.
@@ -104,16 +106,19 @@ def main() -> None:
             run = r["run"]
             started = min((t for t, m in events if m.startswith(run + ":") and
                            ("start" in m or "resuming" in m)), default=None)
-            ended = max((t for t, m in events if m.startswith(run + ":") and "DEV" in m), default=None)
+            ended = max((t for t, m in events if m.startswith(run + ":") and ("DEV" in m or m.endswith(": done"))), default=None)
             restarted = max((t for t, m in events if m.startswith(run + ":") and
                              ("start" in m or "resuming" in m)), default=None)   # last (re)start
-            if (runs_dir / run / "train_log.json").exists():
+            # A step that is not a training run names its own `done_file` and, optionally, a `progress`
+            # file whose line count runs up to `total` (generation steps).
+            prog = r.get("progress")
+            if (runs_dir / run / "train_log.json").exists() or (r.get("done_file") and Path(r["done_file"]).exists()):
                 took = (ended - started).total_seconds() / 60 if started and ended else None
                 rows.append([run, "done", bar(1.0), hm(started, now), hm(ended, now), dur(took), "-"])
                 continue
             steps = [STEP.search(x) for x in read_lines(logs_dir / f"{run}.console.log")]
             steps = [s for s in steps if s]
-            if started and not running_seen and (steps or (runs_dir / run).exists() or
+            if started and not running_seen and (steps or (runs_dir / run).exists() or prog or
                                                  (now - restarted) < timedelta(minutes=15)):
                 running_seen = True
                 console = logs_dir / f"{run}.console.log"
@@ -132,6 +137,17 @@ def main() -> None:
                         note = "training done, scoring dev and test"
                     elif age is not None and age > 20:
                         problems.append(f"{run}: console log is {age:.0f} min old")
+                elif prog:
+                    n_lines = len(read_lines(Path(prog["file"])))
+                    share = min(1.0, n_lines / prog["total"])
+                    spent = (now - restarted).total_seconds() / 60
+                    # Rate-based once a tenth is written; before that the plan's estimate.
+                    left = spent * (1 - share) / share if share >= 0.1 else float(r["est_min"]) * (1 - share)
+                    note = f"{n_lines}/{prog['total']} texts"
+                    page = Path(prog["file"])
+                    p_age = (now.timestamp() - page.stat().st_mtime) / 60 if page.exists() else spent
+                    if p_age > 20:
+                        problems.append(f"{run}: no new text for {p_age:.0f} min")
                 else:
                     share, left, note = 0.0, float(r["est_min"]), "loading the model"
                 finish = now + timedelta(minutes=left)
@@ -159,7 +175,7 @@ def main() -> None:
         gpu = f"{mem} MiB, {util}% use, {temp} C"
         if temp > 85:
             problems.append(f"GPU temperature {temp} C")
-        loading = any(r[1] == "RUNNING" and r[6] == "loading the model" for r in rows)
+        loading = any(r[1] == "RUNNING" and (r[6] == "loading the model" or r[6].endswith("texts")) for r in rows)
         if running_seen and util < 5 and not loading:
             problems.append(f"GPU use {util}% while a run should be training")
     except Exception as err:  # nvidia-smi missing or unreadable
