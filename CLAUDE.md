@@ -185,6 +185,11 @@ One E5 topic list for all texts from all datasets (Ammar, 2026-10-28), cleaned a
 - 8 GB VRAM is the binding limit. Fine-tuning a BERT-sized classifier such as MARBERT fits comfortably (use mixed precision). Generator LLMs must be small or loaded quantized (4-bit) to fit; check a model's VRAM needs before choosing its size, and say so if it will not fit rather than silently falling back to CPU.
 - Keep device selection configurable (`cuda` / `cpu`) so a run can move to a remote GPU if a larger generator is ever needed.
 - Generation is the slow stage. Make it resumable: write outputs incrementally and skip examples that already exist.
+- **Queue rule (Ammar, 2026-12-02), for every run or queue of runs:**
+  - Every 20 minutes: a health check plus a status report shown to Ammar. The report lists **all** runs of the queue (done, running, queued) and gives for each one a progress bar, when it started (or is expected to start), when it is expected to finish and the time left; plus when the whole queue ends.
+  - The report says whether a GPU rest falls inside the queue and when. GPU rest: 1 h after every 20 h of GPU work, built into the queue script (`rest_if_due`, as in `scripts/queues/sentiment/queue_sr01_eesa_seeds.sh`); the clock carries across chained queues.
+  - How: write a plan file next to the queue script (`<queue>.plan.json`: the runs in order with their expected minutes, the queue logs, the rest file) and run `python scripts/system/queue_status.py --plan <plan>` from a 20-minute cron. Set this up when the queue is launched, without being asked; remove the cron when the queue ends.
+  - Health check: FAILED / STOP lines in the queue log, console log of the running run still advancing, GPU temperature and use, free disk space, and the `subst` drive mappings F: = D: and G: = E: (lost at every reboot; the queue scripts and the run-folder junctions need them).
 - Use Windows-safe code: `pathlib` for paths, explicit `encoding="utf-8"` on every file open (the Windows default codepage corrupts Arabic text), and `if __name__ == "__main__":` guards around anything using DataLoader workers or multiprocessing.
 - Provide a tiny-subset mode for every script so the pipeline can be checked end to end in minutes.
 

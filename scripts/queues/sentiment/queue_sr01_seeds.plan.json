@@ -1,0 +1,39 @@
+{
+  "_doc": "Plan of the SR01 LLM seed chain started 2026-12-01, read by scripts/system/queue_status.py for the 20-minute status report. est_min = length of the same run at seed 42 (from the queue logs); only used for runs that have not started.",
+  "runs_dir": "results/sentiment/runs",
+  "logs_dir": "results/sentiment/logs",
+  "drives": ["F:/Thesis", "G:/Thesis"],
+  "rest": {"file": "results/sentiment/queue_sr01_eesa_seeds.last_rest", "every_hours": 20, "rest_hours": 1},
+  "queues": [
+    {
+      "name": "SR01 ArSarcasm-v2, seeds 43/44 (queue_sr01_seeds_rest.sh)",
+      "log": "results/sentiment/queue_sr01.log",
+      "epochs": 2,
+      "runs": [
+        {"run": "sr01_qwen3_seed43", "est_min": 80},
+        {"run": "sr01_fanar_seed43", "est_min": 137},
+        {"run": "sr01_falcon_h1_seed43", "est_min": 188},
+        {"run": "sr01_qwen3_seed44", "est_min": 80},
+        {"run": "sr01_fanar_seed44", "est_min": 137},
+        {"run": "sr01_falcon_h1_seed44", "est_min": 188}
+      ]
+    },
+    {
+      "name": "SR01-EESA, seeds 43/44 (queue_sr01_eesa_seeds.sh)",
+      "log": "results/sentiment/queue_sr01_eesa_seeds.log",
+      "epochs": 2,
+      "runs": [
+        {"run": "sr01_eesa_qwen3_seed43", "est_min": 22},
+        {"run": "sr01_eesa_aya_seed43", "est_min": 24},
+        {"run": "sr01_eesa_jais2_seed43", "est_min": 23},
+        {"run": "sr01_eesa_fanar_seed43", "est_min": 37},
+        {"run": "sr01_eesa_falcon_h1_seed43", "est_min": 61},
+        {"run": "sr01_eesa_qwen3_seed44", "est_min": 22},
+        {"run": "sr01_eesa_aya_seed44", "est_min": 24},
+        {"run": "sr01_eesa_jais2_seed44", "est_min": 23},
+        {"run": "sr01_eesa_fanar_seed44", "est_min": 37},
+        {"run": "sr01_eesa_falcon_h1_seed44", "est_min": 61}
+      ]
+    }
+  ]
+}

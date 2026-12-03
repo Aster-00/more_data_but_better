@@ -1,6 +1,6 @@
 The main metric for this dataset i Micro-f1
 ## SR01-EESA baseline run, real data only
-EESA train only, 7 BERTs, 3 seeds, SR01 recipe; EESA dev chooses the epoch, EESA test scored once.
+EESA train only, 7 BERTs and 5 LLMs, 3 seeds (42 / 43 / 44), SR01 recipe; EESA dev chooses the epoch, EESA test scored once. LLM rows: 4-bit QLoRA, 2 epochs, every seed kept epoch 2; seeds 43 and 44 added 2026-12-02. In the registry the LLM folders are the real-only rows of run SR03-EESA.
 
 | id | split | folder | seeds | micro_f1 | macro_f1 | macro_precision | macro_recall | macro_recall_std | f1_NEG | f1_NEU | f1_POS |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -18,6 +18,18 @@ EESA train only, 7 BERTs, 3 seeds, SR01 recipe; EESA dev chooses the epoch, EESA
 | SR01-EESA-arbertv2 | test | `sr01_eesa_arbertv2` | 3 | 82.36 | 80.85 | 81.58 | 80.84 | 0.87 | 78.15 | 75.50 | 88.88 |
 | SR01-EESA-camelbert_da | dev | `sr01_eesa_camelbert_da` | 3 | 80.68 | 79.53 | 79.59 | 79.65 | 0.04 | 76.18 | 75.53 | 86.88 |
 | SR01-EESA-camelbert_da | test | `sr01_eesa_camelbert_da` | 3 | 80.20 | 79.20 | 79.47 | 79.61 | 0.74 | 74.71 | 77.03 | 85.86 |
+| SR01-EESA-jais2 | dev | `sr01_eesa_jais2` | 3 | 91.81 | 91.32 | 91.35 | 91.30 | 0.41 | 90.85 | 88.30 | 94.82 |
+| SR01-EESA-jais2 | test | `sr01_eesa_jais2` | 3 | 91.65 | 91.14 | 91.14 | 91.19 | 0.68 | 90.37 | 88.07 | 94.98 |
+| SR01-EESA-fanar | dev | `sr01_eesa_fanar` | 3 | 92.38 | 91.84 | 91.75 | 92.04 | 0.63 | 90.79 | 89.40 | 95.33 |
+| SR01-EESA-fanar | test | `sr01_eesa_fanar` | 3 | 91.20 | 90.49 | 90.43 | 90.65 | 1.07 | 88.65 | 87.78 | 95.03 |
+| SR01-EESA-aya | dev | `sr01_eesa_aya` | 3 | 90.75 | 90.39 | 90.35 | 90.44 | 0.93 | 90.90 | 86.70 | 93.56 |
+| SR01-EESA-aya | test | `sr01_eesa_aya` | 3 | 89.28 | 88.65 | 88.68 | 88.65 | 0.11 | 87.61 | 85.29 | 93.05 |
+| SR01-EESA-qwen3 | dev | `sr01_eesa_qwen3` | 3 | 87.33 | 86.49 | 86.43 | 86.80 | 0.38 | 85.55 | 81.84 | 92.08 |
+| SR01-EESA-qwen3 | test | `sr01_eesa_qwen3` | 3 | 86.84 | 86.09 | 86.20 | 86.09 | 0.86 | 85.51 | 81.39 | 91.36 |
+| SR01-EESA-falcon_h1 | dev | `sr01_eesa_falcon_h1` | 3 | 81.17 | 79.75 | 79.73 | 79.78 | 1.10 | 77.21 | 72.84 | 89.19 |
+| SR01-EESA-falcon_h1 | test | `sr01_eesa_falcon_h1` | 3 | 80.68 | 79.35 | 79.60 | 79.22 | 1.31 | 76.05 | 74.00 | 88.01 |
+
+Test micro F1 per seed (42 / 43 / 44), LLMs: Jais-2 91.08 / 92.54 / 91.32 (± 0.79); Fanar 91.56 / 90.22 / 91.81 (± 0.86); Aya 89.24 / 89.49 / 89.12 (± 0.19); Qwen3 86.43 / 88.26 / 85.82 (± 1.27); Falcon-H1 81.05 / 81.42 / 79.58 (± 0.97). Mean of the 5 LLMs: 87.93.
 
 
 **Takeaways**
@@ -525,7 +537,7 @@ The size-matched control for SR09-EASA (D-038): EESA train + SG04-random-EASA, 2
 
 Full per-classifier rows: `docs/sentiment/tables/sentiment_summary_EESA.csv` (runs SR09-EESA, SR09-random-EESA). Numbers: `python -m src.sentiment.compare_eesa_sr09`.
 
-## SR00 results: zero-shot, no training, English vs Arabic prompt (EASA test micro F1; 5 LLMs, one deterministic run each)
+## SR00 results: zero-shot, no training, English vs Arabic prompt (EASA test micro F1; 5 LLMs and 7 BERTs, one deterministic run each)
 
 - **Question:** how well do the roster LLMs classify EASA sentiment with no training at all, and does the prompt language matter?
 - **Setup:** 4-bit LLMs, no examples, no class definitions. The prompt asks for the sentiment of the YouTube comment in one word; the prediction is the answer word with the highest log-probability (`src/sentiment/zero_shot.py`). SR00-EnPrompt: negative / neutral / positive (one token each). SR00-ArPrompt: سلبي / محايد / إيجابي (2–4 tokens, summed log-probability). Comments cut to 128 tokens (7–16 per split cut). Reference: the same LLMs trained on EASA train (SR03-EASA, QLoRA, seed 42).
@@ -538,6 +550,16 @@ Full per-classifier rows: `docs/sentiment/tables/sentiment_summary_EESA.csv` (ru
 | Falcon-H1 | 74.45 | 72.00 | −2.45 | 81.05 | −6.60 |
 | Qwen3 | 62.59 | 76.28 | +13.69 | 86.43 | −23.84 |
 | **Mean of 5 LLMs** | **76.60** | **75.55** | **−1.05** | **87.87** | **−11.27** |
+| MARBERT | 49.39 | 44.50 | −4.89 | 88.67 | −39.28 |
+| ARBERT | 45.84 | 28.00 | −17.84 | 84.39 | −38.55 |
+| MARBERTv2 | 44.38 | 34.11 | −10.27 | 86.06 | −41.68 |
+| AraBERTv02-Twitter | 35.82 | 35.45 | −0.37 | 84.27 | −48.45 |
+| CAMeLBERT-DA | 31.78 | 22.37 | −9.41 | 81.50 | −49.72 |
+| ARBERTv2 | 24.82 | 31.17 | +6.35 | 82.36 | −57.54 |
+| CAMeLBERT-mix | 24.69 | 25.43 | +0.74 | 81.83 | −57.14 |
+| **Mean of 7 BERTs** | **36.67** | **31.58** | **−5.10** | **84.15** | **−47.48** |
+
+BERT rows (added 2026-12-01): the same question asked as a fill-in-the-blank sentence, scored with the BERT's masked-word head on the CPU (`src/sentiment/zero_shot_bert.py`, prompts `prompts/sentiment/zeroshot_cloze_en_v1.json` and `zeroshot_cloze_ar_v1.json`). Their trained column is the 3-seed mean of SR03-EASA real only (3 epochs); the LLM trained column is seed 42.
 
 Floor: always POS = 44.38. Mean of the 7 trained BERTs (SR05-EASA, 8 epochs): 86.32.
 
@@ -555,6 +577,20 @@ Floor: always POS = 44.38. Mean of the 7 trained BERTs (SR05-EASA, 8 epochs): 86
 | Falcon-H1 | Ar | 80.2 | 65.7 | 72.8 | 217 / 360 / 241 |
 | Qwen3 | En | 63.4 | 61.7 | 63.4 | 112 / 533 / 173 |
 | Qwen3 | Ar | 75.7 | 67.1 | 83.4 | 273 / 234 / 311 |
+| MARBERT | En | 32.9 | 0.0 | 64.5 | 58 / 0 / 760 |
+| MARBERT | Ar | 51.8 | 38.4 | 44.4 | 290 / 315 / 213 |
+| ARBERT | En | 42.9 | 0.0 | 63.0 | 391 / 0 / 427 |
+| ARBERT | Ar | 40.4 | 12.9 | 9.8 | 743 / 52 / 23 |
+| MARBERTv2 | En | 0.0 | 0.0 | 61.5 | 0 / 0 / 818 |
+| MARBERTv2 | Ar | 16.5 | 47.0 | 11.4 | 21 / 755 / 42 |
+| AraBERTv02-Twitter | En | 14.4 | 34.8 | 45.4 | 123 / 282 / 413 |
+| AraBERTv02-Twitter | Ar | 22.1 | 47.2 | 16.9 | 57 / 699 / 62 |
+| CAMeLBERT-DA | En | 2.0 | 48.2 | 0.6 | 7 / 808 / 3 |
+| CAMeLBERT-DA | Ar | 30.7 | 0.0 | 19.9 | 657 / 0 / 161 |
+| ARBERTv2 | En | 39.0 | 0.0 | 3.8 | 809 / 0 / 9 |
+| ARBERTv2 | Ar | 4.7 | 47.1 | 0.0 | 15 / 803 / 0 |
+| CAMeLBERT-mix | En | 31.5 | 0.0 | 26.5 | 584 / 0 / 234 |
+| CAMeLBERT-mix | Ar | 39.6 | 0.0 | 5.7 | 797 / 0 / 21 |
 
 - **Zero-shot Jais-2 is already a usable classifier:** 85.57 with the English prompt, about the mean of the 7 trained BERTs (86.32), 5.5 below trained Jais-2.
 - **Training still matters:** every LLM is 5.5 to 23.8 below its trained version (mean −11.3).

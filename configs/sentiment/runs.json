@@ -36,8 +36,8 @@
     "SR08-EESA-EM": "SR07-EESA-EM BERT runs repeated with 8 epochs instead of 3 (D-036 recipe; D-037): EESA train + 1,320 SG03-EESA-EM texts (English as matrix); epoch by training loss; 7 BERTs x 3 seeds, no LLM classifiers. Member = <classifier>_<generator>. Baseline SR05-EESA (real only, 8 epochs).",
     "SR09-EESA": "EESA real + SG04-EESA (D-038): EESA train + 2,640 generated dislike comments (1,320 NEG / 1,320 NEU; few-shot examples = the 15 EESA dev dislike comments most 8-epoch BERT runs get wrong, dev-contaminated); 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baseline SR05-EESA real only. Member = <classifier>_<generator>.",
     "SR09-random-EESA": "EESA real + SG04-random-EESA (D-038), the size-matched control for SR09-EESA: 2,640 dislike comments with random EESA train dislike comments as examples; 7 BERTs, 3 seeds, 8 epochs. Member = <classifier>_<generator>.",
-    "SR00-EnPrompt": "Zero-shot, no training (Ammar 2026-11-18): the 5 roster LLMs (4-bit) score EESA dev and test with an English prompt (prompts/sentiment/zeroshot_cls_en_v1.json); prediction = answer word (negative/neutral/positive, one token each) with the highest log-probability after the chat prompt (src/sentiment/zero_shot.py). Deterministic, one run per model. No class definitions or examples.",
-    "SR00-ArPrompt": "Zero-shot, no training (Ammar 2026-11-18): as SR00-EnPrompt, but with the Arabic (MSA) prompt (prompts/sentiment/zeroshot_cls_ar_v1.json) and answer words سلبي/محايد/إيجابي. These are 2-4 tokens each and scored as summed log-probability, so longer answer words (POS in most tokenizers) are at a disadvantage.",
+    "SR00-EnPrompt": "Zero-shot, no training (Ammar 2026-11-18): the 5 roster LLMs (4-bit) score EESA dev and test with an English prompt (prompts/sentiment/zeroshot_cls_en_v1.json); prediction = answer word (negative/neutral/positive, one token each) with the highest log-probability after the chat prompt (src/sentiment/zero_shot.py). Deterministic, one run per model. No class definitions or examples. BERT members (Ammar 2026-12-01): the 7 BERTs score the same splits with a cloze prompt (prompts/sentiment/zeroshot_cloze_en_v1.json) and the same answer words, read from the pre-trained masked-word head with one [MASK] per word piece (src/sentiment/zero_shot_bert.py); a different prompt form from the LLM members, and longer answer words are at a disadvantage.",
+    "SR00-ArPrompt": "Zero-shot, no training (Ammar 2026-11-18): as SR00-EnPrompt, but with the Arabic (MSA) prompt (prompts/sentiment/zeroshot_cls_ar_v1.json) and answer words سلبي/محايد/إيجابي. These are 2-4 tokens each and scored as summed log-probability, so longer answer words (POS in most tokenizers) are at a disadvantage. BERT members (Ammar 2026-12-01): the 7 BERTs score the same splits with a cloze prompt (prompts/sentiment/zeroshot_cloze_ar_v1.json) and the same answer words, read from the pre-trained masked-word head with one [MASK] per word piece (src/sentiment/zero_shot_bert.py); a different prompt form from the LLM members, and longer answer words are at a disadvantage.",
     "SR14-EESA": "RAG few-shot, no training (D-039): the 5 roster LLMs (4-bit) score EESA with the k most similar EESA train comments shown as labelled examples (prompt rag_fewshot_cls_en_v1, answer-word log-probability as SR00-EnPrompt; src/sentiment/rag_few_shot.py). Retrievers: openai (text-embedding-3-large), bm25, e5 (multilingual-e5-large, numpy search) and e5faiss (same embeddings, FAISS search). Dev scored for k = 4, 8, 16; test scored once, only for the k with the highest dev micro F1 (ties: higher dev macro F1, then smaller k), so the other k have no test row. Deterministic, one run each. Member = <LLM>_<retriever>_k<K>."
   },
   "run_data": {
@@ -2801,6 +2801,62 @@
     "sr00ar_eesa_falcon_h1": {
       "run": "SR00-ArPrompt",
       "model": "falcon_h1"
+    },
+    "sr00en_eesa_marbert": {
+      "run": "SR00-EnPrompt",
+      "model": "marbert"
+    },
+    "sr00en_eesa_marbertv2": {
+      "run": "SR00-EnPrompt",
+      "model": "marbertv2"
+    },
+    "sr00en_eesa_arabertv02_twitter": {
+      "run": "SR00-EnPrompt",
+      "model": "arabertv02_twitter"
+    },
+    "sr00en_eesa_arbert": {
+      "run": "SR00-EnPrompt",
+      "model": "arbert"
+    },
+    "sr00en_eesa_arbertv2": {
+      "run": "SR00-EnPrompt",
+      "model": "arbertv2"
+    },
+    "sr00en_eesa_camelbert_mix": {
+      "run": "SR00-EnPrompt",
+      "model": "camelbert_mix"
+    },
+    "sr00en_eesa_camelbert_da": {
+      "run": "SR00-EnPrompt",
+      "model": "camelbert_da"
+    },
+    "sr00ar_eesa_marbert": {
+      "run": "SR00-ArPrompt",
+      "model": "marbert"
+    },
+    "sr00ar_eesa_marbertv2": {
+      "run": "SR00-ArPrompt",
+      "model": "marbertv2"
+    },
+    "sr00ar_eesa_arabertv02_twitter": {
+      "run": "SR00-ArPrompt",
+      "model": "arabertv02_twitter"
+    },
+    "sr00ar_eesa_arbert": {
+      "run": "SR00-ArPrompt",
+      "model": "arbert"
+    },
+    "sr00ar_eesa_arbertv2": {
+      "run": "SR00-ArPrompt",
+      "model": "arbertv2"
+    },
+    "sr00ar_eesa_camelbert_mix": {
+      "run": "SR00-ArPrompt",
+      "model": "camelbert_mix"
+    },
+    "sr00ar_eesa_camelbert_da": {
+      "run": "SR00-ArPrompt",
+      "model": "camelbert_da"
     },
     "sr14_eesa_openai_numpy_qwen3_k4": {
       "run": "SR14-EESA",
