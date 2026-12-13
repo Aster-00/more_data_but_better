@@ -90,9 +90,10 @@ def main() -> None:
     p.add_argument("--chunk", type=int, default=8192)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--limit", type=int, default=None, help="use the tiny-mode pass (_limitN)")
+    p.add_argument("--run", default=None, help="reading pass, default sv01_<generator> (EESA: sv01_eesa_<generator>)")
     args = p.parse_args()
     t0 = time.time()
-    d = Path(f"data/steering/sv01_{args.generator}_neurons_pertext")
+    d = Path(f"data/steering/{args.run or 'sv01_' + args.generator}_neurons_pertext")
     if args.limit is not None:
         d = d.with_name(d.name + f"_limit{args.limit}")
 
@@ -114,7 +115,9 @@ def main() -> None:
         rows = json.load(f)
     keep = np.array([not r["sarcasm"] for r in rows])
     y = np.array([r["sentiment"] for r in rows])[keep]
-    mm = np.load(d / "per_text_mean.npy", mmap_mode="r")
+    # A small pass (EESA: about 3 GB) is read into memory; column slices of a memmap on disk are slow.
+    small = (d / "per_text_mean.npy").stat().st_size < 6 * 2**30
+    mm = np.load(d / "per_text_mean.npy", mmap_mode=None if small else "r")
     st = per_text_stats(mm, np.where(keep)[0], y, args.chunk)
     for i, c in enumerate(CLASSES):
         ap = st["ap"][i]

@@ -1717,6 +1717,210 @@ Per-class F1 (mean over seeds):
 | SR14-EESA-fanar_e5faiss_k4 | 82.7 | 54.7 | 83.6 | – | – | – |
 | SR14-EESA-fanar_bm25_k4 | 82.9 | 53.2 | 82.5 | – | – | – |
 
+## SR15-EESA: EESA real + SVG02-EESA (D-041): EESA train + 1,320 steered texts per generator. SVG02-EESA (D-041): SG01-EESA prompt (class named) + the class vector of each request added at the NEU-best layer of the with-label pilot SVGP-EESA (Fanar layer 27 alpha 0.4, Qwen3 23 / 0.2, Aya 19 / 0.4; equal strength). 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA (prompt only, same size). Member = <classifier>_<generator>.
+
+| ID | Seeds | Dev F1 | Dev P | Dev R | Dev acc | Dev F1-PN | Dev F1 per seed | Test F1 | Test acc | Test F1-PN | Best epoch | Min/seed | Result folder |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SR15-EESA-marbert_fanar | 3 | **91.36 ± 0.92** | 91.51 ± 0.81 | 91.24 ± 1.00 | 91.69 ± 0.86 | 92.47 ± 0.57 | 91.70 / 90.32 / 92.06 | **88.33 ± 0.29** | 89.28 ± 0.28 | 89.93 ± 0.31 | 8 / 7 / 8 | 2 | `sr15_eesa_marbert_fanar` |
+| SR15-EESA-marbert_aya | 3 | **91.15 ± 0.19** | 91.27 ± 0.14 | 91.05 ± 0.28 | 91.61 ± 0.19 | 92.20 ± 0.17 | 91.34 / 90.96 / 91.16 | **89.53 ± 0.34** | 90.30 ± 0.31 | 91.02 ± 0.20 | 8 / 7 / 8 | 2 | `sr15_eesa_marbert_aya` |
+| SR15-EESA-marbert_qwen3 | 3 | **90.94 ± 0.65** | 91.18 ± 0.43 | 90.74 ± 0.84 | 91.40 ± 0.60 | 92.15 ± 0.45 | 91.21 / 90.20 / 91.42 | **88.43 ± 0.65** | 89.24 ± 0.61 | 90.21 ± 0.49 | 8 / 7 / 8 | 2 | `sr15_eesa_marbert_qwen3` |
+| SR15-EESA-marbertv2_aya | 3 | **90.81 ± 0.38** | 90.62 ± 0.42 | 91.13 ± 0.25 | 91.24 ± 0.28 | 92.29 ± 0.08 | 90.46 / 91.21 / 90.75 | **88.63 ± 0.12** | 89.28 ± 0.19 | 90.69 ± 0.06 | 8 / 8 / 8 | 2 | `sr15_eesa_marbertv2_aya` |
+| SR15-EESA-marbertv2_fanar | 3 | **90.29 ± 1.05** | 90.17 ± 0.97 | 90.54 ± 1.01 | 90.75 ± 0.92 | 91.81 ± 0.53 | 89.24 / 91.34 / 90.29 | **88.50 ± 0.41** | 89.12 ± 0.32 | 90.56 ± 0.14 | 8 / 8 / 8 | 2 | `sr15_eesa_marbertv2_fanar` |
+| SR15-EESA-marbertv2_qwen3 | 3 | **90.11 ± 0.36** | 89.97 ± 0.32 | 90.35 ± 0.38 | 90.63 ± 0.28 | 91.54 ± 0.20 | 89.83 / 90.51 / 89.99 | **88.23 ± 0.69** | 88.88 ± 0.68 | 90.28 ± 0.73 | 8 / 8 / 8 | 2 | `sr15_eesa_marbertv2_qwen3` |
+| SR15-EESA-arabertv02_twitter_fanar | 3 | **87.35 ± 0.72** | 87.27 ± 0.61 | 87.47 ± 0.84 | 87.98 ± 0.55 | 88.62 ± 0.76 | 88.05 / 87.40 / 86.60 | **86.48 ± 0.79** | 87.16 ± 0.65 | 88.26 ± 0.77 | 8 / 8 / 8 | 2 | `sr15_eesa_arabertv02_twitter_fanar` |
+| SR15-EESA-arabertv02_twitter_aya | 3 | **86.99 ± 0.68** | 87.11 ± 0.51 | 87.01 ± 0.77 | 87.78 ± 0.61 | 87.99 ± 0.71 | 87.08 / 87.63 / 86.27 | **86.16 ± 0.32** | 86.88 ± 0.28 | 87.77 ± 0.38 | 8 / 8 / 8 | 2 | `sr15_eesa_arabertv02_twitter_aya` |
+| SR15-EESA-arabertv02_twitter_qwen3 | 3 | **86.54 ± 0.88** | 86.54 ± 0.77 | 86.59 ± 0.97 | 87.41 ± 0.73 | 87.81 ± 1.01 | 86.63 / 87.37 / 85.62 | **85.64 ± 0.37** | 86.55 ± 0.32 | 87.40 ± 0.48 | 8 / 8 / 8 | 2 | `sr15_eesa_arabertv02_twitter_qwen3` |
+| SR15-EESA-arbert_aya | 3 | **86.07 ± 0.94** | 86.27 ± 0.56 | 86.00 ± 1.21 | 86.84 ± 0.81 | 87.78 ± 1.14 | 85.05 / 86.27 / 86.90 | **85.95 ± 0.04** | 87.00 ± 0.07 | 87.06 ± 0.37 | 8 / 8 / 8 | 2 | `sr15_eesa_arbert_aya` |
+| SR15-EESA-arbert_fanar | 3 | **86.05 ± 0.40** | 86.09 ± 0.52 | 86.03 ± 0.30 | 86.72 ± 0.28 | 87.87 ± 0.35 | 86.50 / 85.74 / 85.92 | **86.23 ± 0.79** | 87.25 ± 0.67 | 87.53 ± 0.74 | 8 / 8 / 8 | 2 | `sr15_eesa_arbert_fanar` |
+| SR15-EESA-arbert_qwen3 | 3 | **85.88 ± 0.06** | 86.08 ± 0.21 | 85.74 ± 0.08 | 86.72 ± 0.07 | 87.32 ± 0.28 | 85.85 / 85.84 / 85.94 | **85.98 ± 0.60** | 87.00 ± 0.60 | 87.19 ± 0.45 | 8 / 8 / 8 | 2 | `sr15_eesa_arbert_qwen3` |
+| SR15-EESA-camelbert_mix_aya | 3 | **84.82 ± 0.18** | 84.63 ± 0.38 | 85.49 ± 0.20 | 85.57 ± 0.21 | 86.83 ± 0.27 | 84.75 / 85.03 / 84.67 | **83.25 ± 0.87** | 84.27 ± 0.78 | 84.61 ± 0.63 | 8 / 8 / 8 | 2 | `sr15_eesa_camelbert_mix_aya` |
+| SR15-EESA-camelbert_mix_fanar | 3 | **84.75 ± 1.14** | 84.65 ± 1.13 | 85.45 ± 1.11 | 85.57 ± 1.04 | 86.79 ± 1.32 | 83.56 / 84.85 / 85.84 | **83.62 ± 0.68** | 84.64 ± 0.55 | 84.77 ± 0.59 | 8 / 8 / 8 | 2 | `sr15_eesa_camelbert_mix_fanar` |
+| SR15-EESA-camelbert_mix_qwen3 | 3 | **84.37 ± 0.51** | 84.30 ± 0.48 | 84.81 ± 0.45 | 85.25 ± 0.49 | 86.13 ± 0.60 | 84.46 / 83.82 / 84.82 | **83.16 ± 0.78** | 84.23 ± 0.68 | 84.48 ± 0.57 | 8 / 8 / 8 | 2 | `sr15_eesa_camelbert_mix_qwen3` |
+| SR15-EESA-arbertv2_qwen3 | 3 | **84.26 ± 0.65** | 84.56 ± 0.91 | 84.28 ± 0.33 | 85.21 ± 0.56 | 86.59 ± 0.30 | 83.79 / 83.99 / 85.00 | **83.93 ± 0.69** | 85.00 ± 0.60 | 85.51 ± 0.72 | 8 / 8 / 8 | 2 | `sr15_eesa_arbertv2_qwen3` |
+| SR15-EESA-arbertv2_aya | 3 | **84.22 ± 0.65** | 84.36 ± 0.70 | 84.53 ± 0.50 | 85.13 ± 0.58 | 86.74 ± 0.83 | 84.37 / 83.50 / 84.77 | **83.92 ± 0.43** | 84.96 ± 0.32 | 85.77 ± 0.43 | 8 / 8 / 8 | 2 | `sr15_eesa_arbertv2_aya` |
+| SR15-EESA-arbertv2_fanar | 3 | **84.07 ± 0.44** | 84.33 ± 0.63 | 84.46 ± 0.21 | 84.92 ± 0.31 | 86.61 ± 0.31 | 84.16 / 83.60 / 84.46 | **83.36 ± 0.73** | 84.56 ± 0.80 | 85.18 ± 0.41 | 8 / 8 / 8 | 2 | `sr15_eesa_arbertv2_fanar` |
+| SR15-EESA-camelbert_da_qwen3 | 3 | **83.34 ± 0.46** | 83.06 ± 0.46 | 83.72 ± 0.45 | 84.11 ± 0.42 | 84.86 ± 0.29 | 83.57 / 82.81 / 83.64 | **82.52 ± 0.47** | 83.41 ± 0.46 | 83.97 ± 0.31 | 8 / 8 / 8 | 2 | `sr15_eesa_camelbert_da_qwen3` |
+| SR15-EESA-camelbert_da_aya | 3 | **83.13 ± 1.03** | 82.85 ± 1.01 | 83.59 ± 0.97 | 83.90 ± 1.02 | 84.74 ± 0.80 | 83.38 / 81.99 / 84.02 | **82.94 ± 0.75** | 83.86 ± 0.65 | 84.22 ± 0.58 | 8 / 8 / 8 | 2 | `sr15_eesa_camelbert_da_aya` |
+| SR15-EESA-camelbert_da_fanar | 3 | **82.73 ± 0.84** | 82.44 ± 0.83 | 83.18 ± 0.83 | 83.54 ± 0.80 | 84.11 ± 0.91 | 82.65 / 81.94 / 83.61 | **83.30 ± 0.40** | 84.07 ± 0.35 | 84.56 ± 0.61 | 8 / 8 / 8 | 2 | `sr15_eesa_camelbert_da_fanar` |
+
+Per-class F1 (mean over seeds):
+
+| ID | Dev NEG | Dev NEU | Dev POS | Test NEG | Test NEU | Test POS |
+|---|---|---|---|---|---|---|
+| SR15-EESA-marbert_fanar | 91.3 | 89.1 | 93.7 | 86.0 | 85.1 | 93.9 |
+| SR15-EESA-marbert_aya | 90.3 | 89.1 | 94.1 | 87.8 | 86.6 | 94.2 |
+| SR15-EESA-marbert_qwen3 | 90.3 | 88.5 | 94.0 | 87.1 | 84.9 | 93.4 |
+| SR15-EESA-marbertv2_aya | 90.6 | 87.8 | 94.0 | 87.9 | 84.5 | 93.5 |
+| SR15-EESA-marbertv2_fanar | 90.1 | 87.3 | 93.5 | 88.2 | 84.4 | 92.9 |
+| SR15-EESA-marbertv2_qwen3 | 89.4 | 87.2 | 93.7 | 87.7 | 84.1 | 92.9 |
+| SR15-EESA-arabertv02_twitter_fanar | 85.7 | 84.8 | 91.5 | 85.1 | 82.9 | 91.5 |
+| SR15-EESA-arabertv02_twitter_aya | 84.2 | 85.0 | 91.8 | 84.2 | 82.9 | 91.4 |
+| SR15-EESA-arabertv02_twitter_qwen3 | 83.7 | 84.0 | 91.9 | 83.1 | 82.1 | 91.7 |
+| SR15-EESA-arbert_aya | 84.4 | 82.7 | 91.2 | 82.3 | 83.7 | 91.8 |
+| SR15-EESA-arbert_fanar | 85.1 | 82.4 | 90.6 | 83.1 | 83.6 | 92.0 |
+| SR15-EESA-arbert_qwen3 | 83.6 | 83.0 | 91.1 | 82.7 | 83.6 | 91.6 |
+| SR15-EESA-camelbert_mix_aya | 83.7 | 80.8 | 89.9 | 79.5 | 80.5 | 89.7 |
+| SR15-EESA-camelbert_mix_fanar | 83.4 | 80.7 | 90.2 | 79.7 | 81.3 | 89.8 |
+| SR15-EESA-camelbert_mix_qwen3 | 82.4 | 80.8 | 89.9 | 79.4 | 80.5 | 89.5 |
+| SR15-EESA-arbertv2_qwen3 | 83.2 | 79.6 | 90.0 | 81.2 | 80.8 | 89.9 |
+| SR15-EESA-arbertv2_aya | 83.6 | 79.2 | 89.9 | 81.5 | 80.2 | 90.0 |
+| SR15-EESA-arbertv2_fanar | 83.8 | 79.0 | 89.4 | 80.3 | 79.7 | 90.1 |
+| SR15-EESA-camelbert_da_qwen3 | 81.2 | 80.3 | 88.5 | 79.9 | 79.6 | 88.1 |
+| SR15-EESA-camelbert_da_aya | 81.2 | 79.9 | 88.3 | 79.8 | 80.4 | 88.7 |
+| SR15-EESA-camelbert_da_fanar | 80.3 | 80.0 | 88.0 | 80.8 | 80.8 | 88.3 |
+
+## SR16-EESA: EESA real + SVG03-EESA (D-041): EESA train + 1,320 steered texts per generator. SVG03-EESA (D-041): as SVG02-EESA at the NEG-best layer of SVGP-EESA; Qwen3 only (layer 28, alpha 0.2), because for Fanar and Aya NEG is 0.96-1.00 with the prompt alone and no other layer is better. 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA (prompt only, same size). Member = <classifier>_<generator>.
+
+| ID | Seeds | Dev F1 | Dev P | Dev R | Dev acc | Dev F1-PN | Dev F1 per seed | Test F1 | Test acc | Test F1-PN | Best epoch | Min/seed | Result folder |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SR16-EESA-marbert_qwen3 | 3 | **91.32 ± 0.36** | 91.49 ± 0.08 | 91.19 ± 0.61 | 91.77 ± 0.31 | 92.37 ± 0.26 | 91.66 / 90.94 / 91.36 | **88.06 ± 0.90** | 89.04 ± 0.86 | 89.78 ± 0.64 | 8 / 7 / 8 | 2 | `sr16_eesa_marbert_qwen3` |
+| SR16-EESA-marbertv2_qwen3 | 3 | **89.85 ± 0.95** | 89.73 ± 0.92 | 90.20 ± 0.80 | 90.42 ± 0.81 | 91.28 ± 0.68 | 88.96 / 89.74 / 90.85 | **87.93 ± 0.44** | 88.71 ± 0.35 | 89.76 ± 0.51 | 8 / 8 / 8 | 2 | `sr16_eesa_marbertv2_qwen3` |
+| SR16-EESA-arabertv02_twitter_qwen3 | 3 | **86.94 ± 0.96** | 86.82 ± 0.92 | 87.10 ± 1.00 | 87.69 ± 0.92 | 88.11 ± 1.00 | 86.93 / 87.91 / 85.99 | **85.03 ± 0.24** | 85.86 ± 0.19 | 86.94 ± 0.30 | 8 / 8 / 8 | 2 | `sr16_eesa_arabertv02_twitter_qwen3` |
+| SR16-EESA-arbert_qwen3 | 3 | **86.19 ± 0.43** | 86.45 ± 0.38 | 85.98 ± 0.50 | 86.96 ± 0.35 | 87.85 ± 0.63 | 85.70 / 86.39 / 86.48 | **86.22 ± 0.88** | 87.29 ± 0.76 | 87.33 ± 0.93 | 8 / 8 / 8 | 2 | `sr16_eesa_arbert_qwen3` |
+| SR16-EESA-arbertv2_qwen3 | 3 | **84.89 ± 0.53** | 85.05 ± 0.63 | 85.06 ± 0.43 | 85.78 ± 0.49 | 87.35 ± 0.72 | 84.44 / 84.77 / 85.47 | **83.52 ± 1.21** | 84.72 ± 1.00 | 85.44 ± 1.40 | 8 / 8 / 8 | 2 | `sr16_eesa_arbertv2_qwen3` |
+| SR16-EESA-camelbert_mix_qwen3 | 3 | **84.79 ± 0.26** | 84.63 ± 0.34 | 85.32 ± 0.25 | 85.57 ± 0.24 | 86.56 ± 0.16 | 84.53 / 85.05 / 84.79 | **83.36 ± 0.99** | 84.43 ± 0.87 | 84.64 ± 0.90 | 8 / 8 / 8 | 2 | `sr16_eesa_camelbert_mix_qwen3` |
+| SR16-EESA-camelbert_da_qwen3 | 3 | **82.68 ± 1.03** | 82.41 ± 1.04 | 83.15 ± 0.92 | 83.41 ± 0.98 | 84.60 ± 0.74 | 83.68 / 81.63 / 82.73 | **82.36 ± 0.37** | 83.21 ± 0.35 | 83.90 ± 0.09 | 8 / 8 / 8 | 2 | `sr16_eesa_camelbert_da_qwen3` |
+
+Per-class F1 (mean over seeds):
+
+| ID | Dev NEG | Dev NEU | Dev POS | Test NEG | Test NEU | Test POS |
+|---|---|---|---|---|---|---|
+| SR16-EESA-marbert_qwen3 | 90.5 | 89.2 | 94.2 | 85.9 | 84.6 | 93.7 |
+| SR16-EESA-marbertv2_qwen3 | 88.9 | 87.0 | 93.6 | 86.6 | 84.3 | 92.9 |
+| SR16-EESA-arabertv02_twitter_qwen3 | 84.5 | 84.6 | 91.7 | 83.1 | 81.2 | 90.8 |
+| SR16-EESA-arbert_qwen3 | 84.6 | 82.9 | 91.1 | 82.8 | 84.0 | 91.9 |
+| SR16-EESA-arbertv2_qwen3 | 84.3 | 80.0 | 90.4 | 80.6 | 79.7 | 90.2 |
+| SR16-EESA-camelbert_mix_qwen3 | 83.2 | 81.2 | 89.9 | 79.5 | 80.8 | 89.8 |
+| SR16-EESA-camelbert_da_qwen3 | 81.5 | 78.9 | 87.7 | 80.2 | 79.3 | 87.6 |
+
+## SR17-EESA: EESA real + SNG01-EESA (D-041): EESA train + 1,320 steered texts per generator. SNG01-EESA (D-041): SG01-EESA prompt + the LAPE neurons of each request's class amplified x2 (x4 and above harm the text, SNG00-EESA). 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA (prompt only, same size). Member = <classifier>_<generator>.
+
+| ID | Seeds | Dev F1 | Dev P | Dev R | Dev acc | Dev F1-PN | Dev F1 per seed | Test F1 | Test acc | Test F1-PN | Best epoch | Min/seed | Result folder |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SR17-EESA-marbert_aya | 3 | **91.35 ± 0.09** | 91.36 ± 0.08 | 91.34 ± 0.11 | 91.77 ± 0.14 | 92.41 ± 0.07 | 91.32 / 91.27 / 91.45 | **87.83 ± 0.34** | 88.71 ± 0.35 | 89.41 ± 0.27 | 8 / 7 / 7 | 2 | `sr17_eesa_marbert_aya` |
+| SR17-EESA-marbert_fanar | 3 | **90.98 ± 0.36** | 91.06 ± 0.44 | 90.94 ± 0.30 | 91.40 ± 0.31 | 92.27 ± 0.38 | 91.36 / 90.94 / 90.65 | **87.88 ± 0.25** | 88.67 ± 0.28 | 89.63 ± 0.32 | 8 / 7 / 8 | 2 | `sr17_eesa_marbert_fanar` |
+| SR17-EESA-marbert_qwen3 | 3 | **90.84 ± 0.63** | 90.97 ± 0.58 | 90.72 ± 0.71 | 91.28 ± 0.62 | 92.00 ± 0.31 | 91.53 / 90.65 / 90.32 | **87.67 ± 0.46** | 88.59 ± 0.37 | 89.61 ± 0.37 | 8 / 7 / 8 | 2 | `sr17_eesa_marbert_qwen3` |
+| SR17-EESA-marbertv2_aya | 3 | **90.64 ± 0.31** | 90.38 ± 0.33 | 90.95 ± 0.25 | 90.91 ± 0.28 | 92.08 ± 0.16 | 90.28 / 90.83 / 90.80 | **88.50 ± 0.07** | 89.08 ± 0.07 | 90.62 ± 0.27 | 7 / 8 / 8 | 2 | `sr17_eesa_marbertv2_aya` |
+| SR17-EESA-marbertv2_qwen3 | 3 | **89.41 ± 0.29** | 89.29 ± 0.48 | 89.71 ± 0.18 | 89.98 ± 0.21 | 91.09 ± 0.38 | 89.38 / 89.14 / 89.71 | **88.44 ± 0.26** | 89.12 ± 0.32 | 90.47 ± 0.19 | 8 / 8 / 8 | 2 | `sr17_eesa_marbertv2_qwen3` |
+| SR17-EESA-marbertv2_fanar | 3 | **89.08 ± 0.93** | 89.00 ± 0.84 | 89.35 ± 0.88 | 89.57 ± 0.75 | 90.97 ± 0.51 | 88.04 / 89.82 / 89.38 | **88.45 ± 0.21** | 89.04 ± 0.35 | 90.60 ± 0.15 | 8 / 8 / 8 | 2 | `sr17_eesa_marbertv2_fanar` |
+| SR17-EESA-arabertv02_twitter_aya | 3 | **87.10 ± 0.74** | 87.21 ± 0.58 | 87.14 ± 0.82 | 87.82 ± 0.75 | 88.20 ± 0.86 | 86.50 / 87.92 / 86.88 | **85.10 ± 0.52** | 85.82 ± 0.44 | 86.87 ± 0.43 | 8 / 8 / 8 | 2 | `sr17_eesa_arabertv02_twitter_aya` |
+| SR17-EESA-arabertv02_twitter_qwen3 | 3 | **87.07 ± 0.98** | 86.99 ± 0.85 | 87.18 ± 1.09 | 87.73 ± 0.81 | 88.24 ± 0.99 | 86.94 / 88.10 / 86.16 | **85.38 ± 0.14** | 86.27 ± 0.19 | 87.28 ± 0.30 | 8 / 8 / 8 | 2 | `sr17_eesa_arabertv02_twitter_qwen3` |
+| SR17-EESA-arbert_qwen3 | 3 | **86.05 ± 0.98** | 86.25 ± 0.64 | 85.94 ± 1.31 | 86.76 ± 0.93 | 87.60 ± 0.97 | 85.19 / 87.12 / 85.84 | **86.01 ± 0.30** | 87.08 ± 0.39 | 87.22 ± 0.34 | 8 / 8 / 8 | 2 | `sr17_eesa_arbert_qwen3` |
+| SR17-EESA-arabertv02_twitter_fanar | 3 | **85.94 ± 0.40** | 86.00 ± 0.35 | 85.98 ± 0.54 | 86.67 ± 0.32 | 87.22 ± 0.31 | 86.25 / 86.09 / 85.48 | **85.49 ± 0.57** | 86.15 ± 0.58 | 87.38 ± 0.59 | 8 / 8 / 8 | 2 | `sr17_eesa_arabertv02_twitter_fanar` |
+| SR17-EESA-arbert_aya | 3 | **85.86 ± 0.08** | 86.16 ± 0.18 | 85.76 ± 0.05 | 86.67 ± 0.12 | 87.49 ± 0.24 | 85.77 / 85.89 / 85.93 | **85.20 ± 1.02** | 86.15 ± 0.98 | 86.62 ± 1.04 | 8 / 8 / 8 | 2 | `sr17_eesa_arbert_aya` |
+| SR17-EESA-arbert_fanar | 3 | **85.29 ± 1.11** | 85.72 ± 1.14 | 85.13 ± 1.19 | 86.02 ± 0.98 | 86.84 ± 1.24 | 85.34 / 84.16 / 86.38 | **85.43 ± 0.44** | 86.39 ± 0.37 | 86.75 ± 0.27 | 8 / 8 / 8 | 2 | `sr17_eesa_arbert_fanar` |
+| SR17-EESA-arbertv2_aya | 3 | **85.09 ± 0.88** | 84.98 ± 0.89 | 85.56 ± 0.77 | 85.94 ± 0.68 | 87.44 ± 0.75 | 85.01 / 84.26 / 86.01 | **83.47 ± 0.53** | 84.35 ± 0.44 | 85.54 ± 0.63 | 8 / 8 / 8 | 2 | `sr17_eesa_arbertv2_aya` |
+| SR17-EESA-camelbert_mix_aya | 3 | **84.72 ± 0.51** | 84.46 ± 0.61 | 85.35 ± 0.46 | 85.41 ± 0.51 | 86.70 ± 0.73 | 84.14 / 85.12 / 84.88 | **83.30 ± 0.52** | 84.23 ± 0.42 | 84.71 ± 0.28 | 8 / 8 / 8 | 2 | `sr17_eesa_camelbert_mix_aya` |
+| SR17-EESA-camelbert_mix_fanar | 3 | **84.31 ± 0.24** | 84.12 ± 0.38 | 84.93 ± 0.21 | 85.17 ± 0.28 | 86.30 ± 0.45 | 84.04 / 84.43 / 84.47 | **83.93 ± 1.02** | 84.84 ± 0.92 | 85.08 ± 0.77 | 8 / 8 / 8 | 2 | `sr17_eesa_camelbert_mix_fanar` |
+| SR17-EESA-arbertv2_qwen3 | 3 | **84.26 ± 0.02** | 84.64 ± 0.06 | 84.19 ± 0.12 | 85.13 ± 0.07 | 86.44 ± 0.14 | 84.27 / 84.26 / 84.24 | **83.49 ± 0.89** | 84.68 ± 0.78 | 85.16 ± 0.98 | 8 / 8 / 8 | 2 | `sr17_eesa_arbertv2_qwen3` |
+| SR17-EESA-camelbert_mix_qwen3 | 3 | **84.25 ± 0.86** | 84.18 ± 0.80 | 84.79 ± 0.77 | 85.13 ± 0.81 | 85.94 ± 0.81 | 83.92 / 83.61 / 85.23 | **83.89 ± 0.51** | 84.88 ± 0.51 | 85.01 ± 0.23 | 8 / 8 / 8 | 2 | `sr17_eesa_camelbert_mix_qwen3` |
+| SR17-EESA-arbertv2_fanar | 3 | **84.11 ± 0.77** | 84.20 ± 0.86 | 84.18 ± 0.60 | 84.96 ± 0.65 | 86.29 ± 0.41 | 84.35 / 83.25 / 84.72 | **83.00 ± 1.17** | 84.03 ± 1.04 | 84.74 ± 1.06 | 8 / 8 / 8 | 2 | `sr17_eesa_arbertv2_fanar` |
+| SR17-EESA-camelbert_da_qwen3 | 3 | **83.11 ± 0.86** | 82.81 ± 0.83 | 83.49 ± 0.91 | 83.82 ± 0.81 | 84.54 ± 1.02 | 83.43 / 82.14 / 83.75 | **83.23 ± 0.47** | 83.94 ± 0.43 | 84.76 ± 0.29 | 8 / 8 / 8 | 2 | `sr17_eesa_camelbert_da_qwen3` |
+| SR17-EESA-camelbert_da_aya | 3 | **82.94 ± 0.79** | 82.64 ± 0.80 | 83.36 ± 0.75 | 83.66 ± 0.70 | 84.37 ± 0.68 | 83.14 / 82.07 / 83.62 | **82.34 ± 0.56** | 83.17 ± 0.51 | 83.79 ± 0.44 | 8 / 8 / 8 | 2 | `sr17_eesa_camelbert_da_aya` |
+| SR17-EESA-camelbert_da_fanar | 3 | **82.25 ± 0.98** | 81.96 ± 1.00 | 82.64 ± 0.94 | 83.01 ± 0.92 | 83.77 ± 0.92 | 82.38 / 81.21 / 83.16 | **82.84 ± 0.61** | 83.66 ± 0.55 | 84.25 ± 0.59 | 8 / 8 / 8 | 2 | `sr17_eesa_camelbert_da_fanar` |
+
+Per-class F1 (mean over seeds):
+
+| ID | Dev NEG | Dev NEU | Dev POS | Test NEG | Test NEU | Test POS |
+|---|---|---|---|---|---|---|
+| SR17-EESA-marbert_aya | 90.6 | 89.2 | 94.2 | 85.7 | 84.7 | 93.1 |
+| SR17-EESA-marbert_fanar | 90.6 | 88.4 | 94.0 | 86.3 | 84.4 | 93.0 |
+| SR17-EESA-marbert_qwen3 | 90.2 | 88.5 | 93.8 | 86.0 | 83.8 | 93.2 |
+| SR17-EESA-marbertv2_aya | 91.1 | 87.8 | 93.0 | 88.3 | 84.3 | 93.0 |
+| SR17-EESA-marbertv2_qwen3 | 88.9 | 86.0 | 93.3 | 87.8 | 84.4 | 93.2 |
+| SR17-EESA-marbertv2_fanar | 89.3 | 85.3 | 92.6 | 88.4 | 84.2 | 92.8 |
+| SR17-EESA-arabertv02_twitter_aya | 84.7 | 84.9 | 91.7 | 83.2 | 81.6 | 90.5 |
+| SR17-EESA-arabertv02_twitter_qwen3 | 85.1 | 84.7 | 91.4 | 83.1 | 81.6 | 91.4 |
+| SR17-EESA-arbert_qwen3 | 84.5 | 83.0 | 90.7 | 82.5 | 83.6 | 91.9 |
+| SR17-EESA-arabertv02_twitter_fanar | 83.7 | 83.4 | 90.7 | 84.1 | 81.7 | 90.6 |
+| SR17-EESA-arbert_aya | 83.6 | 82.6 | 91.3 | 82.2 | 82.4 | 91.1 |
+| SR17-EESA-arbert_fanar | 83.4 | 82.2 | 90.3 | 82.4 | 82.8 | 91.1 |
+| SR17-EESA-arbertv2_aya | 84.2 | 80.4 | 90.7 | 81.8 | 79.3 | 89.2 |
+| SR17-EESA-camelbert_mix_aya | 83.8 | 80.8 | 89.5 | 80.2 | 80.5 | 89.2 |
+| SR17-EESA-camelbert_mix_fanar | 82.6 | 80.3 | 90.0 | 80.4 | 81.6 | 89.8 |
+| SR17-EESA-arbertv2_qwen3 | 83.5 | 79.9 | 89.4 | 80.4 | 80.1 | 89.9 |
+| SR17-EESA-camelbert_mix_qwen3 | 82.1 | 80.9 | 89.7 | 80.3 | 81.6 | 89.8 |
+| SR17-EESA-arbertv2_fanar | 83.1 | 79.7 | 89.5 | 80.3 | 79.5 | 89.2 |
+| SR17-EESA-camelbert_da_qwen3 | 81.1 | 80.2 | 87.9 | 81.6 | 80.2 | 88.0 |
+| SR17-EESA-camelbert_da_aya | 80.9 | 80.1 | 87.8 | 79.7 | 79.4 | 87.8 |
+| SR17-EESA-camelbert_da_fanar | 80.2 | 79.2 | 87.4 | 80.3 | 80.0 | 88.2 |
+
+## SR18-EESA: EESA real + SNG02-EESA (D-041): EESA train + 1,320 steered texts per generator. SNG02-EESA (D-041): SG01-EESA prompt + the AP neurons (top / bottom 1,000) of each request's class fixed to the class median. 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA (prompt only, same size). Member = <classifier>_<generator>.
+
+| ID | Seeds | Dev F1 | Dev P | Dev R | Dev acc | Dev F1-PN | Dev F1 per seed | Test F1 | Test acc | Test F1-PN | Best epoch | Min/seed | Result folder |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SR18-EESA-marbert_qwen3 | 3 | **91.09 ± 0.23** | 91.07 ± 0.16 | 91.12 ± 0.31 | 91.52 ± 0.28 | 91.98 ± 0.08 | 91.22 / 90.82 / 91.22 | **88.09 ± 0.91** | 88.96 ± 0.80 | 89.90 ± 0.90 | 8 / 8 / 8 | 2 | `sr18_eesa_marbert_qwen3` |
+| SR18-EESA-marbert_fanar | 3 | **91.08 ± 0.13** | 91.18 ± 0.11 | 90.98 ± 0.15 | 91.36 ± 0.14 | 92.35 ± 0.13 | 90.94 / 91.20 / 91.09 | **88.41 ± 0.42** | 89.20 ± 0.35 | 90.06 ± 0.56 | 8 / 7 / 8 | 2 | `sr18_eesa_marbert_fanar` |
+| SR18-EESA-marbert_aya | 3 | **90.78 ± 0.38** | 90.87 ± 0.46 | 90.74 ± 0.30 | 91.24 ± 0.31 | 91.88 ± 0.51 | 90.69 / 91.19 / 90.45 | **87.13 ± 0.37** | 88.06 ± 0.35 | 89.20 ± 0.06 | 8 / 7 / 7 | 2 | `sr18_eesa_marbert_aya` |
+| SR18-EESA-marbertv2_aya | 3 | **90.14 ± 0.50** | 89.97 ± 0.44 | 90.38 ± 0.51 | 90.46 ± 0.32 | 91.67 ± 0.55 | 89.57 / 90.35 / 90.50 | **88.42 ± 0.40** | 89.00 ± 0.37 | 90.49 ± 0.27 | 7 / 8 / 8 | 2 | `sr18_eesa_marbertv2_aya` |
+| SR18-EESA-marbertv2_fanar | 3 | **89.28 ± 0.44** | 89.18 ± 0.50 | 89.61 ± 0.20 | 89.73 ± 0.24 | 91.11 ± 0.38 | 88.82 / 89.33 / 89.69 | **88.80 ± 0.22** | 89.45 ± 0.19 | 90.84 ± 0.18 | 8 / 8 / 8 | 2 | `sr18_eesa_marbertv2_fanar` |
+| SR18-EESA-marbertv2_qwen3 | 3 | **88.93 ± 0.86** | 88.78 ± 0.78 | 89.31 ± 0.82 | 89.53 ± 0.75 | 90.95 ± 0.65 | 88.72 / 89.87 / 88.18 | **87.97 ± 0.80** | 88.63 ± 0.76 | 90.25 ± 0.46 | 8 / 8 / 8 | 2 | `sr18_eesa_marbertv2_qwen3` |
+| SR18-EESA-arabertv02_twitter_aya | 3 | **87.49 ± 1.06** | 87.51 ± 0.92 | 87.58 ± 1.11 | 88.18 ± 0.99 | 88.73 ± 1.03 | 87.38 / 88.60 / 86.49 | **85.37 ± 0.65** | 86.10 ± 0.51 | 87.28 ± 0.81 | 8 / 8 / 8 | 2 | `sr18_eesa_arabertv02_twitter_aya` |
+| SR18-EESA-arabertv02_twitter_qwen3 | 3 | **86.84 ± 1.21** | 86.75 ± 1.13 | 86.94 ± 1.29 | 87.61 ± 1.04 | 87.89 ± 0.93 | 86.93 / 87.99 / 85.58 | **85.61 ± 0.64** | 86.35 ± 0.62 | 87.42 ± 0.71 | 8 / 8 / 8 | 2 | `sr18_eesa_arabertv02_twitter_qwen3` |
+| SR18-EESA-arabertv02_twitter_fanar | 3 | **86.22 ± 0.99** | 86.23 ± 0.83 | 86.24 ± 1.13 | 86.92 ± 0.88 | 87.58 ± 0.99 | 86.04 / 87.29 / 85.33 | **85.51 ± 0.34** | 86.27 ± 0.25 | 87.19 ± 0.42 | 8 / 8 / 8 | 2 | `sr18_eesa_arabertv02_twitter_fanar` |
+| SR18-EESA-arbert_aya | 3 | **86.00 ± 0.53** | 86.40 ± 0.45 | 85.83 ± 0.68 | 86.96 ± 0.49 | 87.43 ± 0.37 | 85.46 / 86.03 / 86.52 | **85.26 ± 0.90** | 86.19 ± 0.88 | 86.91 ± 0.72 | 8 / 8 / 8 | 2 | `sr18_eesa_arbert_aya` |
+| SR18-EESA-arbert_qwen3 | 3 | **85.76 ± 0.54** | 86.00 ± 0.40 | 85.62 ± 0.62 | 86.55 ± 0.44 | 87.33 ± 0.65 | 85.54 / 85.37 / 86.37 | **86.23 ± 0.35** | 87.20 ± 0.28 | 87.55 ± 0.35 | 8 / 8 / 8 | 2 | `sr18_eesa_arbert_qwen3` |
+| SR18-EESA-arbert_fanar | 3 | **85.51 ± 1.06** | 85.72 ± 0.82 | 85.46 ± 1.30 | 86.19 ± 0.95 | 87.20 ± 1.08 | 84.87 / 86.73 / 84.93 | **85.79 ± 0.34** | 86.76 ± 0.28 | 87.01 ± 0.32 | 8 / 8 / 8 | 2 | `sr18_eesa_arbert_fanar` |
+| SR18-EESA-camelbert_mix_aya | 3 | **84.77 ± 0.96** | 84.59 ± 0.95 | 85.44 ± 0.93 | 85.57 ± 0.86 | 86.62 ± 0.87 | 83.82 / 84.75 / 85.74 | **82.73 ± 0.86** | 83.70 ± 0.75 | 84.13 ± 0.50 | 8 / 8 / 8 | 2 | `sr18_eesa_camelbert_mix_aya` |
+| SR18-EESA-arbertv2_aya | 3 | **84.59 ± 0.54** | 84.68 ± 0.61 | 84.92 ± 0.48 | 85.49 ± 0.46 | 87.12 ± 0.74 | 84.75 / 83.99 / 85.04 | **84.05 ± 0.84** | 84.96 ± 0.74 | 86.02 ± 0.83 | 8 / 8 / 8 | 2 | `sr18_eesa_arbertv2_aya` |
+| SR18-EESA-camelbert_mix_qwen3 | 3 | **84.43 ± 0.60** | 84.28 ± 0.59 | 84.95 ± 0.57 | 85.21 ± 0.53 | 86.09 ± 0.71 | 84.80 / 84.74 / 83.74 | **83.72 ± 0.45** | 84.72 ± 0.42 | 85.02 ± 0.19 | 8 / 8 / 8 | 2 | `sr18_eesa_camelbert_mix_qwen3` |
+| SR18-EESA-camelbert_mix_fanar | 3 | **84.27 ± 0.32** | 84.14 ± 0.32 | 84.91 ± 0.31 | 85.09 ± 0.32 | 86.21 ± 0.48 | 84.09 / 84.07 / 84.64 | **83.77 ± 0.41** | 84.76 ± 0.37 | 85.00 ± 0.45 | 8 / 8 / 8 | 2 | `sr18_eesa_camelbert_mix_fanar` |
+| SR18-EESA-arbertv2_fanar | 3 | **84.18 ± 0.72** | 84.00 ± 0.89 | 84.61 ± 0.49 | 84.96 ± 0.73 | 86.38 ± 0.83 | 83.51 / 84.09 / 84.95 | **83.64 ± 0.68** | 84.56 ± 0.60 | 85.22 ± 0.66 | 8 / 8 / 8 | 2 | `sr18_eesa_arbertv2_fanar` |
+| SR18-EESA-arbertv2_qwen3 | 3 | **83.39 ± 0.37** | 83.62 ± 0.53 | 83.45 ± 0.27 | 84.47 ± 0.24 | 85.80 ± 0.17 | 83.39 / 83.02 / 83.76 | **84.05 ± 0.57** | 85.00 ± 0.49 | 85.89 ± 0.50 | 8 / 8 / 8 | 2 | `sr18_eesa_arbertv2_qwen3` |
+| SR18-EESA-camelbert_da_fanar | 3 | **82.94 ± 0.94** | 82.59 ± 1.00 | 83.42 ± 0.81 | 83.58 ± 0.93 | 84.23 ± 0.88 | 83.54 / 81.86 / 83.43 | **82.03 ± 0.26** | 82.93 ± 0.31 | 83.64 ± 0.51 | 8 / 8 / 8 | 2 | `sr18_eesa_camelbert_da_fanar` |
+| SR18-EESA-camelbert_da_qwen3 | 3 | **82.36 ± 0.10** | 82.04 ± 0.12 | 82.84 ± 0.08 | 83.17 ± 0.07 | 83.67 ± 0.16 | 82.25 / 82.44 / 82.40 | **82.99 ± 0.30** | 83.74 ± 0.24 | 84.43 ± 0.28 | 8 / 8 / 8 | 2 | `sr18_eesa_camelbert_da_qwen3` |
+| SR18-EESA-camelbert_da_aya | 3 | **82.12 ± 0.28** | 81.81 ± 0.33 | 82.58 ± 0.12 | 82.93 ± 0.25 | 83.34 ± 0.22 | 82.10 / 81.85 / 82.40 | **82.38 ± 0.62** | 83.33 ± 0.51 | 83.92 ± 0.59 | 8 / 8 / 8 | 2 | `sr18_eesa_camelbert_da_aya` |
+
+Per-class F1 (mean over seeds):
+
+| ID | Dev NEG | Dev NEU | Dev POS | Test NEG | Test NEU | Test POS |
+|---|---|---|---|---|---|---|
+| SR18-EESA-marbert_qwen3 | 90.1 | 89.3 | 93.9 | 86.4 | 84.5 | 93.4 |
+| SR18-EESA-marbert_fanar | 91.3 | 88.5 | 93.4 | 86.7 | 85.1 | 93.4 |
+| SR18-EESA-marbert_aya | 90.0 | 88.6 | 93.7 | 85.6 | 83.0 | 92.8 |
+| SR18-EESA-marbertv2_aya | 90.5 | 87.1 | 92.8 | 88.2 | 84.3 | 92.8 |
+| SR18-EESA-marbertv2_fanar | 89.6 | 85.6 | 92.6 | 88.2 | 84.7 | 93.5 |
+| SR18-EESA-marbertv2_qwen3 | 88.8 | 84.9 | 93.1 | 87.8 | 83.4 | 92.7 |
+| SR18-EESA-arabertv02_twitter_aya | 85.4 | 85.0 | 92.1 | 83.6 | 81.6 | 91.0 |
+| SR18-EESA-arabertv02_twitter_qwen3 | 84.2 | 84.7 | 91.6 | 84.0 | 82.0 | 90.8 |
+| SR18-EESA-arabertv02_twitter_fanar | 84.4 | 83.5 | 90.8 | 83.5 | 82.2 | 90.8 |
+| SR18-EESA-arbert_aya | 82.9 | 83.1 | 91.9 | 82.6 | 82.0 | 91.2 |
+| SR18-EESA-arbert_qwen3 | 83.7 | 82.6 | 91.0 | 83.1 | 83.6 | 92.0 |
+| SR18-EESA-arbert_fanar | 84.0 | 82.1 | 90.4 | 82.5 | 83.3 | 91.5 |
+| SR18-EESA-camelbert_mix_aya | 83.1 | 81.1 | 90.1 | 79.2 | 79.9 | 89.1 |
+| SR18-EESA-arbertv2_aya | 84.0 | 79.5 | 90.3 | 82.2 | 80.1 | 89.9 |
+| SR18-EESA-camelbert_mix_qwen3 | 82.7 | 81.1 | 89.4 | 80.3 | 81.1 | 89.7 |
+| SR18-EESA-camelbert_mix_fanar | 82.8 | 80.4 | 89.6 | 80.0 | 81.3 | 90.0 |
+| SR18-EESA-arbertv2_fanar | 83.2 | 79.8 | 89.5 | 81.1 | 80.5 | 89.3 |
+| SR18-EESA-arbertv2_qwen3 | 81.7 | 78.6 | 89.8 | 82.0 | 80.4 | 89.8 |
+| SR18-EESA-camelbert_da_fanar | 81.1 | 80.4 | 87.4 | 79.3 | 78.8 | 88.0 |
+| SR18-EESA-camelbert_da_qwen3 | 79.6 | 79.7 | 87.7 | 80.6 | 80.1 | 88.2 |
+| SR18-EESA-camelbert_da_aya | 79.3 | 79.7 | 87.4 | 79.2 | 79.3 | 88.6 |
+
+## SR19-EESA: EESA real + SNG06-EESA (D-041): EESA train + 1,320 steered texts (Qwen3 only). SNG06-EESA (D-041): SG01-EESA prompt + the LAPE neurons of each request's class amplified x2 and the other two classes' LAPE neurons set to 0. Qwen3 only: the only generator whose pilot (SNG00b-EESA, 234 requests) beat the unsteered prompt with the 95% interval clear of 0 (+0.089; Fanar +0.004, Aya +0.030). 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA. Member = <classifier>_qwen3.
+
+| ID | Seeds | Dev F1 | Dev P | Dev R | Dev acc | Dev F1-PN | Dev F1 per seed | Test F1 | Test acc | Test F1-PN | Best epoch | Min/seed | Result folder |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SR19-EESA-marbert_qwen3 | 3 | **91.38 ± 0.57** | 91.46 ± 0.56 | 91.34 ± 0.58 | 91.77 ± 0.51 | 92.44 ± 0.22 | 91.82 / 90.73 / 91.60 | **89.03 ± 0.42** | 89.81 ± 0.43 | 90.64 ± 0.39 | 8 / 7 / 8 | 2 | `sr19_eesa_marbert_qwen3` |
+| SR19-EESA-marbertv2_qwen3 | 3 | **89.77 ± 1.17** | 89.70 ± 1.15 | 90.04 ± 0.89 | 90.30 ± 0.93 | 91.45 ± 0.82 | 88.45 / 90.18 / 90.67 | **88.22 ± 0.41** | 88.88 ± 0.32 | 90.47 ± 0.54 | 8 / 8 / 8 | 2 | `sr19_eesa_marbertv2_qwen3` |
+| SR19-EESA-arabertv02_twitter_qwen3 | 3 | **87.07 ± 0.19** | 86.91 ± 0.16 | 87.27 ± 0.21 | 87.73 ± 0.14 | 88.30 ± 0.26 | 87.04 / 87.27 / 86.91 | **85.56 ± 0.26** | 86.35 ± 0.19 | 87.49 ± 0.26 | 8 / 8 / 8 | 2 | `sr19_eesa_arabertv02_twitter_qwen3` |
+| SR19-EESA-arbert_qwen3 | 3 | **86.22 ± 0.51** | 86.44 ± 0.29 | 86.05 ± 0.69 | 86.92 ± 0.44 | 87.85 ± 0.56 | 85.83 / 86.05 / 86.79 | **86.64 ± 0.21** | 87.61 ± 0.28 | 87.98 ± 0.16 | 8 / 8 / 8 | 2 | `sr19_eesa_arbert_qwen3` |
+| SR19-EESA-camelbert_mix_qwen3 | 3 | **84.85 ± 1.09** | 84.73 ± 0.93 | 85.45 ± 1.05 | 85.66 ± 0.92 | 86.59 ± 0.85 | 84.92 / 83.72 / 85.90 | **84.28 ± 1.16** | 85.25 ± 1.03 | 85.42 ± 1.04 | 8 / 8 / 8 | 2 | `sr19_eesa_camelbert_mix_qwen3` |
+| SR19-EESA-arbertv2_qwen3 | 3 | **84.43 ± 0.85** | 84.78 ± 0.75 | 84.54 ± 0.84 | 85.33 ± 0.74 | 86.97 ± 0.62 | 85.40 / 83.87 / 84.02 | **83.97 ± 0.86** | 85.09 ± 0.73 | 85.96 ± 0.91 | 8 / 8 / 8 | 2 | `sr19_eesa_arbertv2_qwen3` |
+| SR19-EESA-camelbert_da_qwen3 | 3 | **83.39 ± 0.12** | 83.03 ± 0.14 | 83.92 ± 0.08 | 84.11 ± 0.21 | 84.94 ± 0.48 | 83.41 / 83.26 / 83.50 | **82.97 ± 0.58** | 83.70 ± 0.58 | 84.41 ± 0.36 | 8 / 8 / 8 | 2 | `sr19_eesa_camelbert_da_qwen3` |
+
+Per-class F1 (mean over seeds):
+
+| ID | Dev NEG | Dev NEU | Dev POS | Test NEG | Test NEU | Test POS |
+|---|---|---|---|---|---|---|
+| SR19-EESA-marbert_qwen3 | 90.9 | 89.3 | 93.9 | 87.3 | 85.8 | 93.9 |
+| SR19-EESA-marbertv2_qwen3 | 89.4 | 86.4 | 93.5 | 88.0 | 83.7 | 92.9 |
+| SR19-EESA-arabertv02_twitter_qwen3 | 85.1 | 84.6 | 91.5 | 83.8 | 81.7 | 91.2 |
+| SR19-EESA-arbert_qwen3 | 84.9 | 83.0 | 90.8 | 83.7 | 84.0 | 92.2 |
+| SR19-EESA-camelbert_mix_qwen3 | 83.1 | 81.4 | 90.0 | 80.7 | 82.0 | 90.1 |
+| SR19-EESA-arbertv2_qwen3 | 84.1 | 79.3 | 89.9 | 81.7 | 80.0 | 90.2 |
+| SR19-EESA-camelbert_da_qwen3 | 81.5 | 80.3 | 88.4 | 81.1 | 80.1 | 87.7 |
+
 ## unassigned: not in configs/sentiment/runs.json
 
 | ID | Seeds | Dev F1 | Dev P | Dev R | Dev acc | Dev F1-PN | Dev F1 per seed | Test F1 | Test acc | Test F1-PN | Best epoch | Min/seed | Result folder |

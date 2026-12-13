@@ -48,7 +48,7 @@ def assign_groups(rows: list[dict], seed: int) -> None:
     for n, i in enumerate(order):
         rows[i]["_fold"] = n % FOLDS
     for d in sorted({r["dialect"] for r in rows}):
-        idx = sorted((i for i, r in enumerate(rows) if r["dialect"] == d and not r["sarcasm"]),
+        idx = sorted((i for i, r in enumerate(rows) if r["dialect"] == d and not r.get("sarcasm", False)),
                      key=lambda i: rows[i]["text_id"])
         labels = [rows[i]["sentiment"] for i in idx]
         random.Random(f"{seed}:{d}").shuffle(labels)
@@ -59,7 +59,7 @@ def assign_groups(rows: list[dict], seed: int) -> None:
 def keys_of(r: dict) -> list[str]:
     """The groups one tweet is summed into."""
     link = int("URL" in r["text"])
-    keys = [f"{r['sentiment']}|{int(bool(r['sarcasm']))}|{r['dialect']}|{link}|{r['_fold']}"]
+    keys = [f"{r['sentiment']}|{int(bool(r.get('sarcasm', False)))}|{r['dialect']}|{link}|{r['_fold']}"]
     if "_shuffled" in r:
         keys.append(f"shuf|{r['_shuffled']}|{r['dialect']}|{r['_fold']}")
     return keys
@@ -104,7 +104,8 @@ def main() -> None:
                   per_text_path=out_dir / "per_text_mean.npy" if args.per_text else None)
     if args.per_text:
         with open(out_dir / "rows.json", "w", encoding="utf-8") as f:
-            json.dump([{k: r[k] for k in ("text_id", "sentiment", "sarcasm", "dialect")} for r in rows], f, ensure_ascii=False)
+            json.dump([{"text_id": r["text_id"], "sentiment": r["sentiment"], "sarcasm": bool(r.get("sarcasm", False)),
+                        "dialect": r["dialect"]} for r in rows], f, ensure_ascii=False)
     torch.save({"sums": res["neuron_sums"], "counts": res["counts"],
                 "fold": {r["text_id"]: r["_fold"] for r in rows}}, out_dir / "neuron_sums.pt")
     meta = {"config": cfg, "config_file": str(args.config), "limit": args.limit, "per_text": args.per_text, "n_tweets": len(rows),

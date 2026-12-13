@@ -410,3 +410,33 @@ IDs are permanent and never reused or renumbered. `D-001` to `D-010` were the di
   - Set size (proposed 1,320 per generator, as SG01-EESA, not the 6,000 of ArSarcasm-v2) and training recipe (proposed 8 epochs, SR05-EESA baseline).
   - The two draft prompts.
 - **Not done:** no SNG / SVG set, no quality rows, no training.
+
+## D-041 [SA] — 2026-12-04 — EESA steering: what is run, what is skipped and why (second-model review)
+- **Go-ahead:** Ammar, 2026-12-04: "do what you think should be done as long as there is a good justification for not running something"; a second Fable 5.2 model reviewed each justification; then "ok run", with a review of every skipped item afterwards. This settles the pending points of D-040 for now: the two draft prompts are used as they are, the KL limit stays 0.1 as a reported number (not a hard gate for the with-label sets), set size 1,320, recipe SR05-EESA (8 epochs).
+- **Run, stage A (pilots, queue `scripts/queues/sentiment/queue_steer_eesa_pilot2.sh`, about 4.5 h):**
+  - SVGP-EESA: with-label vector pilot (prompt names the class + vector; candidate layers, alpha 0.1 / 0.2 / 0.4). Added by the review: Method 1 screens without the label, but the trained condition has the label, so its alpha must be set with the label.
+  - SNG00b-EESA: second neuron test on new requests (234 per setting): base, LAPE x2, random x2, AP median, LAPE x2 on NEU requests only, LAPE x2 + suppress others, LAPE x2 on the first 500 neurons.
+  - Second no-label screen on candidate layers only (Fanar and Aya 0.3, Qwen3 0.4; 0.8 for Fanar and Aya).
+- **Run, stage B (full sets + quality rows + 63 BERT runs each), rules fixed before the stage A results:**
+  - SVG02-EESA (NEU-best layer) for all three generators; SVG03-EESA (NEG-best layer) only where that layer differs from SVG02's. Alpha and layer = the with-label pilot cell with the highest NEU share among cells with unparsed share at most 3 points above the unsteered labelled prompt and NEG / POS shares down by at most 0.05.
+  - SNG01-EESA (LAPE x2) and SNG02-EESA (AP median): one trained neuron set each, so a claim about neuron steering downstream rests on trained sets, not on the judge.
+  - Comparison: SR05-EESA real only and SR05-EESA + SG01-EESA (prompt only, same size); main test = paired comparison against + SG01-EESA on micro F1 and NEU F1.
+- **Skipped or reduced (reason; reviewer's verdict):**
+
+  | Plan item | Decision | Reason | Reviewer |
+  |---|---|---|---|
+  | SNG01 at x4 and above | skipped | Share falls with alpha in all generators; unparsed output (Qwen3 7.7% at x4, 49% at x8) and Latin-script words rise; at x4 no better than random neurons | ok to skip; does not rest on the judge alone |
+  | SNG03 matched counts | skipped | Counts are already close (LAPE 1,700–3,600, AP 2,000) and the interventions differ (amplify vs fix to median), so matching would not isolate the selection method | ok to skip; say so in the thesis |
+  | SNG04 full random-control set | reduced | Random x2 added to the pilot (the first pilot had it only at x4); full set only if SNG01 or SNG02 beats + SG01-EESA downstream by more than the seed spread | run a reduced version |
+  | SNG05 strength scaled | reduced | D-031 means per-class strength, not more strength; pilot = LAPE x2 on NEU requests only; full set only if the pilot gain has its 95% interval clear of 0 | run a reduced version (my first reason misread the item) |
+  | SNG06 / SNG07 full sets | reduced | Pilots only (suppress others; first 500 neurons), on 234 new requests; same gate | ok, with larger pilots |
+  | SNG08, SVG06 | deferred | Need a combination that beats prompt-only | ok to skip |
+  | SNVG13 | deferred | Only meaningful if a neuron setting adds something by itself | ok to skip |
+  | SVG01 (POS layer) | skipped | POS is 1.00 with the label and 78–100% without it: nothing to gain. (Method 2 does give POS layers: 22 / 26 / 20.) | ok to skip, with this reason |
+  | SVG04 / SVG05 | deferred | Until SVG02/03 show whether vector sets help downstream; the 0.8 cells for NEU are already a per-class strength test | ok |
+  | 6,000 texts per generator | changed to 1,320 | Same size as SG01-EESA, so quantity is held constant (EESA train 2,463) | ok |
+  | LLM classifiers | skipped | SR05-EESA is BERT-only; single-seed LLM cells cannot carry differences under about 1 point (seed spread 0.2–1.3). A limitation | ok to skip |
+  | Neurons without the label | skipped | D-031 (Ammar): never run; the thesis cites Elozeiri for "cannot induce" and does not claim it was tested | ok to skip |
+- **Expectation stated before the runs:** with 8 epochs prompt-only sets do not help the BERTs on EESA (−0.08 over 21 pairs), so a null on mean micro F1 is the likely outcome.
+- **Stage A outcome (2026-12-04, applied by the rules above):** SVG02-EESA = Fanar layer 27 alpha 0.4, Qwen3 layer 23 alpha 0.2, Aya layer 19 alpha 0.4. SVG03-EESA for Qwen3 only (layer 28, alpha 0.2): Fanar and Aya have NEG 0.96–1.00 with the prompt alone and no better NEG layer. A fifth set is added: SNG06-EESA (LAPE x2 + other classes suppressed) for Qwen3 only, the one pilot cell with its 95% interval clear of 0 (+0.089; 1 of 18 cells tested, so chance is plausible). No full set for SNG05 (NEU-only: −0.005 / +0.021 / −0.056) or SNG07 (first 500 neurons: +0.013 / −0.013 / −0.030). Training runs: SR15-EESA (SVG02), SR16-EESA (SVG03), SR17-EESA (SNG01), SR18-EESA (SNG02), SR19-EESA (SNG06). Not run: the Method 1 confirm stage on separate seeds (the sets use the with-label pilot, and SNG00b-EESA already repeated the neuron test on new requests).
+- **Stage B outcome (2026-12-05):** all five sets generated, rated and trained (231 runs, no failure). Against + SG01-EESA: SVG02-EESA +0.28 micro F1 (14 of 21 pairs, p = 0.19) and +0.50 NEU F1 (16 of 21, p = 0.03), carried by Aya and Fanar; SVG03-EESA (Qwen3) −0.24; SNG01-EESA −0.11; SNG02-EESA −0.06; SNG06-EESA (Qwen3) +0.25 (5 of 7, p = 0.45). Consequences for the skip list: SNG04 full control stays skipped (neither SNG01 nor SNG02 beat + SG01-EESA); SNG03, SNG05, SNG07, SNG08 stay skipped or deferred; SNVG13 stays deferred (no neuron setting adds anything over three generators). Open for Ammar: a second sampling seed of SVG02-EESA (Aya, Fanar), Qwen3 vector strength 0.3, SNG06 for Fanar and Aya, SVG04 / SVG05; the review of every skipped item.

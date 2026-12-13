@@ -65,7 +65,11 @@ SET_GENERATORS = {"sg01": ["jais2", "fanar", "qwen3", "aya"], "sg02": ["fanar", 
                   "sg03nm_eesa": ["fanar", "qwen3", "aya"],
                   "sg03dm3_eesa": ["fanar", "qwen3", "aya"],   # dialect matrix, prompt v3
                   # Dislike comments (D-038): targeted (8-epoch dev errors as examples) and random control.
-                  "sg04_eesa": ["fanar", "qwen3", "aya"], "sg04r_eesa": ["fanar", "qwen3", "aya"]}
+                  "sg04_eesa": ["fanar", "qwen3", "aya"], "sg04r_eesa": ["fanar", "qwen3", "aya"],
+                  # Steered sets on EESA (D-041): vectors (SVG) and neurons (SNG); SVG03 only where its layer differs.
+                  "svg02_eesa": ["fanar", "qwen3", "aya"], "svg03_eesa": ["qwen3"],
+                  "sng01_eesa": ["fanar", "qwen3", "aya"], "sng02_eesa": ["fanar", "qwen3", "aya"],
+                  "sng06_eesa": ["qwen3"]}
 # Minimal-pair sets request only some variety x sentiment cells (e.g. no msa complaints); their
 # imbalance is over the requested (non-empty) cells only.
 PAIR_SETS = {"sg03", "sg03r", "sg04", "sg04pn", "sg03_eesa", "sg03r_eesa"}

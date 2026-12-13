@@ -658,3 +658,170 @@ Full rows: `docs/sentiment/tables/sentiment_summary_EESA.csv` (runs SR00-EnPromp
 **Takeaway: with retrieved train examples and no training the LLMs reach 81.7–88.4 test micro F1 (mean 84.4–85.5 by retriever), 8–9 points above zero-shot and 2.4–3.5 below the trained LLMs. Jais-2 with OpenAI embeddings is the best (88.39). The retriever matters little; OpenAI embeddings are slightly ahead of E5 and BM25.**
 
 Limits: one deterministic run per model (no seeds); the trained reference is one seed; the fine-tuned E5 retriever planned in D-039 is not run. Full rows: `docs/sentiment/tables/sentiment_summary_EESA.csv` (run SR14-EESA; members `<LLM>_<retriever>_k<K>`, `e5faiss` = E5 with FAISS search).
+
+## SR15–SR19-EESA results: steered sets, vectors and neurons (EESA test micro F1 and NEU F1; BERTs only, mean of 3 seeds)
+EESA train + 1,320 steered texts per generator, 8 epochs, epoch by training loss, baseline SR05-EESA (real only) and SR05-EESA + SG01-EESA (prompt only, same size). The sets use the SG01-EESA prompt and sampling and add steering during generation (D-041; plan and pilots in `docs/sentiment/neuron-chron.md`). In each generator column: + SG01-EESA → + the steered set. SVG03-EESA and SNG06-EESA exist for Qwen3 only.
+
+**SR15-EESA (+ SVG02-EESA: prompt + class vector at the NEU-best layer (Fanar 27 / 0.4, Qwen3 23 / 0.2, Aya 19 / 0.4))**
+
+Micro F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Aya | + SG01 → + set, Fanar | + SG01 → + set, Qwen3 |
+|---|---|---|---|---|
+| MARBERT | 89.98 ± 0.53 | 89.28 → 90.30 (+1.02) | 88.92 → 89.28 (+0.36) | 89.08 → 89.24 (+0.16) |
+| MARBERTv2 | 89.28 ± 0.39 | 88.88 → 89.28 (+0.40) | 89.08 → 89.12 (+0.04) | 88.79 → 88.88 (+0.09) |
+| AraBERTv02-Twitter | 86.88 ± 0.07 | 86.15 → 86.88 (+0.73) | 86.39 → 87.16 (+0.77) | 86.59 → 86.55 (−0.04) |
+| ARBERT | 86.10 ± 0.25 | 86.43 → 87.00 (+0.57) | 86.84 → 87.25 (+0.41) | 87.16 → 87.00 (−0.16) |
+| ARBERTv2 | 84.84 ± 0.42 | 84.60 → 84.96 (+0.36) | 84.84 → 84.56 (−0.28) | 85.29 → 85.00 (−0.29) |
+| CAMeLBERT-mix | 84.43 ± 0.58 | 84.31 → 84.27 (−0.04) | 84.52 → 84.64 (+0.12) | 84.52 → 84.23 (−0.29) |
+| CAMeLBERT-DA | 82.76 ± 0.86 | 82.89 → 83.86 (+0.97) | 83.01 → 84.07 (+1.06) | 83.54 → 83.41 (−0.13) |
+| **Mean of 7 BERTs** | **86.32** | **86.08 → 86.65 (+0.57)** | **86.23 → 86.58 (+0.35)** | **86.42 → 86.33 (−0.09)** |
+
+NEU F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Aya | + SG01 → + set, Fanar | + SG01 → + set, Qwen3 |
+|---|---|---|---|---|
+| MARBERT | 85.92 | 84.96 → 86.56 (+1.60) | 84.40 → 85.13 (+0.73) | 84.72 → 84.85 (+0.13) |
+| MARBERTv2 | 84.57 | 83.98 → 84.51 (+0.53) | 84.29 → 84.38 (+0.09) | 83.81 → 84.13 (+0.32) |
+| AraBERTv02-Twitter | 82.64 | 81.65 → 82.94 (+1.29) | 82.05 → 82.91 (+0.86) | 82.44 → 82.13 (−0.31) |
+| ARBERT | 81.46 | 82.68 → 83.73 (+1.05) | 83.19 → 83.62 (+0.43) | 83.21 → 83.56 (+0.35) |
+| ARBERTv2 | 79.14 | 79.76 → 80.21 (+0.45) | 80.20 → 79.72 (−0.48) | 80.79 → 80.77 (−0.02) |
+| CAMeLBERT-mix | 80.15 | 80.66 → 80.53 (−0.13) | 80.98 → 81.30 (+0.32) | 81.10 → 80.52 (−0.58) |
+| CAMeLBERT-DA | 77.73 | 78.62 → 80.37 (+1.75) | 78.99 → 80.78 (+1.79) | 79.36 → 79.62 (+0.26) |
+| **Mean of 7 BERTs** | **81.66** | **81.76 → 82.69 (+0.93)** | **82.01 → 82.55 (+0.53)** | **82.20 → 82.23 (+0.02)** |
+
+**SR16-EESA (+ SVG03-EESA: prompt + class vector at the NEG-best layer (28 / 0.2))**
+
+Micro F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Qwen3 |
+|---|---|---|
+| MARBERT | 89.98 ± 0.53 | 89.08 → 89.04 (−0.04) |
+| MARBERTv2 | 89.28 ± 0.39 | 88.79 → 88.71 (−0.08) |
+| AraBERTv02-Twitter | 86.88 ± 0.07 | 86.59 → 85.86 (−0.73) |
+| ARBERT | 86.10 ± 0.25 | 87.16 → 87.29 (+0.13) |
+| ARBERTv2 | 84.84 ± 0.42 | 85.29 → 84.72 (−0.57) |
+| CAMeLBERT-mix | 84.43 ± 0.58 | 84.52 → 84.43 (−0.09) |
+| CAMeLBERT-DA | 82.76 ± 0.86 | 83.54 → 83.21 (−0.33) |
+| **Mean of 7 BERTs** | **86.32** | **86.42 → 86.18 (−0.24)** |
+
+NEU F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Qwen3 |
+|---|---|---|
+| MARBERT | 85.92 | 84.72 → 84.62 (−0.10) |
+| MARBERTv2 | 84.57 | 83.81 → 84.27 (+0.46) |
+| AraBERTv02-Twitter | 82.64 | 82.44 → 81.23 (−1.21) |
+| ARBERT | 81.46 | 83.21 → 84.01 (+0.80) |
+| ARBERTv2 | 79.14 | 80.79 → 79.68 (−1.11) |
+| CAMeLBERT-mix | 80.15 | 81.10 → 80.82 (−0.28) |
+| CAMeLBERT-DA | 77.73 | 79.36 → 79.29 (−0.07) |
+| **Mean of 7 BERTs** | **81.66** | **82.20 → 81.99 (−0.22)** |
+
+**SR17-EESA (+ SNG01-EESA: prompt + LAPE neurons × 2)**
+
+Micro F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Aya | + SG01 → + set, Fanar | + SG01 → + set, Qwen3 |
+|---|---|---|---|---|
+| MARBERT | 89.98 ± 0.53 | 89.28 → 88.71 (−0.57) | 88.92 → 88.67 (−0.25) | 89.08 → 88.59 (−0.49) |
+| MARBERTv2 | 89.28 ± 0.39 | 88.88 → 89.08 (+0.20) | 89.08 → 89.04 (−0.04) | 88.79 → 89.12 (+0.33) |
+| AraBERTv02-Twitter | 86.88 ± 0.07 | 86.15 → 85.82 (−0.33) | 86.39 → 86.15 (−0.24) | 86.59 → 86.27 (−0.32) |
+| ARBERT | 86.10 ± 0.25 | 86.43 → 86.15 (−0.28) | 86.84 → 86.39 (−0.45) | 87.16 → 87.08 (−0.08) |
+| ARBERTv2 | 84.84 ± 0.42 | 84.60 → 84.35 (−0.25) | 84.84 → 84.03 (−0.81) | 85.29 → 84.68 (−0.61) |
+| CAMeLBERT-mix | 84.43 ± 0.58 | 84.31 → 84.23 (−0.08) | 84.52 → 84.84 (+0.32) | 84.52 → 84.88 (+0.36) |
+| CAMeLBERT-DA | 82.76 ± 0.86 | 82.89 → 83.17 (+0.28) | 83.01 → 83.66 (+0.65) | 83.54 → 83.94 (+0.40) |
+| **Mean of 7 BERTs** | **86.32** | **86.08 → 85.93 (−0.15)** | **86.23 → 86.11 (−0.12)** | **86.42 → 86.37 (−0.06)** |
+
+NEU F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Aya | + SG01 → + set, Fanar | + SG01 → + set, Qwen3 |
+|---|---|---|---|---|
+| MARBERT | 85.92 | 84.96 → 84.66 (−0.30) | 84.40 → 84.37 (−0.03) | 84.72 → 83.80 (−0.92) |
+| MARBERTv2 | 84.57 | 83.98 → 84.26 (+0.28) | 84.29 → 84.15 (−0.14) | 83.81 → 84.40 (+0.59) |
+| AraBERTv02-Twitter | 82.64 | 81.65 → 81.58 (−0.07) | 82.05 → 81.72 (−0.33) | 82.44 → 81.58 (−0.86) |
+| ARBERT | 81.46 | 82.68 → 82.35 (−0.33) | 83.19 → 82.78 (−0.41) | 83.21 → 83.58 (+0.37) |
+| ARBERTv2 | 79.14 | 79.76 → 79.34 (−0.42) | 80.20 → 79.54 (−0.66) | 80.79 → 80.13 (−0.66) |
+| CAMeLBERT-mix | 80.15 | 80.66 → 80.48 (−0.18) | 80.98 → 81.61 (+0.63) | 81.10 → 81.64 (+0.54) |
+| CAMeLBERT-DA | 77.73 | 78.62 → 79.44 (+0.82) | 78.99 → 80.02 (+1.03) | 79.36 → 80.15 (+0.79) |
+| **Mean of 7 BERTs** | **81.66** | **81.76 → 81.73 (−0.03)** | **82.01 → 82.03 (+0.01)** | **82.20 → 82.18 (−0.02)** |
+
+**SR18-EESA (+ SNG02-EESA: prompt + AP neurons fixed to the class median)**
+
+Micro F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Aya | + SG01 → + set, Fanar | + SG01 → + set, Qwen3 |
+|---|---|---|---|---|
+| MARBERT | 89.98 ± 0.53 | 89.28 → 88.06 (−1.22) | 88.92 → 89.20 (+0.28) | 89.08 → 88.96 (−0.12) |
+| MARBERTv2 | 89.28 ± 0.39 | 88.88 → 89.00 (+0.12) | 89.08 → 89.45 (+0.37) | 88.79 → 88.63 (−0.16) |
+| AraBERTv02-Twitter | 86.88 ± 0.07 | 86.15 → 86.10 (−0.05) | 86.39 → 86.27 (−0.12) | 86.59 → 86.35 (−0.24) |
+| ARBERT | 86.10 ± 0.25 | 86.43 → 86.19 (−0.24) | 86.84 → 86.76 (−0.08) | 87.16 → 87.20 (+0.04) |
+| ARBERTv2 | 84.84 ± 0.42 | 84.60 → 84.96 (+0.36) | 84.84 → 84.56 (−0.28) | 85.29 → 85.00 (−0.29) |
+| CAMeLBERT-mix | 84.43 ± 0.58 | 84.31 → 83.70 (−0.61) | 84.52 → 84.76 (+0.24) | 84.52 → 84.72 (+0.20) |
+| CAMeLBERT-DA | 82.76 ± 0.86 | 82.89 → 83.33 (+0.44) | 83.01 → 82.93 (−0.08) | 83.54 → 83.74 (+0.20) |
+| **Mean of 7 BERTs** | **86.32** | **86.08 → 85.91 (−0.17)** | **86.23 → 86.28 (+0.05)** | **86.42 → 86.37 (−0.05)** |
+
+NEU F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Aya | + SG01 → + set, Fanar | + SG01 → + set, Qwen3 |
+|---|---|---|---|---|
+| MARBERT | 85.92 | 84.96 → 83.00 (−1.96) | 84.40 → 85.10 (+0.70) | 84.72 → 84.49 (−0.23) |
+| MARBERTv2 | 84.57 | 83.98 → 84.29 (+0.31) | 84.29 → 84.70 (+0.41) | 83.81 → 83.42 (−0.39) |
+| AraBERTv02-Twitter | 82.64 | 81.65 → 81.57 (−0.08) | 82.05 → 82.16 (+0.11) | 82.44 → 81.98 (−0.46) |
+| ARBERT | 81.46 | 82.68 → 81.96 (−0.72) | 83.19 → 83.35 (+0.16) | 83.21 → 83.59 (+0.38) |
+| ARBERTv2 | 79.14 | 79.76 → 80.11 (+0.35) | 80.20 → 80.48 (+0.28) | 80.79 → 80.36 (−0.43) |
+| CAMeLBERT-mix | 80.15 | 80.66 → 79.93 (−0.73) | 80.98 → 81.31 (+0.33) | 81.10 → 81.13 (+0.03) |
+| CAMeLBERT-DA | 77.73 | 78.62 → 79.32 (+0.70) | 78.99 → 78.80 (−0.19) | 79.36 → 80.10 (+0.74) |
+| **Mean of 7 BERTs** | **81.66** | **81.76 → 81.45 (−0.30)** | **82.01 → 82.27 (+0.26)** | **82.20 → 82.15 (−0.05)** |
+
+**SR19-EESA (+ SNG06-EESA: prompt + LAPE neurons × 2, other classes' neurons set to 0)**
+
+Micro F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Qwen3 |
+|---|---|---|
+| MARBERT | 89.98 ± 0.53 | 89.08 → 89.81 (+0.73) |
+| MARBERTv2 | 89.28 ± 0.39 | 88.79 → 88.88 (+0.09) |
+| AraBERTv02-Twitter | 86.88 ± 0.07 | 86.59 → 86.35 (−0.24) |
+| ARBERT | 86.10 ± 0.25 | 87.16 → 87.61 (+0.45) |
+| ARBERTv2 | 84.84 ± 0.42 | 85.29 → 85.09 (−0.20) |
+| CAMeLBERT-mix | 84.43 ± 0.58 | 84.52 → 85.25 (+0.73) |
+| CAMeLBERT-DA | 82.76 ± 0.86 | 83.54 → 83.70 (+0.16) |
+| **Mean of 7 BERTs** | **86.32** | **86.42 → 86.67 (+0.25)** |
+
+NEU F1
+
+| Classifier | SR05-EESA (real only) | + SG01 → + set, Qwen3 |
+|---|---|---|
+| MARBERT | 85.92 | 84.72 → 85.79 (+1.07) |
+| MARBERTv2 | 84.57 | 83.81 → 83.74 (−0.07) |
+| AraBERTv02-Twitter | 82.64 | 82.44 → 81.70 (−0.74) |
+| ARBERT | 81.46 | 83.21 → 83.96 (+0.75) |
+| ARBERTv2 | 79.14 | 80.79 → 79.99 (−0.80) |
+| CAMeLBERT-mix | 80.15 | 81.10 → 81.99 (+0.89) |
+| CAMeLBERT-DA | 77.73 | 79.36 → 80.09 (+0.73) |
+| **Mean of 7 BERTs** | **81.66** | **82.20 → 82.47 (+0.26)** |
+
+**All sets against + SG01-EESA** (pair = one BERT with one generator's set; sign test two-sided)
+
+| Set / run | Generators | Micro F1 vs + SG01 | Pairs up / down | NEU F1 vs + SG01 | Pairs up / down | Micro F1 vs real only (up / down) |
+|---|---|---|---|---|---|---|
+| SVG02-EESA / SR15-EESA | Aya, Fanar, Qwen3 | +0.28 | 14 / 7 of 21 (p = 0.19) | +0.50 | 16 / 5 of 21 (p = 0.03) | +0.20 (11 / 8) |
+| SVG03-EESA / SR16-EESA | Qwen3 | −0.24 | 1 / 6 of 7 (p = 0.12) | −0.22 | 2 / 5 of 7 (p = 0.45) | −0.14 (2 / 4) |
+| SNG01-EESA / SR17-EESA | Aya, Fanar, Qwen3 | −0.11 | 7 / 14 of 21 (p = 0.19) | −0.01 | 8 / 13 of 21 (p = 0.38) | −0.19 (8 / 13) |
+| SNG02-EESA / SR18-EESA | Aya, Fanar, Qwen3 | −0.06 | 9 / 12 of 21 (p = 0.66) | −0.03 | 12 / 9 of 21 (p = 0.66) | −0.14 (11 / 10) |
+| SNG06-EESA / SR19-EESA | Qwen3 | +0.25 | 5 / 2 of 7 (p = 0.45) | +0.26 | 4 / 3 of 7 (p = 1.00) | +0.35 (4 / 3) |
+
+- **Vectors (SVG02-EESA):** the only setting that moves the scores over three generators. NEU F1 is higher than with the prompt-only set in 16 of 21 pairs (mean +0.50, sign test p = 0.03); micro F1 in 14 of 21 (+0.28, p = 0.19, not significant). The gain is in Aya (+0.57 micro F1, 6 of 7 BERTs) and Fanar (+0.35, 6 of 7); Qwen3 is flat (−0.09, 2 of 7).
+- **Qwen3 vectors:** neither layer helps (layer 23: −0.09; layer 28, SVG03-EESA: −0.24, 1 of 7 BERTs up), although both raise NEU fidelity to 0.88–0.90. Qwen3 differs in two ways that these runs cannot separate: half the vector strength (0.2; 0.4 broke its text) and the best prompt-only set of the three (86.42).
+- **Neurons (SNG01-EESA, SNG02-EESA):** no gain. LAPE × 2: micro F1 −0.11 (7 up, 14 down, p = 0.19), NEU F1 −0.01. AP median: −0.06 (9 / 12, p = 0.66) and −0.03. The AP-median sets are near-copies of the prompt-only sets in the quality rows and score like them, so they also work as a regenerated-data control for the vector result.
+- **Fidelity does not predict the score for the neuron sets:** Qwen3 LAPE × 2 has NEU fidelity 0.86 (prompt only 0.73) and Aya 0.15 (0.33), yet both leave NEU F1 unchanged (−0.02, −0.03).
+- **SNG06-EESA (suppression, Qwen3):** +0.25 micro F1 and +0.26 NEU F1 over Qwen3's prompt-only set (5 of 7 and 4 of 7 BERTs; p = 0.45 and 1.00). Positive but not distinguishable from noise with 7 pairs. NEU fidelity 0.93, NEG 0.77, 8.9% repeated outputs (a top-up to 800 requests per class was needed).
+- **Against real only:** SVG02-EESA is +0.20 micro F1 above SR05-EESA real only on average (Aya 86.65, Fanar 86.58, Qwen3 86.33 against 86.32); the neuron sets are at or slightly below it.
+- **Post hoc, not planned:** over Aya and Fanar alone, SVG02-EESA is up in 12 of 14 pairs on both micro F1 (+0.46) and NEU F1 (+0.73), sign test p = 0.013. The split by generator was made after seeing the results.
+
+**Takeaway: adding the class vector to the prompt gives a small gain over prompt-only data of the same size, clear only on NEU F1 (16 of 21 pairs, p = 0.03) and carried by Aya and Fanar; neuron steering (LAPE × 2, AP median) gives none. All differences are within about half a point of micro F1, the size of the seed spread of single cells; the claim rests on the sign tests over pairs, not on any cell. One sampling seed per set, BERT classifiers only.**
+
+**Future Runs**
+- Second sampling seed of SVG02-EESA for Aya and Fanar
+- Qwen3 vector at strength 0.3

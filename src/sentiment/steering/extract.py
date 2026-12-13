@@ -151,7 +151,8 @@ def collect(gen, rows: list[dict], ids: list[list[int]], n_prefix: int, cfg: dic
             text_vecs = torch.empty((len(rows), len(layer_sel), means.shape[-1]), dtype=torch.float16)
         for j, i in enumerate(idx):
             r = rows[i]
-            key = group_key(r["sentiment"], r["sarcasm"], r["dialect"])
+            # A corpus without a sarcasm label (EESA) counts as non-sarcastic.
+            key = group_key(r["sentiment"], r.get("sarcasm", False), r["dialect"])
             v = means[:, j].double()
             sums[key] = v if key not in sums else sums[key] + v
             counts[key] += 1
@@ -261,7 +262,7 @@ def main() -> None:
     torch.save({"vectors": vectors, "token_norm_mean": res["token_norm_mean"]}, out_dir / "vectors.pt")
     torch.save({"vectors": res["text_vectors"], "layers": res["text_vector_layers"],
                 "text_id": [r["text_id"] for r in rows], "sentiment": [r["sentiment"] for r in rows],
-                "sarcasm": [bool(r["sarcasm"]) for r in rows], "dialect": [r["dialect"] for r in rows]},
+                "sarcasm": [bool(r.get("sarcasm", False)) for r in rows], "dialect": [r["dialect"] for r in rows]},
                out_dir / "text_vectors.pt")
     meta = {"config": cfg, "config_file": str(args.config), "limit": args.limit, "n_tweets": len(rows),
             "group_counts": res["counts"], "prefix_tokens": n_prefix, "boundary_mismatches": mismatches,

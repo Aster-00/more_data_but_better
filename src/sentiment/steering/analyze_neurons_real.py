@@ -68,8 +68,10 @@ def tables(ns: dict) -> dict:
 def rates(tab: tuple, folds: list[int]) -> torch.Tensor:
     """Firing rate per class over `folds`, equal weight per variety; [3, L, I]."""
     s, n = tab
-    per = s[:, :, folds].sum(2) / n[:, :, folds].sum(2).clamp(min=1)[..., None, None]
-    return per.mean(1)
+    n_f = n[:, :, folds].sum(2)                                        # [3, V]
+    per = s[:, :, folds].sum(2) / n_f.clamp(min=1)[..., None, None]
+    # Mean over the varieties that have tweets (EESA has one variety; S1 has all four).
+    return per.sum(1) / (n_f > 0).sum(1).clamp(min=1)[:, None, None]
 
 
 def gaps(p: torch.Tensor) -> torch.Tensor:
@@ -125,13 +127,15 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--lape-quantile", type=float, default=0.95)
     p.add_argument("--lape-share", type=float, default=0.01)
+    p.add_argument("--folder", default="sv01_{g}_neurons",
+                   help="folder name of the neuron pass, {g} = generator (EESA: sv01_eesa_{g}_neurons_pertext)")
     args = p.parse_args()
 
     for g in args.generators:
         t0 = time.time()
-        rep = Path(f"results/sentiment/steering/sv01_{g}_neurons")
+        rep = Path("results/sentiment/steering") / args.folder.format(g=g)
         rep.mkdir(parents=True, exist_ok=True)
-        ns = torch.load(f"data/steering/sv01_{g}_neurons/neuron_sums.pt", weights_only=False)
+        ns = torch.load(Path("data/steering") / args.folder.format(g=g) / "neuron_sums.pt", weights_only=False)
         tabs = tables(ns)
         n_layers, n_int = tabs["all"][0].shape[3:]
         m: dict = {"generator": g, "n_layers": n_layers, "neurons_per_layer": n_int,
