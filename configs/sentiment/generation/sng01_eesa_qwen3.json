@@ -1,0 +1,41 @@
+{
+  "set_name": "sng01_eesa_qwen3",
+  "condition": "open",
+  "generator": "Qwen/Qwen3-8B",
+  "cache_dir": "F:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/sentiment/open_eesa_v1.json",
+  "varieties": [
+    "egypt"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "per_cell": 572,
+  "batch_size": 8,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "output": "data/synthetic/sentiment/sng01_eesa_qwen3.jsonl",
+  "_notes": "SNG01-EESA (D-041): SG01-EESA prompt + the LAPE neurons of each request's class amplified x2 (x4 and above harm the text, SNG00-EESA). Everything else as sg01_eesa (sampling, 572 requests per class for 440 kept, filter sentiment_eesa, no translation cut), so the set differs from SG01-EESA only by the steering.",
+  "strip_translation": false,
+  "neuron_steering": {
+    "neurons": "data/steering/sv01_eesa_qwen3_neurons_pertext/neurons.pt",
+    "method": "lape",
+    "intervention": "scale",
+    "by_sentiment": {
+      "NEG": "NEG",
+      "NEU": "NEU",
+      "POS": "POS"
+    },
+    "alpha": 2
+  }
+}

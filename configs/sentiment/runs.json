@@ -38,7 +38,12 @@
     "SR09-random-EESA": "EESA real + SG04-random-EESA (D-038), the size-matched control for SR09-EESA: 2,640 dislike comments with random EESA train dislike comments as examples; 7 BERTs, 3 seeds, 8 epochs. Member = <classifier>_<generator>.",
     "SR00-EnPrompt": "Zero-shot, no training (Ammar 2026-11-18): the 5 roster LLMs (4-bit) score EESA dev and test with an English prompt (prompts/sentiment/zeroshot_cls_en_v1.json); prediction = answer word (negative/neutral/positive, one token each) with the highest log-probability after the chat prompt (src/sentiment/zero_shot.py). Deterministic, one run per model. No class definitions or examples. BERT members (Ammar 2026-12-01): the 7 BERTs score the same splits with a cloze prompt (prompts/sentiment/zeroshot_cloze_en_v1.json) and the same answer words, read from the pre-trained masked-word head with one [MASK] per word piece (src/sentiment/zero_shot_bert.py); a different prompt form from the LLM members, and longer answer words are at a disadvantage.",
     "SR00-ArPrompt": "Zero-shot, no training (Ammar 2026-11-18): as SR00-EnPrompt, but with the Arabic (MSA) prompt (prompts/sentiment/zeroshot_cls_ar_v1.json) and answer words سلبي/محايد/إيجابي. These are 2-4 tokens each and scored as summed log-probability, so longer answer words (POS in most tokenizers) are at a disadvantage. BERT members (Ammar 2026-12-01): the 7 BERTs score the same splits with a cloze prompt (prompts/sentiment/zeroshot_cloze_ar_v1.json) and the same answer words, read from the pre-trained masked-word head with one [MASK] per word piece (src/sentiment/zero_shot_bert.py); a different prompt form from the LLM members, and longer answer words are at a disadvantage.",
-    "SR14-EESA": "RAG few-shot, no training (D-039): the 5 roster LLMs (4-bit) score EESA with the k most similar EESA train comments shown as labelled examples (prompt rag_fewshot_cls_en_v1, answer-word log-probability as SR00-EnPrompt; src/sentiment/rag_few_shot.py). Retrievers: openai (text-embedding-3-large), bm25, e5 (multilingual-e5-large, numpy search) and e5faiss (same embeddings, FAISS search). Dev scored for k = 4, 8, 16; test scored once, only for the k with the highest dev micro F1 (ties: higher dev macro F1, then smaller k), so the other k have no test row. Deterministic, one run each. Member = <LLM>_<retriever>_k<K>."
+    "SR14-EESA": "RAG few-shot, no training (D-039): the 5 roster LLMs (4-bit) score EESA with the k most similar EESA train comments shown as labelled examples (prompt rag_fewshot_cls_en_v1, answer-word log-probability as SR00-EnPrompt; src/sentiment/rag_few_shot.py). Retrievers: openai (text-embedding-3-large), bm25, e5 (multilingual-e5-large, numpy search) and e5faiss (same embeddings, FAISS search). Dev scored for k = 4, 8, 16; test scored once, only for the k with the highest dev micro F1 (ties: higher dev macro F1, then smaller k), so the other k have no test row. Deterministic, one run each. Member = <LLM>_<retriever>_k<K>.",
+    "SR15-EESA": "EESA real + SVG02-EESA (D-041): EESA train + 1,320 steered texts per generator. SVG02-EESA (D-041): SG01-EESA prompt (class named) + the class vector of each request added at the NEU-best layer of the with-label pilot SVGP-EESA (Fanar layer 27 alpha 0.4, Qwen3 23 / 0.2, Aya 19 / 0.4; equal strength). 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA (prompt only, same size). Member = <classifier>_<generator>.",
+    "SR16-EESA": "EESA real + SVG03-EESA (D-041): EESA train + 1,320 steered texts per generator. SVG03-EESA (D-041): as SVG02-EESA at the NEG-best layer of SVGP-EESA; Qwen3 only (layer 28, alpha 0.2), because for Fanar and Aya NEG is 0.96-1.00 with the prompt alone and no other layer is better. 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA (prompt only, same size). Member = <classifier>_<generator>.",
+    "SR17-EESA": "EESA real + SNG01-EESA (D-041): EESA train + 1,320 steered texts per generator. SNG01-EESA (D-041): SG01-EESA prompt + the LAPE neurons of each request's class amplified x2 (x4 and above harm the text, SNG00-EESA). 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA (prompt only, same size). Member = <classifier>_<generator>.",
+    "SR18-EESA": "EESA real + SNG02-EESA (D-041): EESA train + 1,320 steered texts per generator. SNG02-EESA (D-041): SG01-EESA prompt + the AP neurons (top / bottom 1,000) of each request's class fixed to the class median. 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA (prompt only, same size). Member = <classifier>_<generator>.",
+    "SR19-EESA": "EESA real + SNG06-EESA (D-041): EESA train + 1,320 steered texts (Qwen3 only). SNG06-EESA (D-041): SG01-EESA prompt + the LAPE neurons of each request's class amplified x2 and the other two classes' LAPE neurons set to 0. Qwen3 only: the only generator whose pilot (SNG00b-EESA, 234 requests) beat the unsteered prompt with the 95% interval clear of 0 (+0.089; Fanar +0.004, Aya +0.030). 7 BERTs, 3 seeds, 8 epochs, epoch by training loss (SR05-EASA recipe); baselines SR05-EESA real only and SR05-EESA + SG01-EESA. Member = <classifier>_qwen3."
   },
   "run_data": {
     "SR02": {
@@ -167,6 +172,26 @@
     },
     "SR09-random-EESA": {
       "generation": "SG04-random",
+      "generation_corpus": "EESA"
+    },
+    "SR15-EESA": {
+      "generation": "SVG02",
+      "generation_corpus": "EESA"
+    },
+    "SR16-EESA": {
+      "generation": "SVG03",
+      "generation_corpus": "EESA"
+    },
+    "SR17-EESA": {
+      "generation": "SNG01",
+      "generation_corpus": "EESA"
+    },
+    "SR18-EESA": {
+      "generation": "SNG02",
+      "generation_corpus": "EESA"
+    },
+    "SR19-EESA": {
+      "generation": "SNG06",
       "generation_corpus": "EESA"
     }
   },
@@ -3097,6 +3122,314 @@
     "sr14_eesa_e5_faiss_falcon_h1_k16": {
       "run": "SR14-EESA",
       "model": "falcon_h1_e5faiss_k16"
+    },
+    "sr15_eesa_marbertv2_fanar": {
+      "run": "SR15-EESA",
+      "model": "marbertv2_fanar"
+    },
+    "sr15_eesa_marbert_fanar": {
+      "run": "SR15-EESA",
+      "model": "marbert_fanar"
+    },
+    "sr15_eesa_arabertv02_twitter_fanar": {
+      "run": "SR15-EESA",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "sr15_eesa_arbert_fanar": {
+      "run": "SR15-EESA",
+      "model": "arbert_fanar"
+    },
+    "sr15_eesa_arbertv2_fanar": {
+      "run": "SR15-EESA",
+      "model": "arbertv2_fanar"
+    },
+    "sr15_eesa_camelbert_mix_fanar": {
+      "run": "SR15-EESA",
+      "model": "camelbert_mix_fanar"
+    },
+    "sr15_eesa_camelbert_da_fanar": {
+      "run": "SR15-EESA",
+      "model": "camelbert_da_fanar"
+    },
+    "sr15_eesa_marbertv2_qwen3": {
+      "run": "SR15-EESA",
+      "model": "marbertv2_qwen3"
+    },
+    "sr15_eesa_marbert_qwen3": {
+      "run": "SR15-EESA",
+      "model": "marbert_qwen3"
+    },
+    "sr15_eesa_arabertv02_twitter_qwen3": {
+      "run": "SR15-EESA",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr15_eesa_arbert_qwen3": {
+      "run": "SR15-EESA",
+      "model": "arbert_qwen3"
+    },
+    "sr15_eesa_arbertv2_qwen3": {
+      "run": "SR15-EESA",
+      "model": "arbertv2_qwen3"
+    },
+    "sr15_eesa_camelbert_mix_qwen3": {
+      "run": "SR15-EESA",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr15_eesa_camelbert_da_qwen3": {
+      "run": "SR15-EESA",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr15_eesa_marbertv2_aya": {
+      "run": "SR15-EESA",
+      "model": "marbertv2_aya"
+    },
+    "sr15_eesa_marbert_aya": {
+      "run": "SR15-EESA",
+      "model": "marbert_aya"
+    },
+    "sr15_eesa_arabertv02_twitter_aya": {
+      "run": "SR15-EESA",
+      "model": "arabertv02_twitter_aya"
+    },
+    "sr15_eesa_arbert_aya": {
+      "run": "SR15-EESA",
+      "model": "arbert_aya"
+    },
+    "sr15_eesa_arbertv2_aya": {
+      "run": "SR15-EESA",
+      "model": "arbertv2_aya"
+    },
+    "sr15_eesa_camelbert_mix_aya": {
+      "run": "SR15-EESA",
+      "model": "camelbert_mix_aya"
+    },
+    "sr15_eesa_camelbert_da_aya": {
+      "run": "SR15-EESA",
+      "model": "camelbert_da_aya"
+    },
+    "sr16_eesa_marbertv2_qwen3": {
+      "run": "SR16-EESA",
+      "model": "marbertv2_qwen3"
+    },
+    "sr16_eesa_marbert_qwen3": {
+      "run": "SR16-EESA",
+      "model": "marbert_qwen3"
+    },
+    "sr16_eesa_arabertv02_twitter_qwen3": {
+      "run": "SR16-EESA",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr16_eesa_arbert_qwen3": {
+      "run": "SR16-EESA",
+      "model": "arbert_qwen3"
+    },
+    "sr16_eesa_arbertv2_qwen3": {
+      "run": "SR16-EESA",
+      "model": "arbertv2_qwen3"
+    },
+    "sr16_eesa_camelbert_mix_qwen3": {
+      "run": "SR16-EESA",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr16_eesa_camelbert_da_qwen3": {
+      "run": "SR16-EESA",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr17_eesa_marbertv2_fanar": {
+      "run": "SR17-EESA",
+      "model": "marbertv2_fanar"
+    },
+    "sr17_eesa_marbert_fanar": {
+      "run": "SR17-EESA",
+      "model": "marbert_fanar"
+    },
+    "sr17_eesa_arabertv02_twitter_fanar": {
+      "run": "SR17-EESA",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "sr17_eesa_arbert_fanar": {
+      "run": "SR17-EESA",
+      "model": "arbert_fanar"
+    },
+    "sr17_eesa_arbertv2_fanar": {
+      "run": "SR17-EESA",
+      "model": "arbertv2_fanar"
+    },
+    "sr17_eesa_camelbert_mix_fanar": {
+      "run": "SR17-EESA",
+      "model": "camelbert_mix_fanar"
+    },
+    "sr17_eesa_camelbert_da_fanar": {
+      "run": "SR17-EESA",
+      "model": "camelbert_da_fanar"
+    },
+    "sr17_eesa_marbertv2_qwen3": {
+      "run": "SR17-EESA",
+      "model": "marbertv2_qwen3"
+    },
+    "sr17_eesa_marbert_qwen3": {
+      "run": "SR17-EESA",
+      "model": "marbert_qwen3"
+    },
+    "sr17_eesa_arabertv02_twitter_qwen3": {
+      "run": "SR17-EESA",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr17_eesa_arbert_qwen3": {
+      "run": "SR17-EESA",
+      "model": "arbert_qwen3"
+    },
+    "sr17_eesa_arbertv2_qwen3": {
+      "run": "SR17-EESA",
+      "model": "arbertv2_qwen3"
+    },
+    "sr17_eesa_camelbert_mix_qwen3": {
+      "run": "SR17-EESA",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr17_eesa_camelbert_da_qwen3": {
+      "run": "SR17-EESA",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr17_eesa_marbertv2_aya": {
+      "run": "SR17-EESA",
+      "model": "marbertv2_aya"
+    },
+    "sr17_eesa_marbert_aya": {
+      "run": "SR17-EESA",
+      "model": "marbert_aya"
+    },
+    "sr17_eesa_arabertv02_twitter_aya": {
+      "run": "SR17-EESA",
+      "model": "arabertv02_twitter_aya"
+    },
+    "sr17_eesa_arbert_aya": {
+      "run": "SR17-EESA",
+      "model": "arbert_aya"
+    },
+    "sr17_eesa_arbertv2_aya": {
+      "run": "SR17-EESA",
+      "model": "arbertv2_aya"
+    },
+    "sr17_eesa_camelbert_mix_aya": {
+      "run": "SR17-EESA",
+      "model": "camelbert_mix_aya"
+    },
+    "sr17_eesa_camelbert_da_aya": {
+      "run": "SR17-EESA",
+      "model": "camelbert_da_aya"
+    },
+    "sr18_eesa_marbertv2_fanar": {
+      "run": "SR18-EESA",
+      "model": "marbertv2_fanar"
+    },
+    "sr18_eesa_marbert_fanar": {
+      "run": "SR18-EESA",
+      "model": "marbert_fanar"
+    },
+    "sr18_eesa_arabertv02_twitter_fanar": {
+      "run": "SR18-EESA",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "sr18_eesa_arbert_fanar": {
+      "run": "SR18-EESA",
+      "model": "arbert_fanar"
+    },
+    "sr18_eesa_arbertv2_fanar": {
+      "run": "SR18-EESA",
+      "model": "arbertv2_fanar"
+    },
+    "sr18_eesa_camelbert_mix_fanar": {
+      "run": "SR18-EESA",
+      "model": "camelbert_mix_fanar"
+    },
+    "sr18_eesa_camelbert_da_fanar": {
+      "run": "SR18-EESA",
+      "model": "camelbert_da_fanar"
+    },
+    "sr18_eesa_marbertv2_qwen3": {
+      "run": "SR18-EESA",
+      "model": "marbertv2_qwen3"
+    },
+    "sr18_eesa_marbert_qwen3": {
+      "run": "SR18-EESA",
+      "model": "marbert_qwen3"
+    },
+    "sr18_eesa_arabertv02_twitter_qwen3": {
+      "run": "SR18-EESA",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr18_eesa_arbert_qwen3": {
+      "run": "SR18-EESA",
+      "model": "arbert_qwen3"
+    },
+    "sr18_eesa_arbertv2_qwen3": {
+      "run": "SR18-EESA",
+      "model": "arbertv2_qwen3"
+    },
+    "sr18_eesa_camelbert_mix_qwen3": {
+      "run": "SR18-EESA",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr18_eesa_camelbert_da_qwen3": {
+      "run": "SR18-EESA",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr18_eesa_marbertv2_aya": {
+      "run": "SR18-EESA",
+      "model": "marbertv2_aya"
+    },
+    "sr18_eesa_marbert_aya": {
+      "run": "SR18-EESA",
+      "model": "marbert_aya"
+    },
+    "sr18_eesa_arabertv02_twitter_aya": {
+      "run": "SR18-EESA",
+      "model": "arabertv02_twitter_aya"
+    },
+    "sr18_eesa_arbert_aya": {
+      "run": "SR18-EESA",
+      "model": "arbert_aya"
+    },
+    "sr18_eesa_arbertv2_aya": {
+      "run": "SR18-EESA",
+      "model": "arbertv2_aya"
+    },
+    "sr18_eesa_camelbert_mix_aya": {
+      "run": "SR18-EESA",
+      "model": "camelbert_mix_aya"
+    },
+    "sr18_eesa_camelbert_da_aya": {
+      "run": "SR18-EESA",
+      "model": "camelbert_da_aya"
+    },
+    "sr19_eesa_marbertv2_qwen3": {
+      "run": "SR19-EESA",
+      "model": "marbertv2_qwen3"
+    },
+    "sr19_eesa_marbert_qwen3": {
+      "run": "SR19-EESA",
+      "model": "marbert_qwen3"
+    },
+    "sr19_eesa_arabertv02_twitter_qwen3": {
+      "run": "SR19-EESA",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr19_eesa_arbert_qwen3": {
+      "run": "SR19-EESA",
+      "model": "arbert_qwen3"
+    },
+    "sr19_eesa_arbertv2_qwen3": {
+      "run": "SR19-EESA",
+      "model": "arbertv2_qwen3"
+    },
+    "sr19_eesa_camelbert_mix_qwen3": {
+      "run": "SR19-EESA",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr19_eesa_camelbert_da_qwen3": {
+      "run": "SR19-EESA",
+      "model": "camelbert_da_qwen3"
     }
   }
 }

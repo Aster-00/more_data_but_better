@@ -1,0 +1,43 @@
+{
+  "set_name": "svg03_eesa_qwen3",
+  "condition": "open",
+  "generator": "Qwen/Qwen3-8B",
+  "cache_dir": "F:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/sentiment/open_eesa_v1.json",
+  "varieties": [
+    "egypt"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "per_cell": 572,
+  "batch_size": 8,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "output": "data/synthetic/sentiment/svg03_eesa_qwen3.jsonl",
+  "_notes": "SVG03-EESA (D-041): as SVG02-EESA at the NEG-best layer of SVGP-EESA; Qwen3 only (layer 28, alpha 0.2), because for Fanar and Aya NEG is 0.96-1.00 with the prompt alone and no other layer is better. Everything else as sg01_eesa (sampling, 572 requests per class for 440 kept, filter sentiment_eesa, no translation cut), so the set differs from SG01-EESA only by the steering.",
+  "strip_translation": false,
+  "steering": {
+    "vectors": "data/steering/sv01_eesa_qwen3/vectors.pt",
+    "mode": "per_dialect",
+    "layer": 28,
+    "alpha": 0.2,
+    "strength": "equal",
+    "token_budget": null,
+    "by_sentiment": {
+      "NEG": "neg",
+      "NEU": "neu",
+      "POS": "pos"
+    }
+  }
+}

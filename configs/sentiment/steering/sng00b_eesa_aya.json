@@ -1,0 +1,78 @@
+{
+  "run_name": "sng00b_eesa_aya",
+  "generator": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "F:/Thesis/models",
+  "quantization": "nf4",
+  "varieties": [
+    "egypt"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "per_cell": 78,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "judge_corpus": "EESA",
+  "strip_translation": false,
+  "neurons": "data/steering/sv01_eesa_aya_neurons_pertext/neurons.pt",
+  "template": "prompts/sentiment/open_eesa_v1.json",
+  "output_dir": "data/steering/sng00b_eesa_aya",
+  "settings": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "lape_a2",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 2
+    },
+    {
+      "name": "random_lape_a2",
+      "method": "random_lape",
+      "intervention": "scale",
+      "alpha": 2
+    },
+    {
+      "name": "ap_median",
+      "method": "ap",
+      "intervention": "fix_median"
+    },
+    {
+      "name": "lape_a2_neu_only",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 2,
+      "alpha_by_class": {
+        "NEG": 1,
+        "NEU": 2,
+        "POS": 1
+      }
+    },
+    {
+      "name": "lape_a2_suppress",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 2,
+      "suppress_others": true
+    },
+    {
+      "name": "lape_a2_n500",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 2,
+      "max_neurons": 500
+    }
+  ],
+  "_notes": "SNG00b-EESA (2026-12-04): second neuron test, new requests (234 per setting, 78 per class). Repeats base, LAPE x2 and AP median of SNG00-EESA on other requests, and adds: random neurons x2 (the control at the alpha of the planned set), LAPE x2 on NEU requests only (per-class strength, pilot of SNG05), LAPE x2 with the other classes' neurons set to 0 (pilot of SNG06), LAPE x2 on the first 500 neurons of each class list (stand-in pilot of SNG07). Added after the second-model review."
+}

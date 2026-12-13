@@ -1,0 +1,43 @@
+{
+  "set_name": "svg02_eesa_fanar",
+  "condition": "open",
+  "generator": "QCRI/Fanar-1-9B-Instruct",
+  "cache_dir": "F:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/sentiment/open_eesa_v1.json",
+  "varieties": [
+    "egypt"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "per_cell": 572,
+  "batch_size": 8,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "output": "data/synthetic/sentiment/svg02_eesa_fanar.jsonl",
+  "_notes": "SVG02-EESA (D-041): SG01-EESA prompt (class named) + the class vector of each request added at the NEU-best layer of the with-label pilot SVGP-EESA (Fanar layer 27 alpha 0.4, Qwen3 23 / 0.2, Aya 19 / 0.4; equal strength). Everything else as sg01_eesa (sampling, 572 requests per class for 440 kept, filter sentiment_eesa, no translation cut), so the set differs from SG01-EESA only by the steering.",
+  "strip_translation": false,
+  "steering": {
+    "vectors": "data/steering/sv01_eesa_fanar/vectors.pt",
+    "mode": "per_dialect",
+    "layer": 27,
+    "alpha": 0.4,
+    "strength": "equal",
+    "token_budget": null,
+    "by_sentiment": {
+      "NEG": "neg",
+      "NEU": "neu",
+      "POS": "pos"
+    }
+  }
+}

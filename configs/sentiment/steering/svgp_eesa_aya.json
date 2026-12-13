@@ -1,0 +1,49 @@
+{
+  "run_name": "svgp_eesa_aya",
+  "stage": "screen",
+  "generator": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "F:/Thesis/models",
+  "quantization": "nf4",
+  "varieties": [
+    "egypt"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "per_cell": 52,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "judge_corpus": "EESA",
+  "strip_translation": false,
+  "vectors": "data/steering/sv01_eesa_aya/vectors.pt",
+  "mode": "per_dialect",
+  "strength": "equal",
+  "alpha": null,
+  "token_budget": null,
+  "template": "prompts/sentiment/open_eesa_v1.json",
+  "condition": "open",
+  "layers": [
+    17,
+    19,
+    20
+  ],
+  "skip_layers": [],
+  "output_dir": "data/steering/svgp_eesa_aya",
+  "kl": {
+    "prompts": "prompts/sentiment/kl_neutral_eesa_v1.json",
+    "mode": "add",
+    "max_kl": 0.1
+  },
+  "_notes": "SVGP-EESA (2026-12-04): alpha pilot for the plan's main vector condition (prompt names the class + vector). Same as svm1_eesa but with the labelled prompt open_eesa_v1; baseline (layer 0) = the unsteered labelled prompt. Layers = candidates of the first Method 1 screen; alpha 0.1 / 0.2 / 0.4 on the command line (own folder _alpha<a>). 156 texts per cell (52 per class), judge = SR01-EESA MARBERT. Added after the second-model review of the run list.",
+  "with_label": true
+}

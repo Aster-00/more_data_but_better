@@ -1,0 +1,1071 @@
+{
+ "_doc": "Plan of the EESA steered-set queue (queue_steer_eesa_sets.sh, 2026-12-04), read by scripts/system/queue_status.py. est_min: generation from the pilots (vectors about 1.5 s per text, neurons about 2.3 s), training from SR05-EESA (2.5 min per run).",
+ "runs_dir": "results/sentiment/runs",
+ "logs_dir": "results/sentiment/logs",
+ "drives": [
+  "F:/Thesis",
+  "G:/Thesis"
+ ],
+ "rest": {
+  "file": "results/sentiment/steering/queue_steer_eesa_2.last_rest",
+  "every_hours": 20,
+  "rest_hours": 1
+ },
+ "queues": [
+  {
+   "name": "EESA steered sets (queue_steer_eesa_sets.sh)",
+   "log": "results/sentiment/queue_steer_eesa_sets.log",
+   "epochs": 8,
+   "runs": [
+    {
+     "run": "gen_svg02_eesa_fanar",
+     "est_min": 48,
+     "done_file": "data/synthetic/sentiment/svg02_eesa_fanar.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/svg02_eesa_fanar.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "gen_svg02_eesa_qwen3",
+     "est_min": 48,
+     "done_file": "data/synthetic/sentiment/svg02_eesa_qwen3.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/svg02_eesa_qwen3.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "gen_svg02_eesa_aya",
+     "est_min": 48,
+     "done_file": "data/synthetic/sentiment/svg02_eesa_aya.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/svg02_eesa_aya.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "quality_svg02_eesa",
+     "est_min": 20,
+     "done_file": "results/quality/sentiment/svg02_eesa_quality_step_done"
+    },
+    {
+     "run": "sr15_eesa_marbertv2_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbertv2_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbert_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbert_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arabertv02_twitter_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arabertv02_twitter_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arabertv02_twitter_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbert_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbert_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbertv2_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbertv2_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_mix_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_mix_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_mix_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_da_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_da_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_da_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbertv2_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbertv2_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbert_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbert_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arabertv02_twitter_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arabertv02_twitter_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arabertv02_twitter_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbert_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbert_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbertv2_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbertv2_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_mix_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_mix_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_mix_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_da_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_da_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_da_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbertv2_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbertv2_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbert_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_marbert_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arabertv02_twitter_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arabertv02_twitter_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arabertv02_twitter_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbert_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbert_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbertv2_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_arbertv2_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_mix_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_mix_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_mix_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_da_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_da_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr15_eesa_camelbert_da_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "gen_sng02_eesa_fanar",
+     "est_min": 68,
+     "done_file": "data/synthetic/sentiment/sng02_eesa_fanar.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/sng02_eesa_fanar.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "gen_sng02_eesa_qwen3",
+     "est_min": 68,
+     "done_file": "data/synthetic/sentiment/sng02_eesa_qwen3.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/sng02_eesa_qwen3.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "gen_sng02_eesa_aya",
+     "est_min": 68,
+     "done_file": "data/synthetic/sentiment/sng02_eesa_aya.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/sng02_eesa_aya.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "quality_sng02_eesa",
+     "est_min": 20,
+     "done_file": "results/quality/sentiment/sng02_eesa_quality_step_done"
+    },
+    {
+     "run": "sr18_eesa_marbertv2_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbertv2_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbert_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbert_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arabertv02_twitter_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arabertv02_twitter_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arabertv02_twitter_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbert_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbert_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbertv2_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbertv2_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_mix_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_mix_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_mix_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_da_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_da_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_da_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbertv2_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbertv2_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbert_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbert_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arabertv02_twitter_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arabertv02_twitter_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arabertv02_twitter_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbert_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbert_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbertv2_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbertv2_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_mix_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_mix_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_mix_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_da_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_da_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_da_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbertv2_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbertv2_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbert_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_marbert_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arabertv02_twitter_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arabertv02_twitter_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arabertv02_twitter_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbert_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbert_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbertv2_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_arbertv2_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_mix_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_mix_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_mix_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_da_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_da_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr18_eesa_camelbert_da_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "gen_sng01_eesa_fanar",
+     "est_min": 68,
+     "done_file": "data/synthetic/sentiment/sng01_eesa_fanar.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/sng01_eesa_fanar.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "gen_sng01_eesa_qwen3",
+     "est_min": 68,
+     "done_file": "data/synthetic/sentiment/sng01_eesa_qwen3.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/sng01_eesa_qwen3.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "gen_sng01_eesa_aya",
+     "est_min": 68,
+     "done_file": "data/synthetic/sentiment/sng01_eesa_aya.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/sng01_eesa_aya.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "quality_sng01_eesa",
+     "est_min": 20,
+     "done_file": "results/quality/sentiment/sng01_eesa_quality_step_done"
+    },
+    {
+     "run": "sr17_eesa_marbertv2_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbertv2_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbert_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbert_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arabertv02_twitter_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arabertv02_twitter_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arabertv02_twitter_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbert_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbert_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbertv2_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbertv2_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_mix_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_mix_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_mix_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_da_fanar_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_da_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_da_aya_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbertv2_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbertv2_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbert_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbert_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arabertv02_twitter_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arabertv02_twitter_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arabertv02_twitter_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbert_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbert_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbertv2_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbertv2_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_mix_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_mix_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_mix_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_da_fanar_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_da_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_da_aya_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbertv2_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbertv2_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbert_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_marbert_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arabertv02_twitter_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arabertv02_twitter_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arabertv02_twitter_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbert_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbert_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbertv2_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_arbertv2_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_mix_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_mix_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_mix_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_da_fanar_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_da_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr17_eesa_camelbert_da_aya_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "gen_svg03_eesa_qwen3",
+     "est_min": 48,
+     "done_file": "data/synthetic/sentiment/svg03_eesa_qwen3.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/svg03_eesa_qwen3.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "quality_svg03_eesa",
+     "est_min": 20,
+     "done_file": "results/quality/sentiment/svg03_eesa_quality_step_done"
+    },
+    {
+     "run": "sr16_eesa_marbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_marbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_arabertv02_twitter_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_arbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_arbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_camelbert_mix_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_camelbert_da_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_marbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_marbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_arabertv02_twitter_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_arbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_arbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_camelbert_mix_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_camelbert_da_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_marbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_marbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_arabertv02_twitter_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_arbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_arbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_camelbert_mix_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr16_eesa_camelbert_da_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "gen_sng06_eesa_qwen3",
+     "est_min": 60,
+     "done_file": "data/synthetic/sentiment/sng06_eesa_qwen3.selected.jsonl",
+     "progress": {
+      "file": "data/synthetic/sentiment/sng06_eesa_qwen3.jsonl",
+      "total": 1716
+     }
+    },
+    {
+     "run": "quality_sng06_eesa",
+     "est_min": 15,
+     "done_file": "results/quality/sentiment/sng06_eesa_quality_step_done"
+    },
+    {
+     "run": "sr19_eesa_marbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_marbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_arabertv02_twitter_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_arbert_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_arbertv2_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_camelbert_mix_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_camelbert_da_qwen3_seed42",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_marbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_marbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_arabertv02_twitter_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_arbert_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_arbertv2_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_camelbert_mix_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_camelbert_da_qwen3_seed43",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_marbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_marbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_arabertv02_twitter_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_arbert_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_arbertv2_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_camelbert_mix_qwen3_seed44",
+     "est_min": 2.6
+    },
+    {
+     "run": "sr19_eesa_camelbert_da_qwen3_seed44",
+     "est_min": 2.6
+    }
+   ]
+  }
+ ]
+}
