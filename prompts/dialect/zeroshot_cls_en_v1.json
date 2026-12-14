@@ -1,0 +1,14 @@
+{
+  "id": "dialect_zeroshot_cls_en_v1",
+  "version": 1,
+  "description": "DR00: zero-shot dialect classification prompt for DART's five region groups, English wording. No examples, no class definitions, no information from DART train/dev/test. The model's answer is read as the log-probability of each answer word right after the assistant turn starts (src/sentiment/zero_shot.py). DRAFT for Ammar's review. Placeholder: {text}.",
+  "system": "",
+  "user": "Which Arabic dialect is the following tweet written in? Answer with one word: Egyptian, Gulf, Iraqi, Levantine or Maghrebi.\n\nTweet: {text}",
+  "answers": {
+    "EGY": "Egyptian",
+    "GLF": "Gulf",
+    "IRQ": "Iraqi",
+    "LEV": "Levantine",
+    "MGH": "Maghrebi"
+  }
+}

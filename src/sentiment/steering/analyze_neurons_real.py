@@ -38,16 +38,17 @@ import numpy as np
 import torch
 
 from src.data.build_dataset import git_commit
-from src.sentiment.steering.analyze_generated import CLASSES, lape
+from src.sentiment.steering.analyze_generated import CLASSES, lape, set_classes
 
-VARIETIES = ("msa", "egypt", "gulf", "levant")
+# A list, so --varieties can change it in place for other corpora.
+VARIETIES = ["msa", "egypt", "gulf", "levant"]
 FOLDS = 5
 
 
 def tables(ns: dict) -> dict:
     """Firing sums and counts as [class, variety, fold, ...], for all, no-link and shuffled tweets."""
     first = next(iter(ns["sums"].values()))["fire"]
-    shape = (3, len(VARIETIES), FOLDS, *first.shape)
+    shape = (len(CLASSES), len(VARIETIES), FOLDS, *first.shape)
     out = {k: (torch.zeros(shape), torch.zeros(shape[:3])) for k in ("all", "nolink", "shuf")}
     for key, stats in ns["sums"].items():
         parts, n = key.split("|"), ns["counts"][key]
@@ -75,8 +76,8 @@ def rates(tab: tuple, folds: list[int]) -> torch.Tensor:
 
 
 def gaps(p: torch.Tensor) -> torch.Tensor:
-    """Firing gap of every class against the mean of the other two; [3, L, I]."""
-    return p - (p.sum(0, keepdim=True) - p) / 2
+    """Firing gap of every class against the mean of the other classes; [C, L, I]."""
+    return p - (p.sum(0, keepdim=True) - p) / (p.shape[0] - 1)
 
 
 def jaccard(lists: list[set]) -> float:
@@ -129,11 +130,17 @@ def main() -> None:
     p.add_argument("--lape-share", type=float, default=0.01)
     p.add_argument("--folder", default="sv01_{g}_neurons",
                    help="folder name of the neuron pass, {g} = generator (EESA: sv01_eesa_{g}_neurons_pertext)")
+    p.add_argument("--classes", nargs="+", default=None, help="class names if not NEG NEU POS (dialect runs)")
+    p.add_argument("--varieties", nargs="+", default=None, help="variety names if not the four S1 ones")
+    p.add_argument("--report-root", type=Path, default=Path("results/sentiment/steering"))
     args = p.parse_args()
+    set_classes(args.classes)
+    if args.varieties:
+        VARIETIES[:] = args.varieties
 
     for g in args.generators:
         t0 = time.time()
-        rep = Path("results/sentiment/steering") / args.folder.format(g=g)
+        rep = args.report_root / args.folder.format(g=g)
         rep.mkdir(parents=True, exist_ok=True)
         ns = torch.load(Path("data/steering") / args.folder.format(g=g) / "neuron_sums.pt", weights_only=False)
         tabs = tables(ns)
@@ -148,21 +155,21 @@ def main() -> None:
         n_groups = member.sum(0)
         m["lape"] = {"threshold": round(thr, 4), "selected": int(sel.sum()),
                      "one_class": int((n_groups == 1).sum()), "two_classes": int((n_groups == 2).sum()),
-                     "three_classes": int((n_groups == 3).sum()),
+                     "three_classes": int((n_groups == 3).sum()), "four_or_more_classes": int((n_groups >= 4).sum()),
                      "one_class_only": {c: int(((n_groups == 1) & member[i]).sum()) for i, c in enumerate(CLASSES)}}
         g_all = gaps(p_all)
         k = args.k[1]
         counts = {}
         with open(rep / "top_neurons.csv", "w", encoding="utf-8", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["class", "rank", "layer", "neuron", "gap", "fire_NEG", "fire_NEU", "fire_POS"])
+            w.writerow(["class", "rank", "layer", "neuron", "gap", *[f"fire_{c}" for c in CLASSES]])
             for i, c in enumerate(CLASSES):
                 idx = torch.topk(g_all[i].flatten(), k).indices
                 counts[c] = torch.bincount(idx // n_int, minlength=n_layers).tolist()
                 for rank, j in enumerate(idx.tolist(), 1):
                     lay, neu = j // n_int, j % n_int
                     w.writerow([c, rank, lay, neu, round(float(g_all[i, lay, neu]), 4),
-                                *[round(float(p_all[q, lay, neu]), 4) for q in range(3)]])
+                                *[round(float(p_all[q, lay, neu]), 4) for q in range(len(CLASSES))]])
         m["top_k_by_layer"] = counts
         m["git_commit"], m["seconds"] = git_commit(), round(time.time() - t0)
         m["finished"] = time.strftime("%Y-%m-%d %H:%M")

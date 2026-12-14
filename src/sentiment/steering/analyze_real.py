@@ -32,7 +32,7 @@ import torch
 from sklearn.metrics import f1_score
 
 from src.data.build_dataset import git_commit
-from src.sentiment.steering.analyze_generated import CLASSES, cohens_d, ovr_vector, unit
+from src.sentiment.steering.analyze_generated import CLASSES, cohens_d, ovr_vector, set_classes, unit
 
 
 def cross_validate(X: torch.Tensor, y: np.ndarray, dia: np.ndarray, varieties: list[str], min_n: int,
@@ -70,9 +70,20 @@ def write_report(rep: Path, m: dict) -> None:
          f"- Tweets: {m['n_texts']} ({', '.join(f'{c} {n}' for c, n in m['class_counts'].items())})",
          f"- Best layers by DiffMean F1: {', '.join(str(x) for x in m['top_layers'])}", "",
          "![layers](layers.png)", "",
-         "| Layer | DiffMean F1 | d pos | d neg | d neu | Token norm | cos neg | cos neu | cos pos |",
-         "|---|---|---|---|---|---|---|---|---|"]
+         ]
     cos = m.get("cos_with_sv02") or {}
+    if list(m["d"]) != ["NEG", "NEU", "POS"]:
+        # Other classes (dialect runs): one d column per class, no SV02 comparison.
+        L += ["| Layer | DiffMean F1 | " + " | ".join(f"d {c}" for c in m["d"]) + " | Token norm |",
+              "|---|---|" + "---|" * (len(m["d"]) + 1)]
+        for i, l in enumerate(m["layers"]):
+            L.append(f"| {l} | {m['f1_mean'][i]:.3f} ± {m['f1_sd'][i]:.3f} | "
+                     + " | ".join(f"{m['d'][c][i]:.2f}" for c in m["d"]) + f" | {m['token_norm'][i]:.1f} |")
+        with open(rep / "report.md", "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(L + [""]))
+        return
+    L += ["| Layer | DiffMean F1 | d pos | d neg | d neu | Token norm | cos neg | cos neu | cos pos |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for i, l in enumerate(m["layers"]):
         c = [f"{cos[k][i]:.2f}" if k in cos else "–" for k in ("neg", "neu", "pos")]
         L.append(f"| {l} | {m['f1_mean'][i]:.3f} ± {m['f1_sd'][i]:.3f} | {m['d']['POS'][i]:.2f} | {m['d']['NEG'][i]:.2f} | "
@@ -93,8 +104,9 @@ def main() -> None:
     args = p.parse_args()
     with open(args.config, encoding="utf-8") as f:
         cfg = json.load(f)
+    set_classes(cfg.get("classes"))
     data_dir = Path(cfg["output_dir"])
-    rep = Path("results/sentiment/steering") / data_dir.name
+    rep = Path(cfg.get("report_root", "results/sentiment/steering")) / data_dir.name
     min_n = cfg["min_group_size"]
     if args.limit is not None:
         data_dir = data_dir.with_name(data_dir.name + f"_limit{args.limit}")
@@ -127,7 +139,8 @@ def main() -> None:
     metrics = {"run_name": cfg["run_name"], "data_name": cfg.get("data_name", "S1 train"), "generator": cfg["generator"],
                "n_texts": int(len(y)),
                "class_counts": {c: int((y == c).sum()) for c in CLASSES}, "layers": layers,
-               "top_layers": [layers[i] for i in top], "f1_mean": cv["f1"].mean(0).round(4).tolist(),
+               "top_layers": [layers[i] for i in top],
+               "best_layer_by_d": {c: layers[max(inner, key=lambda i: np.nanmean(cv["d"][c], 0)[i])] for c in CLASSES}, "f1_mean": cv["f1"].mean(0).round(4).tolist(),
                "f1_sd": cv["f1"].std(0).round(4).tolist(),
                "d": {c: np.nanmean(v, 0).round(3).tolist() for c, v in cv["d"].items()},
                "token_norm": [round(float(vec["token_norm_mean"][l]), 2) for l in layers],

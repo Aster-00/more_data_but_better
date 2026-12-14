@@ -168,6 +168,44 @@ Data versions (D1–D4) are in `data.md`, decisions in `decisions.md`, the model
 - **Repeats reproduce exactly:** R12 = R03 and R15 = R04 for every seed, as with MARBERT (deterministic training).
 - **Takeaway:** starting from LahjatBERT_cl_cardinality brings no gain under our settings and costs about 1.5 dev points where our settings are good; its advantage is only robustness to bad settings. Keep MARBERT as the starting model; the published checkpoint stays a fixed reference (R01).
 
+### DV01-DART: how the generators map DART's five dialects (2026-12-14 19:27 to 20:07)
+- **Question:** before any generation, do Fanar, Qwen3 and Aya hold a direction and a set of neurons for each dialect?
+- **Setup:** the SV01 reading pass with the dialect as the class (D-042). Each generator (4-bit) reads the 2,500 DART train subset (DA1, 500 per dialect) in the assistant turn after "Write one tweet in Arabic."; no generation; dev and test never read. Configs `configs/dialect/steering/dv01_dart_<generator>.json`, queue `scripts/queues/dialect/queue_dv01_dart.sh`, outputs `data/steering/dv01_dart_<generator>/` and `..._neurons_pertext/` (on E:), reports `results/dialect/steering/dv01_dart_<generator>{,_map,_neurons_pertext}/`. Code not committed (git `524250c` + uncommitted changes). 39 min. Hook check exact, 0 boundary mismatches.
+- **Changed from SV01-EESA:** class = dialect (5 classes, one variety); class names configurable in `extract`, `analyze_real`, `select_neurons`, `analyze_neurons_real`; new report `analyze_dialect_map`.
+
+| Generator | Best layer, direction-only F1 (embedding layer) | Cohen's d at each dialect's best layer: EGY / GLF / IRQ / LEV / MGH | LAPE neurons per dialect | Of these, only that dialect | Held-out retention, top 100 | With shuffled labels |
+|---|---|---|---|---|---|---|
+| Fanar | 4 of 42: 0.603 (0.566) | 2.36 / 1.09 / 1.39 / 1.44 / 1.99 | 3,315 to 4,207 | 91 to 594 | 0.91 to 1.00 | -0.25 to 0.00 |
+| Qwen3 | 10 of 36: 0.497 (0.497) | 1.53 / 0.86 / 0.99 / 1.27 / 0.95 | 2,808 to 3,457 | 46 to 312 | 0.83 to 0.97 | -0.39 to 0.07 |
+| Aya | 28 of 32: 0.687 (0.528) | 2.90 / 1.43 / 1.51 / 2.22 / 2.16 | 2,336 to 2,731 | 102 to 704 | 0.97 to 0.99 | -0.26 to 0.05 |
+
+- **Egyptian is the clearest dialect and Gulf the weakest** in all three generators (d 1.5 to 2.9 against 0.9 to 1.4).
+- **Gulf and Iraqi are held closest together:** their LAPE lists overlap most in every generator (Jaccard 0.72 to 0.73; other pairs 0.36 to 0.66), the direction-only classifier confuses them most (15 to 23% each way), and in Aya their directions have cosine +0.58 (unrelated directions: -0.25).
+- **Most LAPE neurons are not specific to one dialect:** 928 to 1,745 neurons belong to all five lists and only 46 to 704 per dialect belong to that dialect alone. The AP lists are almost disjoint (Jaccard 0.00 to 0.02; Qwen3 EGY-GLF 0.13).
+- **Only Aya separates the dialects clearly above the word-embedding layer** (0.687 against 0.528, late layers). Fanar's best layer is 4 (0.603 against 0.566) and Qwen3's is no better than the embeddings (0.497), so for these two the separation may be mostly the words themselves; 94% of DART tweets contain a tracking phrase of their dialect.
+- **Takeaway: all three generators hold stable, repeatable dialect neurons (retention 0.83 to 1.00, about 0 with shuffled labels), but the directions are much weaker than the sentiment directions on EESA (F1 0.70 to 0.77), and for Fanar and Qwen3 barely beyond the word level. One pass, 2,500 tweets; nothing was steered.**
+- **Not done:** the form check (directions with topic held fixed) needs topic assignments for DART, which do not exist yet.
+
+### Smoke test for the DI plan (2026-12-14, timing only; not results)
+- `dr01_dart_marbertv2_seed990`: MARBERTv2 on the 2,500 subset, SR05-EESA recipe (8 epochs, epoch by training loss), 2 min 24 s. Dev (800) macro F1 96.14, test 94.71. One seed, a smoke run under seed 990; the script scores test at the end, so this run has seen a test score. It chose nothing.
+- `dr00en_dart_qwen3_seed42_limit200`: zero-shot, 3.7 texts per second. `dr01_dart_qwen3_seed42_limit300`: QLoRA, 62 s per 300-text epoch with its dev scoring, peak VRAM 7,920 MiB. Tiny mode takes the first rows of each file, which are all one dialect, so their scores mean nothing.
+
+## Cross-corpus check: DART classifier on the ArSarcasm-v2 dialect labels (2026-12-14)
+
+- **What:** the smoke-test model `dr01_dart_marbertv2_seed990` (MARBERTv2, 2,500 DART tweets, one seed) predicted the dialect of every ArSarcasm-v2 tweet. Nothing trained, nothing chosen with these scores. Script `src/evaluation/cross_dataset_dialect.py`; results `results/dialect/cross/arsarcasm_v2/dr01_dart_marbertv2_seed990/scores.md`.
+- **Label mapping:** egypt → EGY, gulf → GLF, levant → LEV, magreb → MGH. `msa` tweets (69–77% of each split) have no DART class and are not scored. ArSarcasm-v2 has no Iraqi label; an IRQ prediction counts as an error.
+- **Results (accuracy / macro F1 over 4 classes):** train 65.75 / 50.50 (3,530 scored), dev 66.36 / 54.11 (437), test 78.43 / 58.55 (677). On DART test the same model has macro F1 94.71.
+- **Reading:** one seed, a smoke model, so not a result. Maghrebi has 37 / 6 / 2 tweets, so its F1 and the macro F1 are unstable. The ArSarcasm-v2 dialect labels come from a different annotation scheme than DART.
+
+## Smoke test on MADAR (2026-12-14)
+
+- **Why:** MADAR Corpus-26 is a candidate DI dataset instead of DART. Not a result: one seed, scratch split, no data version.
+- **Data:** `data/datasets/di/MADAR.Parallel-Corpora-Public-Version1.1-25MAR2021`. Cities grouped into the 5 DART regions (EGY: Cairo, Alexandria, Aswan; GLF: Doha, Riyadh, Jeddah, Muscat; IRQ: Baghdad, Basra, Mosul; LEV: Beirut, Damascus, Aleppo, Amman, Salt, Jerusalem; MGH: Rabat, Fes, Algiers, Tunis, Sfax, Tripoli, Benghazi); Khartoum, Sanaa and MSA left out. Train = 500 per region from the official Corpus-26 train part, dev = 160 per region from the official dev part, "test" = the other 3,800 sentences of the official dev part. The official Corpus-26 test part was not read. Files `data/processed/dialect/madar_smoke_*.jsonl`; configs `configs/dialect/*_madar_smoke_*.json`.
+- **`dr01_madar_smoke_marbertv2_seed42`** (SR05-EESA recipe, 8 epochs): 2 min 2 s; dev macro F1 80.66, held-out dev rest 77.20 (DART smoke: dev 96.14, test 94.71).
+- **`dr00en_madar_smoke_qwen3_seed42_limit200`:** 4.0 texts/s, peak VRAM 6,704 MiB. The draft zero-shot prompt answers "Egyptian" for nearly every text (also on DART), so the prompt or the answer scoring needs fixing before any DR00 run.
+- **`dr01_madar_smoke_qwen3_seed42_limit300`:** ran end to end, peak VRAM 7,926 MiB; tiny-mode scores carry no meaning.
+- **Stopped part-way on Ammar's request:** a cross-corpus scoring of the DART model on MADAR (`results/dialect/cross/madar/`, predictions only, no scores file) and a topic-spread job.
+
 ## Next runs
 
 | ID | What | Why |

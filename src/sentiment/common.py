@@ -26,7 +26,15 @@ ID2LABEL = dict(enumerate(SENTIMENTS))
 def run_classes(cfg: dict) -> list[str]:
     """The classes a run uses, in SENTIMENTS order (config `classes`, default all three)."""
     chosen = cfg.get("classes", SENTIMENTS)
+    # Other label sets (dialect runs: label_field "dialect") keep the order of the config.
+    if any(s not in SENTIMENTS for s in chosen):
+        return list(chosen)
     return [s for s in SENTIMENTS if s in chosen]
+
+
+def label_field(cfg: dict) -> str:
+    """The record field that holds the class (config `label_field`, default "sentiment")."""
+    return cfg.get("label_field", "sentiment")
 
 
 def label_maps(classes: list[str]) -> tuple[dict[int, str], dict[str, int]]:
@@ -34,8 +42,8 @@ def label_maps(classes: list[str]) -> tuple[dict[int, str], dict[str, int]]:
     return dict(enumerate(classes)), {s: i for i, s in enumerate(classes)}
 
 
-def load_split(path: Path, text_field: str, limit: int | None,
-               classes: list[str] = SENTIMENTS) -> tuple[list[str], np.ndarray, list[str]]:
+def load_split(path: Path, text_field: str, limit: int | None, classes: list[str] = SENTIMENTS,
+               field: str = "sentiment") -> tuple[list[str], np.ndarray, list[str]]:
     """Read one S1 split; return texts, label ids (index in `classes`) and text ids.
 
     Texts whose sentiment is not in `classes` are skipped.
@@ -47,10 +55,10 @@ def load_split(path: Path, text_field: str, limit: int | None,
             if limit is not None and len(texts) >= limit:
                 break
             r = json.loads(line)
-            if r["sentiment"] not in classes:
+            if r[field] not in classes:
                 continue
             texts.append(r[text_field])
-            labels.append(classes.index(r["sentiment"]))
+            labels.append(classes.index(r[field]))
             ids.append(r["text_id"])
     return texts, np.asarray(labels, dtype=np.int64), ids
 
@@ -79,7 +87,8 @@ def sentiment_scores(gold: np.ndarray, pred: np.ndarray, classes: list[str] = SE
         "macro": {"precision": 100 * float(p.mean()), "recall": 100 * float(r.mean()),
                   "f1": 100 * float(f.mean())},
         "accuracy": 100 * accuracy_score(gold, pred),
-        "f1_pn": (per_class["POS"]["f1"] + per_class["NEG"]["f1"]) / 2,
+        # F1-PN exists only for sentiment classes (None for other label sets).
+        "f1_pn": (per_class["POS"]["f1"] + per_class["NEG"]["f1"]) / 2 if "POS" in per_class and "NEG" in per_class else None,
         "per_class": per_class,
         # Rows = gold class, columns = predicted class, both in `classes` order.
         "confusion": confusion_matrix(gold, pred, labels=labels).tolist(),
@@ -107,7 +116,7 @@ def evaluate_splits(predict, cfg: dict, run_dir: Path) -> dict:
     """
     out, classes = {}, run_classes(cfg)
     for split in ("dev", "test"):
-        texts, gold, ids = load_split(Path(cfg[f"{split}_data"]), cfg["text_field"], cfg["limit"], classes)
+        texts, gold, ids = load_split(Path(cfg[f"{split}_data"]), cfg["text_field"], cfg["limit"], classes, label_field(cfg))
         logits = predict(texts)
         write_predictions(run_dir / f"{split}_predictions.jsonl", ids, gold, logits, classes)
         out[split] = sentiment_scores(gold, logits.argmax(-1), classes)
@@ -118,6 +127,7 @@ def print_scores(log: dict) -> None:
     """Print the dev and test headline numbers (ASCII only)."""
     for split in ("dev", "test"):
         s = log[split]
+        pn = f"  F1-PN {s['f1_pn']:.2f}" if s["f1_pn"] is not None else ""
         print(f"{split.upper():4s} macro F1 {s['macro']['f1']:.2f}  P {s['macro']['precision']:.2f}  "
-              f"R {s['macro']['recall']:.2f}  acc {s['accuracy']:.2f}  F1-PN {s['f1_pn']:.2f}  "
+              f"R {s['macro']['recall']:.2f}  acc {s['accuracy']:.2f}{pn}  "
               f"(best epoch {log.get('best_epoch')})", flush=True)

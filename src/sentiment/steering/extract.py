@@ -51,6 +51,11 @@ def load_train(cfg: dict, limit: int | None) -> list[dict]:
     """S1 train tweets of the configured varieties; tiny mode = a seeded random `limit` of them."""
     with open(cfg["train_data"], encoding="utf-8") as f:
         rows = [json.loads(line) for line in f]
+    # Dialect runs (DV01): the class is another field (class_field) and all texts are one variety.
+    # The class is stored under "sentiment", the name the rest of the pass uses for the class.
+    if cfg.get("class_field"):
+        for r in rows:
+            r["sentiment"], r["dialect"] = r[cfg["class_field"]], cfg["variety_value"]
     rows = [r for r in rows if r["dialect"] in cfg["varieties"] and r["split"] == "train"]
     # Tiny mode: a seeded shuffle first, so the subset covers the groups instead of the file head.
     if limit is not None:

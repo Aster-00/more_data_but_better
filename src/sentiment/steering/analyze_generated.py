@@ -44,7 +44,14 @@ from sklearn.metrics import f1_score
 
 from src.data.build_dataset import git_commit
 
-CLASSES = ("NEG", "NEU", "POS")
+# A list, changed in place by set_classes, so every module that imported it sees the new classes.
+CLASSES = ["NEG", "NEU", "POS"]
+
+
+def set_classes(classes: list[str] | None) -> None:
+    """Use other class names than the sentiment ones (dialect runs: the dialect labels)."""
+    if classes:
+        CLASSES[:] = list(classes)
 
 
 def unit(v: torch.Tensor) -> torch.Tensor:

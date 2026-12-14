@@ -34,10 +34,8 @@ import numpy as np
 import torch
 
 from src.data.build_dataset import git_commit
-from src.sentiment.steering.analyze_generated import lape
-from src.sentiment.steering.analyze_neurons_real import FOLDS, rates, tables
-
-CLASSES = ("NEG", "NEU", "POS")
+from src.sentiment.steering.analyze_generated import CLASSES, lape, set_classes
+from src.sentiment.steering.analyze_neurons_real import FOLDS, VARIETIES, rates, tables
 
 
 def average_precision(values: torch.Tensor, positive: torch.Tensor) -> torch.Tensor:
@@ -51,7 +49,7 @@ def average_precision(values: torch.Tensor, positive: torch.Tensor) -> torch.Ten
 def per_text_stats(mm: np.ndarray, keep: np.ndarray, y: np.ndarray, chunk: int) -> dict:
     """AP per class, and class mean and median, for every neuron; read in column chunks."""
     n_cols = mm.shape[1]
-    out = {k: torch.zeros((3, n_cols)) for k in ("ap", "mean", "median")}
+    out = {k: torch.zeros((len(CLASSES), n_cols)) for k in ("ap", "mean", "median")}
     pos = {c: torch.from_numpy(y == c) for c in CLASSES}
     t0 = time.time()
     for start in range(0, n_cols, chunk):
@@ -91,7 +89,12 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--limit", type=int, default=None, help="use the tiny-mode pass (_limitN)")
     p.add_argument("--run", default=None, help="reading pass, default sv01_<generator> (EESA: sv01_eesa_<generator>)")
+    p.add_argument("--classes", nargs="+", default=None, help="class names if not NEG NEU POS (dialect runs)")
+    p.add_argument("--varieties", nargs="+", default=None, help="variety names if not the four S1 ones")
     args = p.parse_args()
+    set_classes(args.classes)
+    if args.varieties:
+        VARIETIES[:] = args.varieties
     t0 = time.time()
     d = Path(f"data/steering/{args.run or 'sv01_' + args.generator}_neurons_pertext")
     if args.limit is not None:
@@ -133,7 +136,7 @@ def main() -> None:
         for m in ("lape", "ap"):
             methods[f"random_{m}"][c] = random_like(methods[m][c], n_int, args.seed + 7 * i + (m == "ap"))
 
-    stats = {k: st[k].reshape(3, n_layers, n_int).half() for k in ("mean", "median")}
+    stats = {k: st[k].reshape(len(CLASSES), n_layers, n_int).half() for k in ("mean", "median")}
     torch.save({"methods": methods, "stats": stats, "lape_threshold": thr, "ap_base": {c: float((y == c).mean()) for c in CLASSES}},
                d / "neurons.pt")
     info = {"generator": args.generator, "n_tweets": int(keep.sum()), "n_layers": int(n_layers), "neurons_per_layer": int(n_int),

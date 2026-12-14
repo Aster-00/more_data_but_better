@@ -36,7 +36,7 @@ from transformers import AutoModelForSequenceClassification, get_linear_schedule
 
 from src.data.build_dataset import git_commit, sha256
 from src.sentiment.build_dataset import SENTIMENTS
-from src.sentiment.common import (evaluate_splits, label_maps, load_split, predict_logits,
+from src.sentiment.common import (evaluate_splits, label_field, label_maps, load_split, predict_logits,
                                   print_scores, run_classes, sentiment_scores)
 from src.training import decoder_head
 from src.training.train_classifier import set_seed
@@ -73,13 +73,13 @@ def train(cfg: dict) -> dict:
     classes = run_classes(cfg)
 
     # Data: S1 train for learning, S1 dev for picking the epoch (only texts of `classes`).
-    train_texts, train_labels, _ = load_split(Path(cfg["train_data"]), cfg["text_field"], cfg["limit"], classes)
+    train_texts, train_labels, _ = load_split(Path(cfg["train_data"]), cfg["text_field"], cfg["limit"], classes, label_field(cfg))
     n_real = len(train_texts)
     # Conditions 2/3: synthetic texts (a separate file, source="synthetic") appended to the real ones.
     if cfg.get("synthetic_data"):
-        syn_texts, syn_labels, _ = load_split(Path(cfg["synthetic_data"]), "text", cfg["limit"], classes)
+        syn_texts, syn_labels, _ = load_split(Path(cfg["synthetic_data"]), "text", cfg["limit"], classes, label_field(cfg))
         train_texts, train_labels = train_texts + syn_texts, np.concatenate([train_labels, syn_labels])
-    dev_texts, dev_labels, _ = load_split(Path(cfg["dev_data"]), cfg["text_field"], cfg["limit"], classes)
+    dev_texts, dev_labels, _ = load_split(Path(cfg["dev_data"]), cfg["text_field"], cfg["limit"], classes, label_field(cfg))
 
     # Model: 4-bit base + LoRA adapters; the classification head is trained in full.
     # Architectures without a library classification class get the equivalent custom head.
@@ -238,6 +238,9 @@ def main() -> None:
     # Config, seed override and tiny-subset mode, as in train_classifier.py.
     with open(args.config, encoding="utf-8") as f:
         cfg = json.load(f)
+    # Other tracks keep their runs in their own folder (dialect: results/dialect/runs).
+    global RUNS_DIR
+    RUNS_DIR = Path(cfg.get("runs_dir", RUNS_DIR))
     if args.seed is not None:
         cfg.update(seed=args.seed, run_name=f"{cfg['run_name'].rsplit('_seed', 1)[0]}_seed{args.seed}")
     if args.limit is not None:

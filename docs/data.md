@@ -21,12 +21,33 @@ Sentiment data (ArSarcasm-v2) is documented separately in `docs/sentiment/data.m
 | D2 | `data/processed/nadi_lahjatbert_card1to17.jsonl` | `47bedd182435` | 48,471 | D1 without the 2,271 zero-label and 7,642 all-18 texts | `src/data/filter_cardinality.py --min-card 1 --max-card 17` |
 | D3 | `data/processed/nadi_lahjatbert_card0to17.jsonl` | `128bd0bf6e0d` | 50,742 | D1 without the 7,642 all-18 texts (zero-label kept) | `filter_cardinality --min-card 0 --max-card 17` |
 | D4 | `data/processed/nadi_lahjatbert_card1to18.jsonl` | `5e3e642f6fb9` | 56,113 | D1 without the 2,271 zero-label texts (all-18 kept) | `filter_cardinality --min-card 1 --max-card 18` |
+| DA1 | `data/processed/dialect/dart_{train,dev,test}.jsonl` | train `189053553ff9`, dev `9c73980c53f7`, test `056931eccb65` | 19,469 / 2,435 / 2,435 | DART (Alsarsour et al., LREC 2018), 5 region dialects, single label. Our own split (D-042); candidate DI dataset, not yet decided. Links → `URL`, mentions → `USER`. | `src/data/build_dart.py` (config `configs/dialect/dart_v1.json`) |
 
 Other files:
 - `data/processed/d1_g01match_seed42.jsonl`: 20 single-label D1 tweets, 4 for each of the 5 G01 dialects. The size-matched real reference for Q02.
 - `data/synthetic/g01_<model>.jsonl`: the 20 G01 sentences per generator after the pipeline's parser (`scripts/generation/g01_to_records.py`). Scored in Q02.
 - `data/topics/pool/universal_v1.jsonl` (SHA-256 `1fcd8fd7bcd6`, 555,820 texts, 2026-10-28): the universal topic pool. Unique Arabic-script texts (at least 70% Arabic letters) from the 19 included datasets of CLAUDE.md "Universal topic pool", stored unchanged with a `dataset` field. Built by `scripts/topics/build_topic_pool.py`; counts per dataset (rows, kept, not Arabic script, repeats) in `universal_v1.meta.json`. Topic-pool use only, not training data.
 - `data/topics/<name>/` (2026-10-28): frozen E5 topic lists `d1_k30_seed0`, `d1_clean_k50_seed0` and `universal_clean_k50_seed0` (centroids, assignments, meta; embeddings for the last two). Files are read-only; SHA-256 of each in `data/topics/SHA256SUMS.txt`. Backup in the private Hub dataset `Ammar-06/thesis-topic-embeddings`: the derived files, plus the three `report.md` files and the pool `universal_v1.jsonl`, which hold raw text under access agreements (uploaded with Ammar's approval because the repo is private, 2026-10-28). Keep the repo private.
+
+## DA1 at a glance (DART, split of 2026-12-14, D-042)
+
+From `results/data_stats/dart_stats_v1.json`. Raw archive `data/datasets/di/DART/DART.zip`, SHA-256 `beff0cd24e4d` (checked by the build). DART has no official split and its paper trains no classifier.
+
+| Split | Texts | EGY | GLF | IRQ | LEV | MGH | 3/3 agreement | 2/3 agreement | Quiz (`gold`) | Native-checked (`eval-acc`) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Train | 19,469 | 4,278 | 4,651 | 4,100 | 3,208 | 3,232 | 12,792 | 5,388 | 1,289 | 0 |
+| Dev | 2,435 | 535 | 582 | 513 | 401 | 404 | 2,435 | 0 | 0 | 0 |
+| Test | 2,435 | 535 | 582 | 513 | 401 | 404 | 1,980 | 0 | 0 | 455 |
+
+- **Records:** one per copy group. Copies: 109 rows with the same text after the `RT @user:` prefix, links, mentions and the cut-off mark are removed; 391 cut-off texts that are the start of another text; 24 groups joined because DART lists the same tweet ID twice.
+- **Dropped:** 11 groups with two dialect labels; 41 groups that a native speaker marked OTHER or MSA.
+- **Native-speaker files:** 540 quiz tweets and 96 confirmed `eval-acc` tweets are not in the crowd-labelled file; they are added with the native label (quiz to train, confirmed to test) and have no agreement score.
+- **Order:** inside each dialect, SHA-256 of `42:<smallest tweet ID of the group>`; the confirmed `eval-acc` tweets enter test first, then 3/3 groups in hash order fill test and dev.
+- **Rebuild:** `python -m src.data.build_dart`; `--check` compares a fresh build with the files on disk (passed 2026-12-14). Manifest without text: `configs/dialect/dart_v1_split.tsv` (text ID, split, dialect, tweet IDs).
+- **Low-resource train subset:** `data/processed/dialect/dart_train_2500.jsonl` (SHA-256 `1b8de6ad382c`), 500 per dialect, taken only from train texts with 3/3 agreement or a native speaker's label (Ammar, 2026-12-14), in a hash order of its own (`subset:42:<text id>`); IDs in `configs/dialect/dart_v1_train_2500.tsv`. 2,350 texts at 3/3, 56 quiz tweets the crowd rated 2/3, 94 with a native label only. The training set of every condition; the full train is used for one real-only upper reference.
+- **Low-resource dev subset:** `data/processed/dialect/dart_dev_800.jsonl` (SHA-256 `fe2316162d3e`), 160 per dialect, all 3/3; IDs in `configs/dialect/dart_v1_dev_800.tsv`. The dev set for model selection in the low-resource runs (Ammar, 2026-12-14); about a third of the train subset, as EESA's 818 to 2,463. The full dev (2,435) is for analysis only, such as confusion tables.
+- **Tracking phrases:** 94% of the texts in every split contain a tracking phrase of their own dialect (test 2,298 of 2,435), because DART was collected by matching these phrases. Field `tracking_phrase` in every record.
+- **Frozen** once the first model is trained on it; a different split gets a new version name (the script refuses to overwrite).
 
 ## D1 at a glance
 
@@ -38,3 +59,14 @@ From `results/data_stats/nadi_lahjatbert_stats.json`:
 - **Overlap with MLADI dev:** 0 exact text matches.
 
 TODO: `decisions.md` D-004 says 365 quoted tweets were restored; the stats file says 364 (`cleaning.unescaped_quoted_texts`). The stats file was written at commit `4150272`. Check which number is right for the current D1.
+
+## MA1 at a glance (MADAR Corpus-26, draft, 2026-12-14)
+
+MADAR is a candidate DI dataset, not decided. Built by `python -m src.data.build_madar` from `configs/dialect/madar_v1.json`; `--check` rebuilds and compares.
+
+- **Source:** MADAR Parallel Corpora v1.1, Corpus-26: 2,000 travel sentences, each translated into 25 city dialects. Cite Bouamor et al. (LREC 2018).
+- **Classes:** cities grouped into 5 regions (EGY 3 cities, GLF 4, IRQ 3, LEV 6, MGH 7). Khartoum, Sanaa and MSA left out.
+- **Balance (Ammar, 2026-12-14):** 2,000 sentences per class, shared equally between the cities of the class. Each sentence is used once per class, in one city's version, so the five classes hold the same 2,000 sentences.
+- **Split:** the official shared-task split by sentence: train 8,000 (1,600 per class), dev 1,000, test 1,000 (200 per class each). No sentence is in two splits.
+- **Files:** `data/processed/dialect/madar_{train,dev,test}.jsonl` (SHA-256 starts `5cfe5158f499`, `e3fec268e469`, `b29c40e0b53f`), manifest `configs/dialect/madar_v1_split.tsv`, stats `results/data_stats/madar_stats_v1.json`.
+- Text kept exactly as in the corpus. The earlier `madar_smoke_*.jsonl` files are a scratch split for the smoke test only.

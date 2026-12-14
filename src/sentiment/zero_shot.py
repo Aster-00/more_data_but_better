@@ -112,6 +112,9 @@ def main() -> None:
     # Config and tiny-subset mode, as in the trainers.
     with open(args.config, encoding="utf-8") as f:
         cfg = json.load(f)
+    # Other tracks keep their runs in their own folder (dialect: results/dialect/runs).
+    global RUNS_DIR
+    RUNS_DIR = Path(cfg.get("runs_dir", RUNS_DIR))
     if args.limit is not None:
         cfg.update(limit=args.limit, run_name=cfg["run_name"] + f"_limit{args.limit}")
     run_dir = RUNS_DIR / cfg["run_name"]
