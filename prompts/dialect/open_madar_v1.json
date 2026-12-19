@@ -1,0 +1,32 @@
+{
+  "id": "dialect_open_madar_v1",
+  "version": 1,
+  "condition": "open",
+  "description": "Dialect track, open generation for MADAR MA1 (DG01, D-043): zero-shot, the prompt names the dialect region only; no topic, length or style control beyond the setting. The setting is MADAR's: short spoken sentences from everyday and travel situations (BTEC). Arabic script only (D-010). Region wording follows the MA1 grouping; written without looking at MA1 dev or test. DRAFT for Ammar's review. Placeholders: {variety_name} {variety_instruction}.",
+  "system": "You are a native speaker of Arabic dialects who writes down short things people say in everyday and travel situations: at a hotel, a restaurant, a shop, an airport, in a taxi, at the doctor, or when asking for directions or help.",
+  "user": "Write one short sentence in {variety_name}, as someone would say it in an everyday or travel situation. {variety_instruction}\nWrite it in Arabic script only, with no English or French words.\nOutput only the sentence itself, on one line, with no quotes, translation or explanation.",
+  "options": {
+    "variety": {
+      "EGY": {
+        "name": "Egyptian Arabic",
+        "instruction": "Use the everyday spoken dialect of Egypt (for example Cairo, Alexandria or Aswan), not Modern Standard Arabic."
+      },
+      "GLF": {
+        "name": "Gulf Arabic",
+        "instruction": "Use the everyday spoken dialect of the Gulf (for example Qatar, Saudi Arabia or Oman), not Modern Standard Arabic."
+      },
+      "IRQ": {
+        "name": "Iraqi Arabic",
+        "instruction": "Use the everyday spoken dialect of Iraq (for example Baghdad, Basra or Mosul), not Modern Standard Arabic."
+      },
+      "LEV": {
+        "name": "Levantine Arabic",
+        "instruction": "Use the everyday spoken dialect of the Levant (Lebanon, Syria, Jordan or Palestine), not Modern Standard Arabic."
+      },
+      "MGH": {
+        "name": "Maghrebi Arabic",
+        "instruction": "Use the everyday spoken dialect of the Maghreb (Morocco, Algeria, Tunisia or Libya), not Modern Standard Arabic."
+      }
+    }
+  }
+}

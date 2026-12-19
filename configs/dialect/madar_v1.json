@@ -1,0 +1,19 @@
+{
+  "version": "MA1",
+  "raw_dir": "data/datasets/di/MADAR.Parallel-Corpora-Public-Version1.1-25MAR2021/MADAR_Corpus",
+  "seed": 42,
+  "per_class": 2000,
+  "classes": {
+    "EGY": ["Cairo", "Alexandria", "Aswan"],
+    "GLF": ["Doha", "Riyadh", "Jeddah", "Muscat"],
+    "IRQ": ["Baghdad", "Basra", "Mosul"],
+    "LEV": ["Beirut", "Damascus", "Aleppo", "Amman", "Salt", "Jerusalem"],
+    "MGH": ["Rabat", "Fes", "Algiers", "Tunis", "Sfax", "Tripoli", "Benghazi"]
+  },
+  "splits": {
+    "corpus-6-test-corpus-26-train": "train",
+    "corpus-6-test-corpus-26-dev": "dev",
+    "corpus-6-test-corpus-26-test": "test"
+  },
+  "_notes": "MADAR Corpus-26 grouped into classes (Ammar, 2026-12-14): 2,000 sentences per class, shared equally between the cities of the class. Left out: Khartoum, Sanaa, MSA. DRAFT: MADAR is a candidate DI dataset, not decided."
+}

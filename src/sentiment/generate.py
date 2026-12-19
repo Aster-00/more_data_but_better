@@ -27,6 +27,9 @@ With few_shot.match "type_sentiment" the examples come from the source records w
 sentiment equal the request's; few_shot.splits names the splits allowed as source (default train;
 SG06-EESA uses dev, D-034); few_shot.use_all_if_fewer gives a cell with fewer than k candidates all of them.
 
+Dialect track (D-043): with "sentiments": ["any"] the plan has one cell per variety and the variety
+is the class (MADAR regions); the few-shot examples are then real train texts of the request's variety.
+
 Steering (optional, SD-009): with a `steering` block {vectors, mode, layer, alpha, strength,
 token_budget, by_sentiment} in the config, every row of a batch gets the vector of its sentiment
 added during generation (src/sentiment/steering/hook.py). With a `neuron_steering` block, the chosen
@@ -74,6 +77,11 @@ TRANSLATION_TAIL_RE = re.compile(
     r"[\s\-–—|:]*[\(\[]?\s*(?:translation|english|meaning)?\s*[:：]?\s*"
     r"[A-Za-z][A-Za-z'’\-]*(?:[\s,.;:!?\"]+[A-Za-z'’\-]+){2,}[\s.!?\"]*[\)\]]?\s*$", re.I)
 
+
+# Dialect track (MADAR, D-043): the class is the variety itself, so the config has "sentiments": ["any"]
+# (one cell per variety) and the template has no sentiment options. Records then carry the class in
+# `dialect` and "any" in `sentiment`.
+NO_CLASS = "any"
 
 # Cleaning steps applied to every synthetic text (S1 used the same two).
 CLEAN_STEPS = list(CLEANING_STEPS)
@@ -129,7 +137,8 @@ def assign_few_shot(plan: list[Request], cfg: dict) -> None:
             r = json.loads(line)
             if r.get("source") != "real" or r.get("split") not in splits:
                 raise ValueError(f"few-shot source must be real data from {sorted(splits)}")
-            pool.setdefault((r["error_type"] if by_type else r["dialect"], r["sentiment"]), []).append(r)
+            # Dialect track: the records have no sentiment; their one cell per variety is NO_CLASS.
+            pool.setdefault((r["error_type"] if by_type else r["dialect"], r.get("sentiment") or NO_CLASS), []).append(r)
     for req in plan:
         candidates = pool.get((req.type if by_type else req.variety, req.sentiment), [])
         k = fs["k"]
@@ -144,7 +153,8 @@ def assign_few_shot(plan: list[Request], cfg: dict) -> None:
 
 def render_messages(template: Template, req: Request) -> list[dict]:
     """Fill the template with the request's variety, sentiment and examples; return chat messages."""
-    var, sen = template.options["variety"][req.variety], template.options["sentiment"][req.sentiment]
+    var = template.options["variety"][req.variety]
+    sen = template.options.get("sentiment", {}).get(req.sentiment) or {"name": "", "definition": ""}
     values = {"variety_name": var["name"], "variety_instruction": var["instruction"],
               "sentiment_name": sen["name"], "sentiment_definition": sen["definition"], "few_shot_block": ""}
     if req.few_shot_texts:

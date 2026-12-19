@@ -1,0 +1,34 @@
+{
+  "id": "dialect_fewshot_madar_v1",
+  "version": 1,
+  "condition": "fewshot",
+  "description": "Dialect track, few-shot generation for MADAR MA1 (DG02, D-043): k = 5 random MA1 train sentences of the request's region, drawn per request; then the request of dialect_open_madar_v1 and a do-not-copy line (structure of sentiment fewshot_eesa_v1). Examples from MA1 train only. DRAFT for Ammar's review. Placeholders: {variety_name} {variety_instruction} {few_shot_block}.",
+  "system": "You are a native speaker of Arabic dialects who writes down short things people say in everyday and travel situations: at a hotel, a restaurant, a shop, an airport, in a taxi, at the doctor, or when asking for directions or help.",
+  "user": "{few_shot_block}Write one new short sentence in {variety_name}, as someone would say it in an everyday or travel situation. {variety_instruction}\nDo not copy or rephrase the examples.\nWrite it in Arabic script only, with no English or French words.\nOutput only the sentence itself, on one line, with no quotes, translation or explanation.",
+  "few_shot_header": "Here are some real sentences in {variety_name}:",
+  "few_shot_item": "- {text}",
+  "options": {
+    "variety": {
+      "EGY": {
+        "name": "Egyptian Arabic",
+        "instruction": "Use the everyday spoken dialect of Egypt (for example Cairo, Alexandria or Aswan), not Modern Standard Arabic."
+      },
+      "GLF": {
+        "name": "Gulf Arabic",
+        "instruction": "Use the everyday spoken dialect of the Gulf (for example Qatar, Saudi Arabia or Oman), not Modern Standard Arabic."
+      },
+      "IRQ": {
+        "name": "Iraqi Arabic",
+        "instruction": "Use the everyday spoken dialect of Iraq (for example Baghdad, Basra or Mosul), not Modern Standard Arabic."
+      },
+      "LEV": {
+        "name": "Levantine Arabic",
+        "instruction": "Use the everyday spoken dialect of the Levant (Lebanon, Syria, Jordan or Palestine), not Modern Standard Arabic."
+      },
+      "MGH": {
+        "name": "Maghrebi Arabic",
+        "instruction": "Use the everyday spoken dialect of the Maghreb (Morocco, Algeria, Tunisia or Libya), not Modern Standard Arabic."
+      }
+    }
+  }
+}

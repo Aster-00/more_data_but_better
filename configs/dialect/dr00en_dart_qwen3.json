@@ -1,0 +1,24 @@
+{
+  "run_name": "dr00en_dart_qwen3_seed42",
+  "condition": "zero_shot",
+  "dev_data": "data/processed/dialect/dart_dev_800.jsonl",
+  "test_data": "data/processed/dialect/dart_test.jsonl",
+  "text_field": "text",
+  "label_field": "dialect",
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "runs_dir": "results/dialect/runs",
+  "model": "Qwen/Qwen3-8B",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/dialect/zeroshot_cls_en_v1.json",
+  "seed": 42,
+  "max_length": 128,
+  "limit": null,
+  "_notes": "DR00-EnPrompt on DART: zero-shot dialect classification, no training (as SR00-EnPrompt)."
+}

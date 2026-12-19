@@ -1,0 +1,32 @@
+{
+  "run_name": "dr01_madar_smoke_marbertv2_seed42",
+  "condition": "real_only",
+  "train_data": "data/processed/dialect/madar_smoke_train_2500.jsonl",
+  "dev_data": "data/processed/dialect/madar_smoke_dev_800.jsonl",
+  "test_data": "data/processed/dialect/madar_smoke_devrest.jsonl",
+  "text_field": "text",
+  "label_field": "dialect",
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "runs_dir": "results/dialect/runs",
+  "model": "UBC-NLP/MARBERTv2",
+  "seed": 42,
+  "max_length": 128,
+  "batch_size": 24,
+  "epochs": 8,
+  "learning_rate": 5e-05,
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.3,
+  "freeze_layers": 8,
+  "fp16": true,
+  "patience": 2,
+  "limit": null,
+  "epoch_selection": "train_loss",
+  "_notes": "SMOKE TEST on MADAR Corpus-26 (2026-12-14), not a result: cities grouped into the 5 DART regions (Khartoum, Sanaa, MSA left out); train = 500 per region from the official train part, dev = 160 per region from the official dev part, 'test' = the rest of the official dev part. The official Corpus-26 test part is not read."
+}

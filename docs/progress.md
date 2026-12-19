@@ -201,10 +201,32 @@ Data versions (D1–D4) are in `data.md`, decisions in `decisions.md`, the model
 
 - **Why:** MADAR Corpus-26 is a candidate DI dataset instead of DART. Not a result: one seed, scratch split, no data version.
 - **Data:** `data/datasets/di/MADAR.Parallel-Corpora-Public-Version1.1-25MAR2021`. Cities grouped into the 5 DART regions (EGY: Cairo, Alexandria, Aswan; GLF: Doha, Riyadh, Jeddah, Muscat; IRQ: Baghdad, Basra, Mosul; LEV: Beirut, Damascus, Aleppo, Amman, Salt, Jerusalem; MGH: Rabat, Fes, Algiers, Tunis, Sfax, Tripoli, Benghazi); Khartoum, Sanaa and MSA left out. Train = 500 per region from the official Corpus-26 train part, dev = 160 per region from the official dev part, "test" = the other 3,800 sentences of the official dev part. The official Corpus-26 test part was not read. Files `data/processed/dialect/madar_smoke_*.jsonl`; configs `configs/dialect/*_madar_smoke_*.json`.
-- **`dr01_madar_smoke_marbertv2_seed42`** (SR05-EESA recipe, 8 epochs): 2 min 2 s; dev macro F1 80.66, held-out dev rest 77.20 (DART smoke: dev 96.14, test 94.71).
+- **`dr01_madar_smoke_marbertv2_seed42`** (3 epochs, epoch by training loss, the sr01_eesa_tl recipe; changed from 8 on Ammar's instruction before any BERT run started): 2 min 2 s; dev macro F1 80.66, held-out dev rest 77.20 (DART smoke: dev 96.14, test 94.71).
 - **`dr00en_madar_smoke_qwen3_seed42_limit200`:** 4.0 texts/s, peak VRAM 6,704 MiB. The draft zero-shot prompt answers "Egyptian" for nearly every text (also on DART), so the prompt or the answer scoring needs fixing before any DR00 run.
 - **`dr01_madar_smoke_qwen3_seed42_limit300`:** ran end to end, peak VRAM 7,926 MiB; tiny-mode scores carry no meaning.
 - **Stopped part-way on Ammar's request:** a cross-corpus scoring of the DART model on MADAR (`results/dialect/cross/madar/`, predictions only, no scores file) and a topic-spread job.
+
+## Smoke test on MA1, the balanced MADAR split (2026-12-14)
+
+- **`dr01_madar_ma1_smoke_marbertv2_seed42`:** MARBERTv2, SR05-EESA recipe (8 epochs), train = MA1 train (8,000; 1,600 per region), scored on MA1 dev (1,000). The test split was not read (`test_data` points at dev). One seed, not a result.
+- **Result:** 5 min 3 s (30 s per epoch); dev macro F1 83.09, accuracy 82.90. Per region F1: EGY 85.8, GLF 73.8, IRQ 88.1, LEV 83.1, MGH 84.6. Gulf is the most common wrong answer for every other region.
+- **Compared with the scratch split** (2,500 train, random city shares): dev 80.66.
+
+## MADAR queue: DV01 reading pass and DR01 real only (started 2026-12-14 22:08)
+
+- **Queue:** `scripts/queues/dialect/queue_dr01_madar.sh`, plan `queue_dr01_madar.plan.json`, log `results/dialect/queue_dr01_madar.log`. Data MA1 (D-043). Code not committed (standing rule); git 524250c plus uncommitted files.
+- **Runs:** DV01 (Fanar, Qwen3, Aya read MA1 train; configs `configs/dialect/steering/dv01_madar_*.json`), then DR01 real only: 7 BERTs x seeds 42/43/44 (3 epochs, epoch by training loss, the sr01_eesa_tl recipe; changed from 8 on Ammar's instruction before any BERT run started) and 5 LLM classifiers x seeds 42/43/44 (SR01-EESA recipes); configs `configs/dialect/dr01_madar_*.json`.
+- **Storage:** run folders and steering folders are junctions to `E:\Thesis` (D: has 5 GB free).
+- **Results:** TODO when the queue ends (register in `configs/runs.json`, regenerate the tables).
+
+## MADAR queue 2: DR00, DG01, DG02, DR02, DR04 (launched 2026-12-14 22:52, waits for the first queue)
+
+- **Queue:** `scripts/queues/dialect/queue_dg_madar.sh`, log `results/dialect/queue_dg_madar.log`; status plan merged into `queue_dr01_madar.plan.json`.
+- **DR00:** zero-shot, 5 LLMs, prompt `prompts/dialect/zeroshot_cls_en_v2.json` (one-letter answers; v1's answer words split into 1 to 4 tokens and the summed log-probability penalised the longer ones). Approved by Ammar 2026-12-14.
+- **DG01 / DG02:** open zero-shot and few-shot (k = 5 random MA1 train sentences of the region) sets from Qwen3, Aya and Fanar; prompts `open_madar_v1`, `fewshot_madar_v1` (approved by Ammar 2026-12-14); 1,124 requests per region, filter `configs/filtering/dialect_madar.json`, 864 selected per region (4,320 per set). Generation code: `src/sentiment/generate.py` with `"sentiments": ["any"]` (the region is the class).
+- **Quality rows:** `src/quality/measure_dialect_sets.py` (judge: DR01 MARBERT seeds 42/43/44) and the universal topic spread, before training.
+- **DR02 / DR04:** real + set, 7 BERTs x 3 generators x seeds 42/43/44, 3 epochs. LLM classifiers on real + DG01 and real + DG02 (5 LLMs x the 3 sets, seed 42, never on the own generator's set; 24 runs, as SR02/SR04-EESA) run in a third queue, `scripts/queues/dialect/queue_dr0204_llm_madar.sh` (Ammar, 2026-12-14).
+- **Results:** TODO when the queue ends.
 
 ## Next runs
 

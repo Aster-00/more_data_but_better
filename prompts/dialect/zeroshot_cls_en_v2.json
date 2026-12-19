@@ -1,0 +1,14 @@
+{
+  "id": "dialect_zeroshot_cls_en_v2",
+  "version": 2,
+  "description": "DR00: zero-shot dialect classification for the five MA1 regions, English wording. v2 (2026-12-14): the answer is one letter. In v1 the answer words (Egyptian, Gulf, Iraqi, Levantine, Maghrebi) split into 1 to 4 tokens depending on the model, and the score sums the log-probabilities of all tokens, so longer words were penalised and Qwen3 answered Egyptian for nearly every text. Single letters are one token in every roster tokenizer checked (Qwen3, Fanar, Aya). No examples, no information from MA1 train/dev/test. DRAFT for Ammar's review. Placeholder: {text}.",
+  "system": "",
+  "user": "Which Arabic dialect is the following sentence written in?\nA. Egyptian\nB. Gulf\nC. Iraqi\nD. Levantine\nE. Maghrebi\nAnswer with one letter only.\n\nSentence: {text}",
+  "answers": {
+    "EGY": "A",
+    "GLF": "B",
+    "IRQ": "C",
+    "LEV": "D",
+    "MGH": "E"
+  }
+}

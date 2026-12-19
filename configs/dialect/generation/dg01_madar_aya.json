@@ -1,0 +1,31 @@
+{
+  "set_name": "dg01_madar_aya",
+  "condition": "open",
+  "generator": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/dialect/open_madar_v1.json",
+  "varieties": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "sentiments": [
+    "any"
+  ],
+  "per_cell": 1124,
+  "batch_size": 8,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 48,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "output": "data/synthetic/dialect/dg01_madar_aya.jsonl",
+  "_notes": "DG01-MADAR (D-043): open zero-shot generation, the prompt names the region only. 5 region cells; 1,124 requests per cell = 864 kept (4,320 = 0.54 x MA1 train, the SG01 share) + 30% margin. Sampling as SG01-EESA except max_new_tokens 48 (MADAR sentences are about 6 words). Arabic script only, so the same-line translation cut stays on."
+}
