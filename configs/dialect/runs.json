@@ -1,0 +1,607 @@
+{
+ "_doc": "Dialect run registry for MADAR MA1 (D-043), read by src.evaluation.summarize_dialect_runs; separate from configs/runs.json (the MLADI multi-label track) and configs/sentiment/runs.json. A run (DR<NN>) is one fixed setup; each model under it is a member. 'members' maps a result folder under results/dialect/runs/ (without _seed<N>) to its run and model tag; for runs on generated data the tag is <classifier>_<generator> and 'run_data' names the set. 'not_results' lists smoke-test folders that are kept but never tabulated. 'comparisons' lists the paired comparisons the summary tests (A against B over the 21 BERT x generator cells; a real-only B has one value per BERT). 'target_pairs' names the region pairs DR05 was aimed at.",
+ "runs": {
+  "DR00-En": "Zero-shot, no training: 5 LLMs score the 5 region letters after an English prompt (prompts/dialect/zeroshot_cls_en_v2.json, approved 2026-12-14). One deterministic pass, seed 42.",
+  "DR00-Ar": "Zero-shot, no training: as DR00-En with the Arabic prompt prompts/dialect/zeroshot_cls_ar_v1.json (Arabic answer letters; draft by Claude, not reviewed by Ammar before the run, 2026-12-19).",
+  "DR01": "Real only (condition 1): MA1 train (8,000). 7 BERTs, 3 epochs, epoch by training loss (sr01_eesa_tl recipe); 5 LLM classifiers, 4-bit QLoRA, SR01-EESA recipes. Seeds 42/43/44.",
+  "DR02": "Real + DG01 (open zero-shot set, 4,320 texts = 0.54 x real) of one generator (Qwen3, Aya, Fanar). 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only, never on their own generator's set.",
+  "DR04": "Real + DG02 (open few-shot set, k = 5 MA1 train sentences of the region, 4,320 texts) of one generator. 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only, never on their own generator's set.",
+  "DR05": "Real + DG03 (minimal pairs: the same sentence in two regions, for the four region pairs DR01's BERTs confuse most on DEV: GLF-MGH, GLF-IRQ, GLF-LEV, EGY-GLF; 2,880 texts = 0.36 x real; GLF 1,440, others 360 each) of one generator. 7 BERTs x seeds 42/43/44. Dev-informed: the pair types came from the dev confusion table.",
+  "DR06": "Real + DG03-random (size-matched control of DR05: minimal pairs over all 20 ordered region pairs, 576 texts per region, same prompt and generators) of one generator. 7 BERTs x seeds 42/43/44."
+ },
+ "run_data": {
+  "DR02": {
+   "generation": "DG01"
+  },
+  "DR04": {
+   "generation": "DG02"
+  },
+  "DR05": {
+   "generation": "DG03"
+  },
+  "DR06": {
+   "generation": "DG03-random"
+  }
+ },
+ "not_results": [
+  "dr01_dart_marbertv2",
+  "dr01_madar_smoke_marbertv2",
+  "dr01_madar_ma1_smoke_marbertv2"
+ ],
+ "members": {
+  "dr00ar_madar_aya": {
+   "run": "DR00-Ar",
+   "model": "aya"
+  },
+  "dr00ar_madar_falcon_h1": {
+   "run": "DR00-Ar",
+   "model": "falcon_h1"
+  },
+  "dr00ar_madar_fanar": {
+   "run": "DR00-Ar",
+   "model": "fanar"
+  },
+  "dr00ar_madar_jais2": {
+   "run": "DR00-Ar",
+   "model": "jais2"
+  },
+  "dr00ar_madar_qwen3": {
+   "run": "DR00-Ar",
+   "model": "qwen3"
+  },
+  "dr00en_madar_aya": {
+   "run": "DR00-En",
+   "model": "aya"
+  },
+  "dr00en_madar_falcon_h1": {
+   "run": "DR00-En",
+   "model": "falcon_h1"
+  },
+  "dr00en_madar_fanar": {
+   "run": "DR00-En",
+   "model": "fanar"
+  },
+  "dr00en_madar_jais2": {
+   "run": "DR00-En",
+   "model": "jais2"
+  },
+  "dr00en_madar_qwen3": {
+   "run": "DR00-En",
+   "model": "qwen3"
+  },
+  "dr01_madar_arabertv02_twitter": {
+   "run": "DR01",
+   "model": "arabertv02_twitter"
+  },
+  "dr01_madar_arbert": {
+   "run": "DR01",
+   "model": "arbert"
+  },
+  "dr01_madar_arbertv2": {
+   "run": "DR01",
+   "model": "arbertv2"
+  },
+  "dr01_madar_aya": {
+   "run": "DR01",
+   "model": "aya"
+  },
+  "dr01_madar_camelbert_da": {
+   "run": "DR01",
+   "model": "camelbert_da"
+  },
+  "dr01_madar_camelbert_mix": {
+   "run": "DR01",
+   "model": "camelbert_mix"
+  },
+  "dr01_madar_falcon_h1": {
+   "run": "DR01",
+   "model": "falcon_h1"
+  },
+  "dr01_madar_fanar": {
+   "run": "DR01",
+   "model": "fanar"
+  },
+  "dr01_madar_jais2": {
+   "run": "DR01",
+   "model": "jais2"
+  },
+  "dr01_madar_marbert": {
+   "run": "DR01",
+   "model": "marbert"
+  },
+  "dr01_madar_marbertv2": {
+   "run": "DR01",
+   "model": "marbertv2"
+  },
+  "dr01_madar_qwen3": {
+   "run": "DR01",
+   "model": "qwen3"
+  },
+  "dr02_madar_arabertv02_twitter_aya": {
+   "run": "DR02",
+   "model": "arabertv02_twitter_aya"
+  },
+  "dr02_madar_arabertv02_twitter_fanar": {
+   "run": "DR02",
+   "model": "arabertv02_twitter_fanar"
+  },
+  "dr02_madar_arabertv02_twitter_qwen3": {
+   "run": "DR02",
+   "model": "arabertv02_twitter_qwen3"
+  },
+  "dr02_madar_arbert_aya": {
+   "run": "DR02",
+   "model": "arbert_aya"
+  },
+  "dr02_madar_arbert_fanar": {
+   "run": "DR02",
+   "model": "arbert_fanar"
+  },
+  "dr02_madar_arbert_qwen3": {
+   "run": "DR02",
+   "model": "arbert_qwen3"
+  },
+  "dr02_madar_arbertv2_aya": {
+   "run": "DR02",
+   "model": "arbertv2_aya"
+  },
+  "dr02_madar_arbertv2_fanar": {
+   "run": "DR02",
+   "model": "arbertv2_fanar"
+  },
+  "dr02_madar_arbertv2_qwen3": {
+   "run": "DR02",
+   "model": "arbertv2_qwen3"
+  },
+  "dr02_madar_aya_fanar": {
+   "run": "DR02",
+   "model": "aya_fanar"
+  },
+  "dr02_madar_aya_qwen3": {
+   "run": "DR02",
+   "model": "aya_qwen3"
+  },
+  "dr02_madar_camelbert_da_aya": {
+   "run": "DR02",
+   "model": "camelbert_da_aya"
+  },
+  "dr02_madar_camelbert_da_fanar": {
+   "run": "DR02",
+   "model": "camelbert_da_fanar"
+  },
+  "dr02_madar_camelbert_da_qwen3": {
+   "run": "DR02",
+   "model": "camelbert_da_qwen3"
+  },
+  "dr02_madar_camelbert_mix_aya": {
+   "run": "DR02",
+   "model": "camelbert_mix_aya"
+  },
+  "dr02_madar_camelbert_mix_fanar": {
+   "run": "DR02",
+   "model": "camelbert_mix_fanar"
+  },
+  "dr02_madar_camelbert_mix_qwen3": {
+   "run": "DR02",
+   "model": "camelbert_mix_qwen3"
+  },
+  "dr02_madar_falcon_h1_aya": {
+   "run": "DR02",
+   "model": "falcon_h1_aya"
+  },
+  "dr02_madar_falcon_h1_fanar": {
+   "run": "DR02",
+   "model": "falcon_h1_fanar"
+  },
+  "dr02_madar_falcon_h1_qwen3": {
+   "run": "DR02",
+   "model": "falcon_h1_qwen3"
+  },
+  "dr02_madar_fanar_aya": {
+   "run": "DR02",
+   "model": "fanar_aya"
+  },
+  "dr02_madar_fanar_qwen3": {
+   "run": "DR02",
+   "model": "fanar_qwen3"
+  },
+  "dr02_madar_jais2_aya": {
+   "run": "DR02",
+   "model": "jais2_aya"
+  },
+  "dr02_madar_jais2_fanar": {
+   "run": "DR02",
+   "model": "jais2_fanar"
+  },
+  "dr02_madar_jais2_qwen3": {
+   "run": "DR02",
+   "model": "jais2_qwen3"
+  },
+  "dr02_madar_marbert_aya": {
+   "run": "DR02",
+   "model": "marbert_aya"
+  },
+  "dr02_madar_marbert_fanar": {
+   "run": "DR02",
+   "model": "marbert_fanar"
+  },
+  "dr02_madar_marbert_qwen3": {
+   "run": "DR02",
+   "model": "marbert_qwen3"
+  },
+  "dr02_madar_marbertv2_aya": {
+   "run": "DR02",
+   "model": "marbertv2_aya"
+  },
+  "dr02_madar_marbertv2_fanar": {
+   "run": "DR02",
+   "model": "marbertv2_fanar"
+  },
+  "dr02_madar_marbertv2_qwen3": {
+   "run": "DR02",
+   "model": "marbertv2_qwen3"
+  },
+  "dr02_madar_qwen3_aya": {
+   "run": "DR02",
+   "model": "qwen3_aya"
+  },
+  "dr02_madar_qwen3_fanar": {
+   "run": "DR02",
+   "model": "qwen3_fanar"
+  },
+  "dr04_madar_arabertv02_twitter_aya": {
+   "run": "DR04",
+   "model": "arabertv02_twitter_aya"
+  },
+  "dr04_madar_arabertv02_twitter_fanar": {
+   "run": "DR04",
+   "model": "arabertv02_twitter_fanar"
+  },
+  "dr04_madar_arabertv02_twitter_qwen3": {
+   "run": "DR04",
+   "model": "arabertv02_twitter_qwen3"
+  },
+  "dr04_madar_arbert_aya": {
+   "run": "DR04",
+   "model": "arbert_aya"
+  },
+  "dr04_madar_arbert_fanar": {
+   "run": "DR04",
+   "model": "arbert_fanar"
+  },
+  "dr04_madar_arbert_qwen3": {
+   "run": "DR04",
+   "model": "arbert_qwen3"
+  },
+  "dr04_madar_arbertv2_aya": {
+   "run": "DR04",
+   "model": "arbertv2_aya"
+  },
+  "dr04_madar_arbertv2_fanar": {
+   "run": "DR04",
+   "model": "arbertv2_fanar"
+  },
+  "dr04_madar_arbertv2_qwen3": {
+   "run": "DR04",
+   "model": "arbertv2_qwen3"
+  },
+  "dr04_madar_aya_fanar": {
+   "run": "DR04",
+   "model": "aya_fanar"
+  },
+  "dr04_madar_aya_qwen3": {
+   "run": "DR04",
+   "model": "aya_qwen3"
+  },
+  "dr04_madar_camelbert_da_aya": {
+   "run": "DR04",
+   "model": "camelbert_da_aya"
+  },
+  "dr04_madar_camelbert_da_fanar": {
+   "run": "DR04",
+   "model": "camelbert_da_fanar"
+  },
+  "dr04_madar_camelbert_da_qwen3": {
+   "run": "DR04",
+   "model": "camelbert_da_qwen3"
+  },
+  "dr04_madar_camelbert_mix_aya": {
+   "run": "DR04",
+   "model": "camelbert_mix_aya"
+  },
+  "dr04_madar_camelbert_mix_fanar": {
+   "run": "DR04",
+   "model": "camelbert_mix_fanar"
+  },
+  "dr04_madar_camelbert_mix_qwen3": {
+   "run": "DR04",
+   "model": "camelbert_mix_qwen3"
+  },
+  "dr04_madar_falcon_h1_aya": {
+   "run": "DR04",
+   "model": "falcon_h1_aya"
+  },
+  "dr04_madar_falcon_h1_fanar": {
+   "run": "DR04",
+   "model": "falcon_h1_fanar"
+  },
+  "dr04_madar_falcon_h1_qwen3": {
+   "run": "DR04",
+   "model": "falcon_h1_qwen3"
+  },
+  "dr04_madar_fanar_aya": {
+   "run": "DR04",
+   "model": "fanar_aya"
+  },
+  "dr04_madar_fanar_qwen3": {
+   "run": "DR04",
+   "model": "fanar_qwen3"
+  },
+  "dr04_madar_jais2_aya": {
+   "run": "DR04",
+   "model": "jais2_aya"
+  },
+  "dr04_madar_jais2_fanar": {
+   "run": "DR04",
+   "model": "jais2_fanar"
+  },
+  "dr04_madar_jais2_qwen3": {
+   "run": "DR04",
+   "model": "jais2_qwen3"
+  },
+  "dr04_madar_marbert_aya": {
+   "run": "DR04",
+   "model": "marbert_aya"
+  },
+  "dr04_madar_marbert_fanar": {
+   "run": "DR04",
+   "model": "marbert_fanar"
+  },
+  "dr04_madar_marbert_qwen3": {
+   "run": "DR04",
+   "model": "marbert_qwen3"
+  },
+  "dr04_madar_marbertv2_aya": {
+   "run": "DR04",
+   "model": "marbertv2_aya"
+  },
+  "dr04_madar_marbertv2_fanar": {
+   "run": "DR04",
+   "model": "marbertv2_fanar"
+  },
+  "dr04_madar_marbertv2_qwen3": {
+   "run": "DR04",
+   "model": "marbertv2_qwen3"
+  },
+  "dr04_madar_qwen3_aya": {
+   "run": "DR04",
+   "model": "qwen3_aya"
+  },
+  "dr04_madar_qwen3_fanar": {
+   "run": "DR04",
+   "model": "qwen3_fanar"
+  },
+  "dr05_madar_arabertv02_twitter_aya": {
+   "run": "DR05",
+   "model": "arabertv02_twitter_aya"
+  },
+  "dr05_madar_arabertv02_twitter_fanar": {
+   "run": "DR05",
+   "model": "arabertv02_twitter_fanar"
+  },
+  "dr05_madar_arabertv02_twitter_qwen3": {
+   "run": "DR05",
+   "model": "arabertv02_twitter_qwen3"
+  },
+  "dr05_madar_arbert_aya": {
+   "run": "DR05",
+   "model": "arbert_aya"
+  },
+  "dr05_madar_arbert_fanar": {
+   "run": "DR05",
+   "model": "arbert_fanar"
+  },
+  "dr05_madar_arbert_qwen3": {
+   "run": "DR05",
+   "model": "arbert_qwen3"
+  },
+  "dr05_madar_arbertv2_aya": {
+   "run": "DR05",
+   "model": "arbertv2_aya"
+  },
+  "dr05_madar_arbertv2_fanar": {
+   "run": "DR05",
+   "model": "arbertv2_fanar"
+  },
+  "dr05_madar_arbertv2_qwen3": {
+   "run": "DR05",
+   "model": "arbertv2_qwen3"
+  },
+  "dr05_madar_camelbert_da_aya": {
+   "run": "DR05",
+   "model": "camelbert_da_aya"
+  },
+  "dr05_madar_camelbert_da_fanar": {
+   "run": "DR05",
+   "model": "camelbert_da_fanar"
+  },
+  "dr05_madar_camelbert_da_qwen3": {
+   "run": "DR05",
+   "model": "camelbert_da_qwen3"
+  },
+  "dr05_madar_camelbert_mix_aya": {
+   "run": "DR05",
+   "model": "camelbert_mix_aya"
+  },
+  "dr05_madar_camelbert_mix_fanar": {
+   "run": "DR05",
+   "model": "camelbert_mix_fanar"
+  },
+  "dr05_madar_camelbert_mix_qwen3": {
+   "run": "DR05",
+   "model": "camelbert_mix_qwen3"
+  },
+  "dr05_madar_marbert_aya": {
+   "run": "DR05",
+   "model": "marbert_aya"
+  },
+  "dr05_madar_marbert_fanar": {
+   "run": "DR05",
+   "model": "marbert_fanar"
+  },
+  "dr05_madar_marbert_qwen3": {
+   "run": "DR05",
+   "model": "marbert_qwen3"
+  },
+  "dr05_madar_marbertv2_aya": {
+   "run": "DR05",
+   "model": "marbertv2_aya"
+  },
+  "dr05_madar_marbertv2_fanar": {
+   "run": "DR05",
+   "model": "marbertv2_fanar"
+  },
+  "dr05_madar_marbertv2_qwen3": {
+   "run": "DR05",
+   "model": "marbertv2_qwen3"
+  },
+  "dr06_madar_arabertv02_twitter_aya": {
+   "run": "DR06",
+   "model": "arabertv02_twitter_aya"
+  },
+  "dr06_madar_arabertv02_twitter_fanar": {
+   "run": "DR06",
+   "model": "arabertv02_twitter_fanar"
+  },
+  "dr06_madar_arabertv02_twitter_qwen3": {
+   "run": "DR06",
+   "model": "arabertv02_twitter_qwen3"
+  },
+  "dr06_madar_arbert_aya": {
+   "run": "DR06",
+   "model": "arbert_aya"
+  },
+  "dr06_madar_arbert_fanar": {
+   "run": "DR06",
+   "model": "arbert_fanar"
+  },
+  "dr06_madar_arbert_qwen3": {
+   "run": "DR06",
+   "model": "arbert_qwen3"
+  },
+  "dr06_madar_arbertv2_aya": {
+   "run": "DR06",
+   "model": "arbertv2_aya"
+  },
+  "dr06_madar_arbertv2_fanar": {
+   "run": "DR06",
+   "model": "arbertv2_fanar"
+  },
+  "dr06_madar_arbertv2_qwen3": {
+   "run": "DR06",
+   "model": "arbertv2_qwen3"
+  },
+  "dr06_madar_camelbert_da_aya": {
+   "run": "DR06",
+   "model": "camelbert_da_aya"
+  },
+  "dr06_madar_camelbert_da_fanar": {
+   "run": "DR06",
+   "model": "camelbert_da_fanar"
+  },
+  "dr06_madar_camelbert_da_qwen3": {
+   "run": "DR06",
+   "model": "camelbert_da_qwen3"
+  },
+  "dr06_madar_camelbert_mix_aya": {
+   "run": "DR06",
+   "model": "camelbert_mix_aya"
+  },
+  "dr06_madar_camelbert_mix_fanar": {
+   "run": "DR06",
+   "model": "camelbert_mix_fanar"
+  },
+  "dr06_madar_camelbert_mix_qwen3": {
+   "run": "DR06",
+   "model": "camelbert_mix_qwen3"
+  },
+  "dr06_madar_marbert_aya": {
+   "run": "DR06",
+   "model": "marbert_aya"
+  },
+  "dr06_madar_marbert_fanar": {
+   "run": "DR06",
+   "model": "marbert_fanar"
+  },
+  "dr06_madar_marbert_qwen3": {
+   "run": "DR06",
+   "model": "marbert_qwen3"
+  },
+  "dr06_madar_marbertv2_aya": {
+   "run": "DR06",
+   "model": "marbertv2_aya"
+  },
+  "dr06_madar_marbertv2_fanar": {
+   "run": "DR06",
+   "model": "marbertv2_fanar"
+  },
+  "dr06_madar_marbertv2_qwen3": {
+   "run": "DR06",
+   "model": "marbertv2_qwen3"
+  }
+ },
+ "comparisons": [
+  {
+   "a": "DR02",
+   "b": "DR01",
+   "question": "Does the open zero-shot set help? (more data)"
+  },
+  {
+   "a": "DR04",
+   "b": "DR01",
+   "question": "Does the open few-shot set help? (more data)"
+  },
+  {
+   "a": "DR05",
+   "b": "DR01",
+   "question": "Do the targeted minimal pairs help?"
+  },
+  {
+   "a": "DR06",
+   "b": "DR01",
+   "question": "Do random minimal pairs help?"
+  },
+  {
+   "a": "DR04",
+   "b": "DR02",
+   "question": "Few-shot vs zero-shot prompt, same size (4,320): better data at equal quantity?"
+  },
+  {
+   "a": "DR05",
+   "b": "DR06",
+   "question": "Targeted vs random pairs, same size (2,880): does targeting help at equal quantity? (dev-informed on dev)"
+  }
+ ],
+ "target_pairs": {
+  "run": "DR05",
+  "pairs": [
+   [
+    "GLF",
+    "MGH"
+   ],
+   [
+    "GLF",
+    "IRQ"
+   ],
+   [
+    "GLF",
+    "LEV"
+   ],
+   [
+    "EGY",
+    "GLF"
+   ]
+  ],
+  "note": "The region pairs DG03 was aimed at (D-044); errors between them are counted on test for every BERT run."
+ }
+}

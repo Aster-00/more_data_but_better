@@ -1,0 +1,24 @@
+{
+  "run_name": "dr00ar_madar_aya_seed42",
+  "condition": "zero_shot",
+  "dev_data": "data/processed/dialect/madar_dev.jsonl",
+  "test_data": "data/processed/dialect/madar_test.jsonl",
+  "text_field": "text",
+  "label_field": "dialect",
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "runs_dir": "results/dialect/runs",
+  "model": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/dialect/zeroshot_cls_ar_v1.json",
+  "seed": 42,
+  "max_length": 128,
+  "limit": null,
+  "_notes": "DR00-ArPrompt on MADAR MA1 (D-043): zero-shot dialect classification, no training, Arabic prompt v1 (one-letter answers, Arabic letters)."
+}

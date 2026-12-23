@@ -12,6 +12,11 @@ SG03 and SG03-random match request for request.
                           per request from the type's hint list.
   mode "random" (SG03-random, the control): generic example pairs and one real S1-train tweet of
                           the same variety and sentiment `a` as inspiration (drawn per request).
+  mode "dialect" (DG03 and DG03-random on MADAR MA1): tweet A is a sentence in region `a`, tweet B the
+                          same sentence in region `b`, so the label of a record is its region. The
+                          examples are k real parallel train sentences (same sentence id in both
+                          regions), drawn per request. The two sets share the template and differ only
+                          in the plan of region pairs (config `plan_template`).
 Hints and seed tweets are drawn reproducibly from (seed, request_id). Only S1 train is a source.
 
 Output: two JSONL records per request (pair_role "A" and "B", same pair_id), appended as batches
@@ -44,7 +49,7 @@ from pathlib import Path
 
 from src.data.build_dataset import clean_text, git_commit
 from src.generation.prompts import ARABIC_LETTER_RE, clean_line
-from src.sentiment.generate import CLEAN_STEPS, strip_translation
+from src.sentiment.generate import CLEAN_STEPS, NO_CLASS, strip_translation
 
 # "A: ..." / "B: ..." lines; also "A)", "A -", "**A:**", "Tweet A:", "A (neutral):", and the Arabic
 # letters "أ:" / "ب:" (Fanar labelled the tweets so in 322 of 4,672 SG03 sides, 2026-10-30).
@@ -64,6 +69,8 @@ class Request:
     hint: str | None = None
     seed_tweet_id: str | None = None
     seed_tweet: str | None = None
+    examples: list | None = None      # dialect mode: [(text in region a, text in region b)]
+    example_ids: list | None = None   # dialect mode: text ids of the example sentences
 
 
 def load_json(path: Path) -> tuple[dict, str]:
@@ -90,7 +97,22 @@ def build_plan(cfg: dict, types: dict, scale: float) -> list[Request]:
 
 
 def assign_inputs(plan: list[Request], cfg: dict, types: dict) -> None:
-    """Draw the subject hint (targeted) or the real seed tweet (random) of every request."""
+    """Draw the subject hint (targeted), the real seed tweet (random) or the parallel examples (dialect)."""
+    if cfg["mode"] == "dialect":
+        # Real train sentences by (region, sentence id); a sentence id is in every region of the split.
+        by: dict[str, dict[str, dict]] = {}
+        with open(Path(cfg["few_shot"]["source"]), encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                if r.get("source") != "real" or r.get("split") != "train":
+                    raise ValueError("example sentences must be real train data")
+                by.setdefault(r["dialect"], {})[r["sentence_id"]] = r
+        for req in plan:
+            shared = sorted(set(by[req.a]) & set(by[req.b]))
+            ids = random.Random(f"{cfg['seed']}:{req.request_id}").sample(shared, cfg["few_shot"]["k"])
+            req.examples = [(by[req.a][i]["text"], by[req.b][i]["text"]) for i in ids]
+            req.example_ids = [by[d][i]["text_id"] for i in ids for d in (req.a, req.b)]
+        return
     if cfg["mode"] == "targeted":
         for req in plan:
             req.hint = random.Random(f"{cfg['seed']}:{req.request_id}").choice(types[req.type]["hints"])
@@ -109,6 +131,13 @@ def assign_inputs(plan: list[Request], cfg: dict, types: dict) -> None:
 
 def render_messages(template: dict, types: dict, req: Request, mode: str) -> list[dict]:
     """Fill the template for one request; return chat messages."""
+    if mode == "dialect":
+        va, vb = template["variety"][req.a], template["variety"][req.b]
+        values = {"a_name": va["name"], "a_instruction": va["instruction"], "b_name": vb["name"],
+                  "b_instruction": vb["instruction"],
+                  "examples": "\n\n".join(template["example_item"].format(a=a, b=b) for a, b in req.examples)}
+        messages = [{"role": "system", "content": template["system"]}] if template.get("system") else []
+        return messages + [{"role": "user", "content": template["user"].format(**values)}]
     var = template["variety"][req.variety]
     values = {"variety_name": var["name"], "variety_instruction": var["instruction"]}
     if mode == "targeted":
@@ -142,6 +171,7 @@ def make_records(req: Request, parsed: dict[str, str], out: dict, cfg: dict, tmp
                  gen_revision: str | None, provenance: dict) -> list[dict]:
     """The A and B records of one request (text None = side not parseable)."""
     recs = []
+    dialect_mode = cfg["mode"] == "dialect"
     for role, label in (("A", req.a), ("B", req.b)):
         text_raw, stripped = strip_translation(parsed[role]) if role in parsed else (None, False)
         text_raw = text_raw or None
@@ -163,14 +193,16 @@ def make_records(req: Request, parsed: dict[str, str], out: dict, cfg: dict, tmp
             "generator_revision": gen_revision,
             "quantization": cfg["quantization"],
             **tmpl_meta,
-            "controls": {"variety": req.variety, "sentiment": label, "type": req.type},
-            "dialect": req.variety,
-            "target_dialect": req.variety,
-            "sentiment": label,
+            # Dialect mode: the label of a side is its region; there is no sentiment (NO_CLASS).
+            "controls": {"variety": label if dialect_mode else req.variety,
+                         "sentiment": NO_CLASS if dialect_mode else label, "type": req.type},
+            "dialect": label if dialect_mode else req.variety,
+            "target_dialect": label if dialect_mode else req.variety,
+            "sentiment": NO_CLASS if dialect_mode else label,
             "sarcasm": None,
             "hint": req.hint,
             "seed_tweet_id": req.seed_tweet_id,
-            "few_shot_ids": [],
+            "few_shot_ids": req.example_ids or [],
             "sampling": cfg["sampling"],
             "seed": out.get("seed"),
             "prompt": out.get("prompt"),
@@ -228,7 +260,8 @@ def run(cfg: dict, config_file: str, limit: int | None, dry_run: bool, scale: fl
     template, t_sha = load_json(Path(cfg["template"]))
     targeted, p_sha = load_json(Path(cfg["plan_template"]))
     types = targeted["types"]
-    if template["condition"] != cfg["condition"]:
+    # A template shared by two sets (dialect pairs) has no condition of its own.
+    if template.get("condition") not in (None, cfg["condition"]):
         raise ValueError(f"template {template['id']} is for {template['condition']}, config says {cfg['condition']}")
     tmpl_meta = {"template_id": template["id"], "template_version": template["version"], "template_sha256": t_sha,
                  "plan_template_sha256": p_sha}

@@ -1,0 +1,167 @@
+{
+  "id": "dialect_pairs_plan_random_v1",
+  "version": 1,
+  "description": "DG03-random plan (size-matched control of DG03): every ordered pair of the five regions, 72 pairs each: 1,440 pairs = 2,880 texts, 576 texts per region. Same template, examples source and generators as DG03; only the choice of region pairs differs.",
+  "types": {
+    "EGY_GLF": {
+      "a": "EGY",
+      "b": "GLF",
+      "target_pairs": 72,
+      "varieties": [
+        "EGY"
+      ]
+    },
+    "EGY_IRQ": {
+      "a": "EGY",
+      "b": "IRQ",
+      "target_pairs": 72,
+      "varieties": [
+        "EGY"
+      ]
+    },
+    "EGY_LEV": {
+      "a": "EGY",
+      "b": "LEV",
+      "target_pairs": 72,
+      "varieties": [
+        "EGY"
+      ]
+    },
+    "EGY_MGH": {
+      "a": "EGY",
+      "b": "MGH",
+      "target_pairs": 72,
+      "varieties": [
+        "EGY"
+      ]
+    },
+    "GLF_EGY": {
+      "a": "GLF",
+      "b": "EGY",
+      "target_pairs": 72,
+      "varieties": [
+        "GLF"
+      ]
+    },
+    "GLF_IRQ": {
+      "a": "GLF",
+      "b": "IRQ",
+      "target_pairs": 72,
+      "varieties": [
+        "GLF"
+      ]
+    },
+    "GLF_LEV": {
+      "a": "GLF",
+      "b": "LEV",
+      "target_pairs": 72,
+      "varieties": [
+        "GLF"
+      ]
+    },
+    "GLF_MGH": {
+      "a": "GLF",
+      "b": "MGH",
+      "target_pairs": 72,
+      "varieties": [
+        "GLF"
+      ]
+    },
+    "IRQ_EGY": {
+      "a": "IRQ",
+      "b": "EGY",
+      "target_pairs": 72,
+      "varieties": [
+        "IRQ"
+      ]
+    },
+    "IRQ_GLF": {
+      "a": "IRQ",
+      "b": "GLF",
+      "target_pairs": 72,
+      "varieties": [
+        "IRQ"
+      ]
+    },
+    "IRQ_LEV": {
+      "a": "IRQ",
+      "b": "LEV",
+      "target_pairs": 72,
+      "varieties": [
+        "IRQ"
+      ]
+    },
+    "IRQ_MGH": {
+      "a": "IRQ",
+      "b": "MGH",
+      "target_pairs": 72,
+      "varieties": [
+        "IRQ"
+      ]
+    },
+    "LEV_EGY": {
+      "a": "LEV",
+      "b": "EGY",
+      "target_pairs": 72,
+      "varieties": [
+        "LEV"
+      ]
+    },
+    "LEV_GLF": {
+      "a": "LEV",
+      "b": "GLF",
+      "target_pairs": 72,
+      "varieties": [
+        "LEV"
+      ]
+    },
+    "LEV_IRQ": {
+      "a": "LEV",
+      "b": "IRQ",
+      "target_pairs": 72,
+      "varieties": [
+        "LEV"
+      ]
+    },
+    "LEV_MGH": {
+      "a": "LEV",
+      "b": "MGH",
+      "target_pairs": 72,
+      "varieties": [
+        "LEV"
+      ]
+    },
+    "MGH_EGY": {
+      "a": "MGH",
+      "b": "EGY",
+      "target_pairs": 72,
+      "varieties": [
+        "MGH"
+      ]
+    },
+    "MGH_GLF": {
+      "a": "MGH",
+      "b": "GLF",
+      "target_pairs": 72,
+      "varieties": [
+        "MGH"
+      ]
+    },
+    "MGH_IRQ": {
+      "a": "MGH",
+      "b": "IRQ",
+      "target_pairs": 72,
+      "varieties": [
+        "MGH"
+      ]
+    },
+    "MGH_LEV": {
+      "a": "MGH",
+      "b": "LEV",
+      "target_pairs": 72,
+      "varieties": [
+        "MGH"
+      ]
+    }
+  }
+}

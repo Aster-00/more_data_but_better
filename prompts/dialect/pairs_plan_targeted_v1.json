@@ -1,0 +1,71 @@
+{
+  "id": "dialect_pairs_plan_targeted_v1",
+  "version": 1,
+  "description": "DG03 plan: the four region pairs the DR01 real-only BERT classifiers confuse most on MA1 DEV (21 runs, 7 BERTs x seeds 42/43/44; share of all dev errors: GLF-MGH 18.7%, GLF-IRQ 18.3%, GLF-LEV 17.2%, EGY-GLF 14.4%; next pair EGY-LEV 8.3%). Never from test. Each pair in both directions (which region is written first), 180 pairs per direction: 1,440 pairs = 2,880 texts = 0.36 x MA1 train (the SR05 share). Texts per region: GLF 1,440, EGY / IRQ / LEV / MGH 360 each.",
+  "types": {
+    "GLF_MGH": {
+      "a": "GLF",
+      "b": "MGH",
+      "target_pairs": 180,
+      "varieties": [
+        "GLF"
+      ]
+    },
+    "GLF_IRQ": {
+      "a": "GLF",
+      "b": "IRQ",
+      "target_pairs": 180,
+      "varieties": [
+        "GLF"
+      ]
+    },
+    "GLF_LEV": {
+      "a": "GLF",
+      "b": "LEV",
+      "target_pairs": 180,
+      "varieties": [
+        "GLF"
+      ]
+    },
+    "EGY_GLF": {
+      "a": "EGY",
+      "b": "GLF",
+      "target_pairs": 180,
+      "varieties": [
+        "EGY"
+      ]
+    },
+    "MGH_GLF": {
+      "a": "MGH",
+      "b": "GLF",
+      "target_pairs": 180,
+      "varieties": [
+        "MGH"
+      ]
+    },
+    "IRQ_GLF": {
+      "a": "IRQ",
+      "b": "GLF",
+      "target_pairs": 180,
+      "varieties": [
+        "IRQ"
+      ]
+    },
+    "LEV_GLF": {
+      "a": "LEV",
+      "b": "GLF",
+      "target_pairs": 180,
+      "varieties": [
+        "LEV"
+      ]
+    },
+    "GLF_EGY": {
+      "a": "GLF",
+      "b": "EGY",
+      "target_pairs": 180,
+      "varieties": [
+        "GLF"
+      ]
+    }
+  }
+}

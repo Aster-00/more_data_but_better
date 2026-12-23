@@ -1,0 +1,27 @@
+{
+  "set_name": "dg03r_madar_aya",
+  "condition": "pairs_random",
+  "mode": "dialect",
+  "generator": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/dialect/pairs_madar_v1.json",
+  "plan_template": "prompts/dialect/pairs_plan_random_v1.json",
+  "scale": 1.4,
+  "batch_size": 8,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "output": "data/synthetic/dialect/dg03r_madar_aya.jsonl",
+  "few_shot": {
+    "k": 3,
+    "source": "data/processed/dialect/madar_train.jsonl"
+  },
+  "_notes": "DG03-random-MADAR: the size-matched control, all region pairs equally. 1,440 pairs kept (2,880 texts = 0.36 x MA1 train); 1.4 x requests as margin, topped up by the queue if short. Sampling as DG02 except max_new_tokens 96 (two sentences)."
+}

@@ -49,6 +49,7 @@ def main() -> None:
     p.add_argument("--plan", type=Path, default=PLAN, help="template with the types and target_pairs")
     p.add_argument("--min-fidelity", type=float, default=None, help="prefer judge-confirmed pairs; minimum set fidelity")
     p.add_argument("--device", default="cuda")
+    p.add_argument("--test", type=Path, default=TEST, help="test set for the report-only overlap (MADAR sets: madar_test)")
     args = p.parse_args()
     targets = {k: t["target_pairs"] for k, t in json.loads(args.plan.read_text(encoding="utf-8"))["types"].items()}
 
@@ -94,7 +95,7 @@ def main() -> None:
         shortfall["fidelity"] = round(fidelity, 4)
 
     # Overlap with the official test set: reported only.
-    with open(TEST, encoding="utf-8") as f:
+    with open(args.test, encoding="utf-8") as f:
         test_keys = {dedup_key(json.loads(l)["text"]) for l in f}
     test_hits = sum(dedup_key(r["text"]) in test_keys for r in selected)
 

@@ -1,0 +1,54 @@
+{
+  "cache_dir": "D:/Thesis/models",
+  "checks": {
+    "parse_ok": {
+      "enabled": true
+    },
+    "exact_dup_within": {
+      "enabled": true
+    },
+    "near_dup_within": {
+      "enabled": true,
+      "threshold": 0.8,
+      "ngram": 5,
+      "exempt_same": "pair_id"
+    },
+    "dup_against_real": {
+      "enabled": true,
+      "threshold": 0.8,
+      "ngram": 5,
+      "reference": "data/processed/dialect/madar_train.jsonl"
+    },
+    "dup_against_dev": {
+      "enabled": true,
+      "threshold": 0.8,
+      "ngram": 5,
+      "reference": "data/processed/dialect/madar_dev.jsonl"
+    },
+    "script": {
+      "enabled": true,
+      "min_share": 0.7,
+      "default_script": "arabic"
+    },
+    "length": {
+      "enabled": true,
+      "min_words": 2,
+      "max_words": 60
+    },
+    "did_nadi": {
+      "enabled": false,
+      "mode": "top1",
+      "min_prob": 0.0
+    },
+    "did_madar": {
+      "enabled": false,
+      "mode": "top1",
+      "min_prob": 0.0
+    },
+    "aldi": {
+      "enabled": false,
+      "min_score": 0.3
+    }
+  },
+  "_notes": "Dialect track, MADAR MA1 minimal pairs (DG03, DG03-random). As dialect_madar.json, except that the two sides of one pair are not near-duplicate checked against each other (they are meant to be close); two identical sides are still an exact duplicate, so that pair is dropped. MA1 test is not used for filtering."
+}

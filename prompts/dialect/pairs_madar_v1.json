@@ -1,0 +1,30 @@
+{
+  "id": "dialect_pairs_madar_v1",
+  "version": 1,
+  "description": "Dialect track, minimal pairs across dialects for MADAR MA1 (DG03 and its control DG03-random, D-043): one request = one new sentence in region A and the same sentence in region B, so the two sides differ only in dialect. Examples: 3 real parallel MA1 train sentences (same MADAR sentence id in both regions), drawn per request from (seed, request_id). The same template serves both sets; only the plan of region pairs differs (pairs_plan_targeted_v1 / pairs_plan_random_v1). System line and region instructions as dialect_fewshot_madar_v1. DRAFT, written by Claude, not yet reviewed by Ammar. Placeholders: {examples} {a_name} {b_name} {a_instruction} {b_instruction}.",
+  "system": "You are a native speaker of Arabic dialects who writes down short things people say in everyday and travel situations: at a hotel, a restaurant, a shop, an airport, in a taxi, at the doctor, or when asking for directions or help.",
+  "user": "Here are real examples of the same sentence in {a_name} (A) and in {b_name} (B):\n{examples}\n\nNow write one new short sentence in {a_name}, as someone would say it in an everyday or travel situation, and then the same sentence in {b_name}.\nSentence A: {a_instruction}\nSentence B: {b_instruction}\nThe two sentences must mean the same thing. Change only the words, spellings and forms that differ between the two dialects.\nSentence B must not be identical to sentence A. Do not copy or rephrase the examples.\nWrite in Arabic script only, with no English or French words.\nOutput exactly two lines and nothing else, with no translation or explanation:\nA: <the sentence in {a_name}>\nB: <the sentence in {b_name}>",
+  "example_item": "A: {a}\nB: {b}",
+  "variety": {
+    "EGY": {
+      "name": "Egyptian Arabic",
+      "instruction": "Use the everyday spoken dialect of Egypt (for example Cairo, Alexandria or Aswan), not Modern Standard Arabic."
+    },
+    "GLF": {
+      "name": "Gulf Arabic",
+      "instruction": "Use the everyday spoken dialect of the Gulf (for example Qatar, Saudi Arabia or Oman), not Modern Standard Arabic."
+    },
+    "IRQ": {
+      "name": "Iraqi Arabic",
+      "instruction": "Use the everyday spoken dialect of Iraq (for example Baghdad, Basra or Mosul), not Modern Standard Arabic."
+    },
+    "LEV": {
+      "name": "Levantine Arabic",
+      "instruction": "Use the everyday spoken dialect of the Levant (Lebanon, Syria, Jordan or Palestine), not Modern Standard Arabic."
+    },
+    "MGH": {
+      "name": "Maghrebi Arabic",
+      "instruction": "Use the everyday spoken dialect of the Maghreb (Morocco, Algeria, Tunisia or Libya), not Modern Standard Arabic."
+    }
+  }
+}

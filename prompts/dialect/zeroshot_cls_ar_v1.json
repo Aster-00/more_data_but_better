@@ -1,0 +1,14 @@
+{
+  "id": "dialect_zeroshot_cls_ar_v1",
+  "version": 1,
+  "description": "DR00-ArPrompt: zero-shot dialect classification for the five MA1 regions, Arabic (MSA) wording; the Arabic counterpart of dialect_zeroshot_cls_en_v2, same structure (five options, one-letter answer). The answer letters are Arabic (each is one token in the five roster tokenizers, checked 2026-12-19). No examples, no information from MA1 train/dev/test. DRAFT, written by Claude, not yet reviewed by Ammar. Placeholder: {text}.",
+  "system": "",
+  "user": "بأي لهجة عربية كُتبت الجملة التالية؟\nأ. المصرية\nب. الخليجية\nج. العراقية\nد. الشامية\nه. المغاربية\nأجب بحرف واحد فقط.\n\nالجملة: {text}",
+  "answers": {
+    "EGY": "أ",
+    "GLF": "ب",
+    "IRQ": "ج",
+    "LEV": "د",
+    "MGH": "ه"
+  }
+}
