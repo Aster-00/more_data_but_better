@@ -1,0 +1,1035 @@
+{
+ "_doc": "Plan of queue_ar2k.sh (D-046, 2026-12-25). BERT est_min from the MADAR 2k queue plus the larger evaluation set; LLM est_min fitted from SR01 (11,208 texts) and SR01-EESA (2,463), rough.",
+ "runs_dir": "results/sentiment/runs",
+ "logs_dir": "results/sentiment/logs",
+ "drives": [
+  "C:/Thesis",
+  "D:/Thesis",
+  "E:/Thesis"
+ ],
+ "rest": {
+  "file": "results/sentiment/queue_ar2k.last_rest",
+  "every_hours": 20,
+  "rest_hours": 1
+ },
+ "queues": [
+  {
+   "name": "ArSarcasm-v2 2k: SR01-2k, SR02-2k, SR04-2k, SR06-2k (queue_ar2k.sh)",
+   "log": "results/sentiment/queue_ar2k.log",
+   "epochs": 3,
+   "runs": [
+    {
+     "run": "quality_sg01_ar2k",
+     "est_min": 2.7,
+     "done_file": "results/quality/sentiment/sg01_ar2k_quality.json"
+    },
+    {
+     "run": "quality_sg02_ar2k",
+     "est_min": 2.7,
+     "done_file": "results/quality/sentiment/sg02_ar2k_quality.json"
+    },
+    {
+     "run": "quality_sg03r_ar2k",
+     "est_min": 2.7,
+     "done_file": "results/quality/sentiment/sg03r_ar2k_quality.json"
+    },
+    {
+     "run": "sr01_ar2k_marbertv2_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbertv2_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbertv2_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbertv2_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbertv2_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbertv2_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbertv2_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbertv2_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbertv2_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbertv2_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_arabertv02_twitter_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arabertv02_twitter_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arabertv02_twitter_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arabertv02_twitter_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arabertv02_twitter_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arabertv02_twitter_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arabertv02_twitter_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arabertv02_twitter_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arabertv02_twitter_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arabertv02_twitter_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_marbert_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbert_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbert_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbert_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbert_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbert_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbert_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbert_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbert_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbert_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_camelbert_mix_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_mix_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_mix_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_mix_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_mix_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_mix_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_mix_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_mix_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_mix_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_mix_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_camelbert_da_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_da_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_da_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_da_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_da_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_da_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_da_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_da_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_da_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_da_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_arbert_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbert_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbert_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbert_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbert_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbert_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbert_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbert_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbert_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbert_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_arbertv2_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbertv2_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbertv2_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbertv2_qwen3_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbertv2_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbertv2_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbertv2_aya_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbertv2_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbertv2_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbertv2_fanar_seed42",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_marbertv2_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbertv2_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbertv2_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbertv2_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbertv2_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbertv2_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbertv2_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbertv2_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbertv2_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbertv2_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_arabertv02_twitter_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arabertv02_twitter_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arabertv02_twitter_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arabertv02_twitter_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arabertv02_twitter_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arabertv02_twitter_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arabertv02_twitter_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arabertv02_twitter_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arabertv02_twitter_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arabertv02_twitter_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_marbert_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbert_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbert_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbert_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbert_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbert_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbert_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbert_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbert_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbert_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_camelbert_mix_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_mix_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_mix_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_mix_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_mix_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_mix_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_mix_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_mix_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_mix_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_mix_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_camelbert_da_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_da_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_da_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_da_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_da_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_da_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_da_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_da_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_da_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_da_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_arbert_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbert_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbert_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbert_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbert_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbert_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbert_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbert_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbert_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbert_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_arbertv2_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbertv2_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbertv2_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbertv2_qwen3_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbertv2_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbertv2_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbertv2_aya_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbertv2_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbertv2_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbertv2_fanar_seed43",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_marbertv2_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbertv2_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbertv2_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbertv2_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbertv2_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbertv2_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbertv2_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbertv2_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbertv2_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbertv2_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_arabertv02_twitter_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arabertv02_twitter_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arabertv02_twitter_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arabertv02_twitter_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arabertv02_twitter_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arabertv02_twitter_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arabertv02_twitter_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arabertv02_twitter_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arabertv02_twitter_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arabertv02_twitter_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_marbert_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbert_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbert_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbert_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbert_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbert_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbert_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_marbert_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_marbert_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_marbert_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_camelbert_mix_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_mix_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_mix_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_mix_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_mix_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_mix_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_mix_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_mix_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_mix_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_mix_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_camelbert_da_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_da_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_da_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_da_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_da_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_da_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_da_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_camelbert_da_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_camelbert_da_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_camelbert_da_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_arbert_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbert_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbert_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbert_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbert_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbert_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbert_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbert_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbert_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbert_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_arbertv2_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbertv2_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbertv2_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbertv2_qwen3_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbertv2_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbertv2_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbertv2_aya_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr02_ar2k_arbertv2_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr04_ar2k_arbertv2_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr06_ar2k_arbertv2_fanar_seed44",
+     "est_min": 1.1
+    },
+    {
+     "run": "sr01_ar2k_qwen3_seed42",
+     "est_min": 21
+    },
+    {
+     "run": "sr01_ar2k_aya_seed42",
+     "est_min": 24
+    },
+    {
+     "run": "sr01_ar2k_jais2_seed42",
+     "est_min": 21
+    },
+    {
+     "run": "sr01_ar2k_fanar_seed42",
+     "est_min": 35
+    },
+    {
+     "run": "sr01_ar2k_falcon_h1_seed42",
+     "est_min": 63
+    },
+    {
+     "run": "sr01_ar2k_qwen3_seed43",
+     "est_min": 21
+    },
+    {
+     "run": "sr01_ar2k_aya_seed43",
+     "est_min": 24
+    },
+    {
+     "run": "sr01_ar2k_jais2_seed43",
+     "est_min": 21
+    },
+    {
+     "run": "sr01_ar2k_fanar_seed43",
+     "est_min": 35
+    },
+    {
+     "run": "sr01_ar2k_falcon_h1_seed43",
+     "est_min": 63
+    },
+    {
+     "run": "sr01_ar2k_qwen3_seed44",
+     "est_min": 21
+    },
+    {
+     "run": "sr01_ar2k_aya_seed44",
+     "est_min": 24
+    },
+    {
+     "run": "sr01_ar2k_jais2_seed44",
+     "est_min": 21
+    },
+    {
+     "run": "sr01_ar2k_fanar_seed44",
+     "est_min": 35
+    },
+    {
+     "run": "sr01_ar2k_falcon_h1_seed44",
+     "est_min": 63
+    },
+    {
+     "run": "sr02_ar2k_qwen3_aya_seed42",
+     "est_min": 27
+    },
+    {
+     "run": "sr04_ar2k_qwen3_aya_seed42",
+     "est_min": 27
+    },
+    {
+     "run": "sr02_ar2k_qwen3_fanar_seed42",
+     "est_min": 27
+    },
+    {
+     "run": "sr04_ar2k_qwen3_fanar_seed42",
+     "est_min": 27
+    },
+    {
+     "run": "sr02_ar2k_aya_qwen3_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr04_ar2k_aya_qwen3_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr02_ar2k_aya_fanar_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr04_ar2k_aya_fanar_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr02_ar2k_jais2_qwen3_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr04_ar2k_jais2_qwen3_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr02_ar2k_jais2_aya_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr04_ar2k_jais2_aya_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr02_ar2k_jais2_fanar_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr04_ar2k_jais2_fanar_seed42",
+     "est_min": 29
+    },
+    {
+     "run": "sr02_ar2k_fanar_qwen3_seed42",
+     "est_min": 45
+    },
+    {
+     "run": "sr04_ar2k_fanar_qwen3_seed42",
+     "est_min": 45
+    },
+    {
+     "run": "sr02_ar2k_fanar_aya_seed42",
+     "est_min": 45
+    },
+    {
+     "run": "sr04_ar2k_fanar_aya_seed42",
+     "est_min": 45
+    },
+    {
+     "run": "sr02_ar2k_falcon_h1_qwen3_seed42",
+     "est_min": 72
+    },
+    {
+     "run": "sr04_ar2k_falcon_h1_qwen3_seed42",
+     "est_min": 72
+    },
+    {
+     "run": "sr02_ar2k_falcon_h1_aya_seed42",
+     "est_min": 72
+    },
+    {
+     "run": "sr04_ar2k_falcon_h1_aya_seed42",
+     "est_min": 72
+    },
+    {
+     "run": "sr02_ar2k_falcon_h1_fanar_seed42",
+     "est_min": 72
+    },
+    {
+     "run": "sr04_ar2k_falcon_h1_fanar_seed42",
+     "est_min": 72
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,544 @@
+{
+  "_doc": "Registry of the ArSarcasm-v2 runs with 2,001 real training texts (D-046), read by src.evaluation.summarize_dialect_runs --registry configs/sentiment/runs_ar2k.json (same layout as configs/dialect/runs_madar2kdev.json). src.sentiment.summarize_runs skips these folders (_ar2k_).",
+  "runs_dir": "results/sentiment/runs",
+  "folder_pattern": "^sr\\d+_ar2k_",
+  "out_dir": "docs/sentiment/tables",
+  "out_name": "arsarcasm2k_summary",
+  "title": "ArSarcasm-v2 sentiment scores, 2,000 real training texts (epoch by dev macro F1)",
+  "classes": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "class_word": "class",
+  "metric": "f1_pn",
+  "metric_label": "F1-PN",
+  "metric_note": "**F1-PN** (mean F1 of POS and NEG, the WANLP 2021 metric) is the main score; macro F1 over NEG / NEU / POS is shown next to it. Scores are mean ± std over seeds; a model with 1 seed has no spread and is not a result on its own.",
+  "data_note": "S1 (ArSarcasm-v2), 3 classes; real training data: 2,001 texts of S1 train, 667 per sentiment and balanced inside every dialect (MSA 699, Egypt 600, Levant 363, Gulf 321, Maghreb 18; seed 42, D-046). Dev is a balanced 222 texts of S1 dev (74 per sentiment, 11.1% of the training size as in the full-size runs), cut like the training set because dev picks the epoch; test is the full official test set (3,000). Dev scores rest on 222 texts and are noisy, and are not comparable with the full-size runs' dev scores. Synthetic sets: stratified subsets of the full-size runs' sets, all 1,080 texts = 0.54 x real (`data/synthetic/sentiment/*_ar2k_*.selected.jsonl`); SG01 and SG02 have 360 texts per sentiment, the SG03-random pairs 540 NEU, 270 NEG, 270 POS. SR05-2k (targeted pairs) is postponed until the errors of the 2k models have been read. Epoch chosen by dev macro F1 in every run (so dev scores are optimistic; test chose nothing).",
+  "model_table_note": "",
+  "baseline": "SR01-2k",
+  "chron": "docs/sentiment/chron-ArSarcasm-V2.md",
+  "chron_heading": "## SR01-2k to SR06-2k: 2,000 real training texts",
+  "quality": [
+    {
+      "set": "SG01-2k",
+      "file": "results/quality/sentiment/sg01_ar2k_quality.json"
+    },
+    {
+      "set": "SG02-2k",
+      "file": "results/quality/sentiment/sg02_ar2k_quality.json"
+    },
+    {
+      "set": "SG03-random-2k",
+      "file": "results/quality/sentiment/sg03r_ar2k_quality.json"
+    }
+  ],
+  "runs": {
+    "SR01-2k": "Real only (condition 1): the balanced 2,001-text subset of S1 train (data/processed/sentiment/arsarcasm_v2_train2k.jsonl). 7 BERTs and 5 LLM classifiers, recipes of SR01, seeds 42/43/44.",
+    "SR02-2k": "Real (2,001) + a stratified 18% of SR02's SG01 set (open zero-shot; 1,080 texts = 0.54 x real, 90 per variety x sentiment cell) of one generator. 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only, never on their own generator's set.",
+    "SR04-2k": "Real (2,001) + a stratified 18% of SR04's SG02 set (open few-shot; 1,080 texts = 0.54 x real; its few-shot examples were drawn from the full S1 train) of one generator. 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only.",
+    "SR06-2k": "Real (2,001) + 27% of SR06's SG03-random set (minimal pairs, no targeted type; 540 whole pairs = 1,080 texts = 0.54 x real; NEU 540, NEG 270, POS 270) of one generator. 7 BERTs x seeds 42/43/44."
+  },
+  "run_data": {
+    "SR02-2k": {
+      "generation": "SG01",
+      "compare_to": "SR01-2k"
+    },
+    "SR04-2k": {
+      "generation": "SG02",
+      "compare_to": "SR02-2k"
+    },
+    "SR06-2k": {
+      "generation": "SG03-random",
+      "compare_to": "SR02-2k"
+    }
+  },
+  "not_results": [],
+  "comparisons": [
+    {
+      "a": "SR02-2k",
+      "b": "SR01-2k",
+      "question": "Does the open zero-shot set help? (more data)"
+    },
+    {
+      "a": "SR04-2k",
+      "b": "SR01-2k",
+      "question": "Does the open few-shot set help? (more data)"
+    },
+    {
+      "a": "SR06-2k",
+      "b": "SR01-2k",
+      "question": "Do random minimal pairs help?"
+    },
+    {
+      "a": "SR04-2k",
+      "b": "SR02-2k",
+      "question": "Few-shot vs zero-shot prompt, same size (1,080): better data at equal quantity?"
+    },
+    {
+      "a": "SR06-2k",
+      "b": "SR02-2k",
+      "question": "Random minimal pairs vs zero-shot, same size (1,080; other class mix)?"
+    }
+  ],
+  "members": {
+    "sr01_ar2k_arabertv02_twitter": {
+      "run": "SR01-2k",
+      "model": "arabertv02_twitter"
+    },
+    "sr01_ar2k_arbert": {
+      "run": "SR01-2k",
+      "model": "arbert"
+    },
+    "sr01_ar2k_arbertv2": {
+      "run": "SR01-2k",
+      "model": "arbertv2"
+    },
+    "sr01_ar2k_aya": {
+      "run": "SR01-2k",
+      "model": "aya"
+    },
+    "sr01_ar2k_camelbert_da": {
+      "run": "SR01-2k",
+      "model": "camelbert_da"
+    },
+    "sr01_ar2k_camelbert_mix": {
+      "run": "SR01-2k",
+      "model": "camelbert_mix"
+    },
+    "sr01_ar2k_falcon_h1": {
+      "run": "SR01-2k",
+      "model": "falcon_h1"
+    },
+    "sr01_ar2k_fanar": {
+      "run": "SR01-2k",
+      "model": "fanar"
+    },
+    "sr01_ar2k_jais2": {
+      "run": "SR01-2k",
+      "model": "jais2"
+    },
+    "sr01_ar2k_marbert": {
+      "run": "SR01-2k",
+      "model": "marbert"
+    },
+    "sr01_ar2k_marbertv2": {
+      "run": "SR01-2k",
+      "model": "marbertv2"
+    },
+    "sr01_ar2k_qwen3": {
+      "run": "SR01-2k",
+      "model": "qwen3"
+    },
+    "sr02_ar2k_arabertv02_twitter_aya": {
+      "run": "SR02-2k",
+      "model": "arabertv02_twitter_aya"
+    },
+    "sr02_ar2k_arabertv02_twitter_fanar": {
+      "run": "SR02-2k",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "sr02_ar2k_arabertv02_twitter_qwen3": {
+      "run": "SR02-2k",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr02_ar2k_arbert_aya": {
+      "run": "SR02-2k",
+      "model": "arbert_aya"
+    },
+    "sr02_ar2k_arbert_fanar": {
+      "run": "SR02-2k",
+      "model": "arbert_fanar"
+    },
+    "sr02_ar2k_arbert_qwen3": {
+      "run": "SR02-2k",
+      "model": "arbert_qwen3"
+    },
+    "sr02_ar2k_arbertv2_aya": {
+      "run": "SR02-2k",
+      "model": "arbertv2_aya"
+    },
+    "sr02_ar2k_arbertv2_fanar": {
+      "run": "SR02-2k",
+      "model": "arbertv2_fanar"
+    },
+    "sr02_ar2k_arbertv2_qwen3": {
+      "run": "SR02-2k",
+      "model": "arbertv2_qwen3"
+    },
+    "sr02_ar2k_aya_fanar": {
+      "run": "SR02-2k",
+      "model": "aya_fanar"
+    },
+    "sr02_ar2k_aya_qwen3": {
+      "run": "SR02-2k",
+      "model": "aya_qwen3"
+    },
+    "sr02_ar2k_camelbert_da_aya": {
+      "run": "SR02-2k",
+      "model": "camelbert_da_aya"
+    },
+    "sr02_ar2k_camelbert_da_fanar": {
+      "run": "SR02-2k",
+      "model": "camelbert_da_fanar"
+    },
+    "sr02_ar2k_camelbert_da_qwen3": {
+      "run": "SR02-2k",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr02_ar2k_camelbert_mix_aya": {
+      "run": "SR02-2k",
+      "model": "camelbert_mix_aya"
+    },
+    "sr02_ar2k_camelbert_mix_fanar": {
+      "run": "SR02-2k",
+      "model": "camelbert_mix_fanar"
+    },
+    "sr02_ar2k_camelbert_mix_qwen3": {
+      "run": "SR02-2k",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr02_ar2k_falcon_h1_aya": {
+      "run": "SR02-2k",
+      "model": "falcon_h1_aya"
+    },
+    "sr02_ar2k_falcon_h1_fanar": {
+      "run": "SR02-2k",
+      "model": "falcon_h1_fanar"
+    },
+    "sr02_ar2k_falcon_h1_qwen3": {
+      "run": "SR02-2k",
+      "model": "falcon_h1_qwen3"
+    },
+    "sr02_ar2k_fanar_aya": {
+      "run": "SR02-2k",
+      "model": "fanar_aya"
+    },
+    "sr02_ar2k_fanar_qwen3": {
+      "run": "SR02-2k",
+      "model": "fanar_qwen3"
+    },
+    "sr02_ar2k_jais2_aya": {
+      "run": "SR02-2k",
+      "model": "jais2_aya"
+    },
+    "sr02_ar2k_jais2_fanar": {
+      "run": "SR02-2k",
+      "model": "jais2_fanar"
+    },
+    "sr02_ar2k_jais2_qwen3": {
+      "run": "SR02-2k",
+      "model": "jais2_qwen3"
+    },
+    "sr02_ar2k_marbert_aya": {
+      "run": "SR02-2k",
+      "model": "marbert_aya"
+    },
+    "sr02_ar2k_marbert_fanar": {
+      "run": "SR02-2k",
+      "model": "marbert_fanar"
+    },
+    "sr02_ar2k_marbert_qwen3": {
+      "run": "SR02-2k",
+      "model": "marbert_qwen3"
+    },
+    "sr02_ar2k_marbertv2_aya": {
+      "run": "SR02-2k",
+      "model": "marbertv2_aya"
+    },
+    "sr02_ar2k_marbertv2_fanar": {
+      "run": "SR02-2k",
+      "model": "marbertv2_fanar"
+    },
+    "sr02_ar2k_marbertv2_qwen3": {
+      "run": "SR02-2k",
+      "model": "marbertv2_qwen3"
+    },
+    "sr02_ar2k_qwen3_aya": {
+      "run": "SR02-2k",
+      "model": "qwen3_aya"
+    },
+    "sr02_ar2k_qwen3_fanar": {
+      "run": "SR02-2k",
+      "model": "qwen3_fanar"
+    },
+    "sr04_ar2k_arabertv02_twitter_aya": {
+      "run": "SR04-2k",
+      "model": "arabertv02_twitter_aya"
+    },
+    "sr04_ar2k_arabertv02_twitter_fanar": {
+      "run": "SR04-2k",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "sr04_ar2k_arabertv02_twitter_qwen3": {
+      "run": "SR04-2k",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr04_ar2k_arbert_aya": {
+      "run": "SR04-2k",
+      "model": "arbert_aya"
+    },
+    "sr04_ar2k_arbert_fanar": {
+      "run": "SR04-2k",
+      "model": "arbert_fanar"
+    },
+    "sr04_ar2k_arbert_qwen3": {
+      "run": "SR04-2k",
+      "model": "arbert_qwen3"
+    },
+    "sr04_ar2k_arbertv2_aya": {
+      "run": "SR04-2k",
+      "model": "arbertv2_aya"
+    },
+    "sr04_ar2k_arbertv2_fanar": {
+      "run": "SR04-2k",
+      "model": "arbertv2_fanar"
+    },
+    "sr04_ar2k_arbertv2_qwen3": {
+      "run": "SR04-2k",
+      "model": "arbertv2_qwen3"
+    },
+    "sr04_ar2k_aya_fanar": {
+      "run": "SR04-2k",
+      "model": "aya_fanar"
+    },
+    "sr04_ar2k_aya_qwen3": {
+      "run": "SR04-2k",
+      "model": "aya_qwen3"
+    },
+    "sr04_ar2k_camelbert_da_aya": {
+      "run": "SR04-2k",
+      "model": "camelbert_da_aya"
+    },
+    "sr04_ar2k_camelbert_da_fanar": {
+      "run": "SR04-2k",
+      "model": "camelbert_da_fanar"
+    },
+    "sr04_ar2k_camelbert_da_qwen3": {
+      "run": "SR04-2k",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr04_ar2k_camelbert_mix_aya": {
+      "run": "SR04-2k",
+      "model": "camelbert_mix_aya"
+    },
+    "sr04_ar2k_camelbert_mix_fanar": {
+      "run": "SR04-2k",
+      "model": "camelbert_mix_fanar"
+    },
+    "sr04_ar2k_camelbert_mix_qwen3": {
+      "run": "SR04-2k",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr04_ar2k_falcon_h1_aya": {
+      "run": "SR04-2k",
+      "model": "falcon_h1_aya"
+    },
+    "sr04_ar2k_falcon_h1_fanar": {
+      "run": "SR04-2k",
+      "model": "falcon_h1_fanar"
+    },
+    "sr04_ar2k_falcon_h1_qwen3": {
+      "run": "SR04-2k",
+      "model": "falcon_h1_qwen3"
+    },
+    "sr04_ar2k_fanar_aya": {
+      "run": "SR04-2k",
+      "model": "fanar_aya"
+    },
+    "sr04_ar2k_fanar_qwen3": {
+      "run": "SR04-2k",
+      "model": "fanar_qwen3"
+    },
+    "sr04_ar2k_jais2_aya": {
+      "run": "SR04-2k",
+      "model": "jais2_aya"
+    },
+    "sr04_ar2k_jais2_fanar": {
+      "run": "SR04-2k",
+      "model": "jais2_fanar"
+    },
+    "sr04_ar2k_jais2_qwen3": {
+      "run": "SR04-2k",
+      "model": "jais2_qwen3"
+    },
+    "sr04_ar2k_marbert_aya": {
+      "run": "SR04-2k",
+      "model": "marbert_aya"
+    },
+    "sr04_ar2k_marbert_fanar": {
+      "run": "SR04-2k",
+      "model": "marbert_fanar"
+    },
+    "sr04_ar2k_marbert_qwen3": {
+      "run": "SR04-2k",
+      "model": "marbert_qwen3"
+    },
+    "sr04_ar2k_marbertv2_aya": {
+      "run": "SR04-2k",
+      "model": "marbertv2_aya"
+    },
+    "sr04_ar2k_marbertv2_fanar": {
+      "run": "SR04-2k",
+      "model": "marbertv2_fanar"
+    },
+    "sr04_ar2k_marbertv2_qwen3": {
+      "run": "SR04-2k",
+      "model": "marbertv2_qwen3"
+    },
+    "sr04_ar2k_qwen3_aya": {
+      "run": "SR04-2k",
+      "model": "qwen3_aya"
+    },
+    "sr04_ar2k_qwen3_fanar": {
+      "run": "SR04-2k",
+      "model": "qwen3_fanar"
+    },
+    "sr06_ar2k_arabertv02_twitter_aya": {
+      "run": "SR06-2k",
+      "model": "arabertv02_twitter_aya"
+    },
+    "sr06_ar2k_arabertv02_twitter_fanar": {
+      "run": "SR06-2k",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "sr06_ar2k_arabertv02_twitter_qwen3": {
+      "run": "SR06-2k",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr06_ar2k_arbert_aya": {
+      "run": "SR06-2k",
+      "model": "arbert_aya"
+    },
+    "sr06_ar2k_arbert_fanar": {
+      "run": "SR06-2k",
+      "model": "arbert_fanar"
+    },
+    "sr06_ar2k_arbert_qwen3": {
+      "run": "SR06-2k",
+      "model": "arbert_qwen3"
+    },
+    "sr06_ar2k_arbertv2_aya": {
+      "run": "SR06-2k",
+      "model": "arbertv2_aya"
+    },
+    "sr06_ar2k_arbertv2_fanar": {
+      "run": "SR06-2k",
+      "model": "arbertv2_fanar"
+    },
+    "sr06_ar2k_arbertv2_qwen3": {
+      "run": "SR06-2k",
+      "model": "arbertv2_qwen3"
+    },
+    "sr06_ar2k_camelbert_da_aya": {
+      "run": "SR06-2k",
+      "model": "camelbert_da_aya"
+    },
+    "sr06_ar2k_camelbert_da_fanar": {
+      "run": "SR06-2k",
+      "model": "camelbert_da_fanar"
+    },
+    "sr06_ar2k_camelbert_da_qwen3": {
+      "run": "SR06-2k",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr06_ar2k_camelbert_mix_aya": {
+      "run": "SR06-2k",
+      "model": "camelbert_mix_aya"
+    },
+    "sr06_ar2k_camelbert_mix_fanar": {
+      "run": "SR06-2k",
+      "model": "camelbert_mix_fanar"
+    },
+    "sr06_ar2k_camelbert_mix_qwen3": {
+      "run": "SR06-2k",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr06_ar2k_marbert_aya": {
+      "run": "SR06-2k",
+      "model": "marbert_aya"
+    },
+    "sr06_ar2k_marbert_fanar": {
+      "run": "SR06-2k",
+      "model": "marbert_fanar"
+    },
+    "sr06_ar2k_marbert_qwen3": {
+      "run": "SR06-2k",
+      "model": "marbert_qwen3"
+    },
+    "sr06_ar2k_marbertv2_aya": {
+      "run": "SR06-2k",
+      "model": "marbertv2_aya"
+    },
+    "sr06_ar2k_marbertv2_fanar": {
+      "run": "SR06-2k",
+      "model": "marbertv2_fanar"
+    },
+    "sr06_ar2k_marbertv2_qwen3": {
+      "run": "SR06-2k",
+      "model": "marbertv2_qwen3"
+    }
+  },
+  "split_table": {
+    "title": "Data split",
+    "groups": {
+      "msa": "MSA",
+      "egypt": "Egypt",
+      "levant": "Levant",
+      "gulf": "Gulf",
+      "magreb": "Maghreb"
+    },
+    "files": {
+      "Train (2,001 of 11,208 S1 train texts)": "data/processed/sentiment/arsarcasm_v2_train2k.jsonl",
+      "Dev (222 of 1,246 S1 dev texts)": "data/processed/sentiment/arsarcasm_v2_dev2k.jsonl",
+      "Test (full official test set)": "data/processed/sentiment/arsarcasm_v2_test.jsonl"
+    }
+  },
+  "full_size": {
+    "csv": "docs/sentiment/tables/sentiment_summary_ar_sarcv2.csv",
+    "label": "Full (11,208 real texts)",
+    "runs": {
+      "SR01-2k": "SR01",
+      "SR02-2k": "SR02",
+      "SR04-2k": "SR04",
+      "SR06-2k": "SR06"
+    },
+    "note": "Same test set (3,000 tweets), same classifiers and recipes. The full training set is larger and not class-balanced (NEU 46%, NEG 37%, POS 17%), so the difference holds both the size and the balance effect. The added sets are 0.54 x the real data at both sizes, except SR06, whose full-size set was 0.36 x real."
+  },
+  "run_table": {
+    "n_real": 2001,
+    "rows": [
+      {
+        "run": "SR01-2k",
+        "what": "Baseline: real tweets only",
+        "data": "2,001 real"
+      },
+      {
+        "run": "SR02-2k",
+        "what": "Zero-shot: the LLM writes one tweet for a given dialect and sentiment, with no examples",
+        "data": "real + SG01",
+        "set": "data/synthetic/sentiment/sg01_ar2k_{g}.selected.jsonl"
+      },
+      {
+        "run": "SR04-2k",
+        "what": "Few-shot: as SR02, but the prompt shows real tweets as examples",
+        "data": "real + SG02",
+        "set": "data/synthetic/sentiment/sg02_ar2k_{g}.selected.jsonl"
+      },
+      {
+        "run": "SR06-2k",
+        "what": "Random minimal pairs: starting from a random real tweet, the LLM writes two near-identical tweets that differ only in sentiment; no error type is targeted. It is the control for SR05: it shows what pairs give without targeting",
+        "data": "real + SG03-random",
+        "set": "data/synthetic/sentiment/sg03r_ar2k_{g}.selected.jsonl"
+      },
+      {
+        "run": "SR05-2k",
+        "what": "Targeted minimal pairs: as SR06, but only for the types of tweets the models get wrong",
+        "data": "real + targeted pairs",
+        "size": "postponed until the errors of the 2k models have been read"
+      }
+    ],
+    "note": "Generated texts are per generator (Aya, Fanar, Qwen3): a separate model is trained with each generator's set. Every SR06 pair has one neutral tweet, so half of its set is NEU, while SR02 and SR04 are balanced; keep this in mind when comparing them."
+  },
+  "quality_note": "**Judge agreement** (fidelity) = share of texts whose requested sentiment is confirmed by the judge. The judge is the SR01 MARBERT classifier: 3 seeds (42/43/44), class probabilities averaged, trained only on the full real training set (11,208 human-labelled tweets), never on generated text. The real row is its accuracy on the full S1 dev set (human labels), so it shows how often the judge itself is right. A disagreement can be a wrong label or a mistake of the judge. SR05-2k has no row yet: its set has not been made."
+}

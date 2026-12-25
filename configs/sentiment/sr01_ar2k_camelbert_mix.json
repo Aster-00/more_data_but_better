@@ -1,0 +1,22 @@
+{
+  "run_name": "sr01_ar2k_camelbert_mix_seed42",
+  "condition": "real_only",
+  "train_data": "data/processed/sentiment/arsarcasm_v2_train2k.jsonl",
+  "dev_data": "data/processed/sentiment/arsarcasm_v2_dev2k.jsonl",
+  "test_data": "data/processed/sentiment/arsarcasm_v2_test.jsonl",
+  "text_field": "text",
+  "model": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+  "seed": 42,
+  "max_length": 128,
+  "batch_size": 24,
+  "epochs": 3,
+  "learning_rate": 5e-05,
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.3,
+  "freeze_layers": 8,
+  "fp16": true,
+  "patience": 2,
+  "limit": null,
+  "_notes": "2k (D-046): the sr01_camelbert_mix config with only the real training data changed to the balanced 2,001-text subset of S1 train (667 per sentiment, balanced inside every dialect; Ammar, 2026-12-25). Dev cut to a balanced 222 texts of S1 dev with the same design, because dev picks the epoch (Ammar, 2026-12-25); same test (full official) and recipe; epoch by dev macro F1 as in SR01-SR06."
+}
