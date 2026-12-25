@@ -19,8 +19,15 @@ Outputs (docs/tables, generated, never edited by hand):
 Dev (MA1 dev, 1,000 sentences) chose nothing except where a run's notes say so (DR05's pair types came
 from the DR01 dev confusion table). Test (MA1 test, 1,000 sentences) was scored once per model.
 
+Other single-label tasks reuse the script through registry options (ArSarcasm-v2 at 2,000 texts, D-046): "runs_dir",
+"out_dir", "classes", "class_word", "metric" ("macro_f1" or "f1_pn") with "metric_label" and "metric_note",
+"full_size" (table against the full-size runs), "run_table" (what each run trains on), "split_table" (dialect x class counts of the real
+split files), "quality" (rows of the sets' quality files) and "chron" (a markdown file whose block between the generated markers
+is replaced by the main tables; the rest of that file is never touched).
+
 Usage:
   python -m src.evaluation.summarize_dialect_runs
+  python -m src.evaluation.summarize_dialect_runs --registry configs/sentiment/runs_ar2k.json
   python -m src.evaluation.summarize_dialect_runs --out-dir <folder>
 """
 from __future__ import annotations
@@ -47,6 +54,12 @@ NAMES = {"marbert": "MARBERT", "marbertv2": "MARBERTv2", "arabertv02_twitter": "
 TABLE_BERTS = ["marbert", "marbertv2", "arabertv02_twitter", "arbert", "arbertv2", "camelbert_mix", "camelbert_da"]
 LLMS = ["fanar", "jais2", "aya", "qwen3", "falcon_h1"]
 GENS = ["aya", "fanar", "qwen3"]
+METRIC, LABEL = "macro_f1", "Macro F1"   # main score; overridden by the registry's "metric" / "metric_label"
+
+
+def main_f1(s: dict) -> float:
+    """The main score of one split's scores."""
+    return s["macro"]["f1"] if METRIC == "macro_f1" else s[METRIC]
 
 
 def load_logs(skip: set[str], pattern: str = "") -> dict[str, list[dict]]:
@@ -82,7 +95,9 @@ def make_rows(member: dict, folder: str, logs: list[dict], run_data: dict, class
         row = {"run": member["run"], "id": f"{member['run']}-{member['model']}", "generation": generation,
                "classifier": classifier, "generator": generator, "split": split, "seeds": len(scores),
                "seed_list": " / ".join(str(log["seed"]) for log in logs),
-               "seed_f1": " / ".join(f"{s['macro']['f1']:.2f}" for s in scores)}
+               "seed_f1": " / ".join(f"{main_f1(s):.2f}" for s in scores)}
+        if METRIC != "macro_f1":
+            row[METRIC], row[f"{METRIC}_std"] = mean_std([main_f1(s) for s in scores])
         for name, get in (("macro_f1", lambda s: s["macro"]["f1"]), ("macro_precision", lambda s: s["macro"]["precision"]),
                           ("macro_recall", lambda s: s["macro"]["recall"]), ("accuracy", lambda s: s["accuracy"])):
             row[name], row[f"{name}_std"] = mean_std([get(s) for s in scores])
@@ -115,18 +130,18 @@ def bert_means(rows: list[dict], registry: dict) -> list[str]:
     for r in rows:
         if r["classifier"] in BERTS:
             by[(r["run"], r["generator"], r["split"])][r["classifier"]] = r
-    out = [f"| Run | Set | Split | BERTs | Seeds each | Macro F1 | Δ vs {BASELINE} | BERTs above {BASELINE} | Accuracy |",
+    out = [f"| Run | Set | Split | BERTs | Seeds each | {LABEL} | Δ vs {BASELINE} | BERTs above {BASELINE} | Accuracy |",
            "|---|---|---|---|---|---|---|---|---|"]
     for (run, gen, split), members in sorted(by.items(), key=lambda kv: (kv[0][2], kv[0][0], kv[0][1])):
         base = by.get((BASELINE, "", split), {})
         same = [b for b in members if b in base]
-        mean = statistics.fmean(m["macro_f1"] for m in members.values())
+        mean = statistics.fmean(m[METRIC] for m in members.values())
         acc = statistics.fmean(m["accuracy"] for m in members.values())
         if run == BASELINE or not same:
             delta, above = "", ""
         else:
-            delta = f"{mean - statistics.fmean(base[b]['macro_f1'] for b in same):+.2f}"
-            above = f"{sum(members[b]['macro_f1'] > base[b]['macro_f1'] for b in same)} of {len(same)}"
+            delta = f"{mean - statistics.fmean(base[b][METRIC] for b in same):+.2f}"
+            above = f"{sum(members[b][METRIC] > base[b][METRIC] for b in same)} of {len(same)}"
         seeds = "/".join(sorted({str(m["seeds"]) for m in members.values()}))
         label = "real only" if not gen else f"+ {registry['run_data'][run]['generation']} {gen}"
         out.append(f"| {run} | {label} | {split} | {len(members)} | {seeds} | {mean:.2f} | {delta} | {above} | {acc:.2f} |")
@@ -163,12 +178,12 @@ def paired_table(run: str, ref: str, generation: str, cell: dict, planned: set) 
                     line += " – | – |"
                     continue
                 a, b = cell.get((run, c, g)), cell.get((ref, c, g))
-                line += f" {pm(b, 'macro_f1')} |" if b else " -- |"
+                line += f" {pm(b, METRIC)} |" if b else " -- |"
                 if a and b:
-                    both[g].append((a["macro_f1"], b["macro_f1"]))
-                    line += f" {a['macro_f1']:.2f} ({a['macro_f1'] - b['macro_f1']:+.2f}) |"
+                    both[g].append((a[METRIC], b[METRIC]))
+                    line += f" {a[METRIC]:.2f} ({a[METRIC] - b[METRIC]:+.2f}) |"
                 else:
-                    line += f" {a['macro_f1']:.2f} |" if a else " -- |"
+                    line += f" {a[METRIC]:.2f} |" if a else " -- |"
             out.append(line)
         if any(both.values()):
             line = f"| **Mean of {shown} BERTs** |" if label == "BERTs" else "| **Mean of the LLMs with both runs** |"
@@ -193,13 +208,14 @@ def per_model_tables(rows: list[dict], registry: dict, split: str = "test") -> l
     planned = {(m["run"], *m["model"].rsplit("_", 1)) for m in registry["members"].values()
                if m["run"] in registry["run_data"]}
     base = {c: cell[(BASELINE, c, "")] for c in TABLE_BERTS + LLMS if (BASELINE, c, "") in cell}
-    out = [f"## Per-model results ({split} macro F1; BERTs: mean ± std over 3 seeds; LLMs: seed 42 only)", "",
+    out = [f"## Per-model results ({split} {LABEL[0].lower() + LABEL[1:] if METRIC == "macro_f1" else LABEL}; BERTs: mean ± std over 3 seeds; LLMs: seed 42 only)", "",
            f"Rows: classifiers; columns: {BASELINE} (real only) and real + one generator's set. Each cell: the score "
            f"and, in brackets, its change from the same classifier's {BASELINE} score. LLMs are compared with their "
            f"{BASELINE} seed-42 run; – = the LLM's own generator's set (not run); -- = not finished yet. "
            "A run whose registry entry names another run on generated data (`compare_to`) gets two columns per generator "
-           "instead: that run and this one, with the change against it for the same classifier and generator. DR05 / DR05-2k dev scores are dev-informed "
-           "(its pair types came from the dev confusion table); test is not.", ""]
+           "instead: that run and this one, with the change against it for the same classifier and generator. "
+           + registry.get("model_table_note", "DR05 / DR05-2k dev scores are dev-informed "
+                          "(its pair types came from the dev confusion table); test is not."), ""]
     plain = [r for r in registry["runs"] if r not in registry["run_data"] and any(k[0] == r for k in cell)]
     if plain:   # runs without a generated set (zero-shot, real only): one column each
         out += ["**" + ", ".join(plain) + " (no generated set)**", "",
@@ -207,7 +223,7 @@ def per_model_tables(rows: list[dict], registry: dict, split: str = "test") -> l
         for c in TABLE_BERTS + LLMS:
             if any((r, c, "") in cell for r in plain):
                 out.append(f"| {NAMES[c]}{' (LLM)' if c in LLMS else ''} | " + " | ".join(
-                    pm(cell[(r, c, "")], "macro_f1") if (r, c, "") in cell else "" for r in plain) + " |")
+                    pm(cell[(r, c, "")], METRIC) if (r, c, "") in cell else "" for r in plain) + " |")
         out.append("")
     for run, info in registry["run_data"].items():
         if not any(k[0] == run for k in cell):
@@ -224,17 +240,17 @@ def per_model_tables(rows: list[dict], registry: dict, split: str = "test") -> l
             if c not in base:
                 continue
             b = base[c]
-            line = f"| {NAMES[c]} | {pm(b, 'macro_f1')} |"
+            line = f"| {NAMES[c]} | {pm(b, METRIC)} |"
             for g in GENS:
                 r = cell.get((run, c, g))
                 if r:
-                    means[g].append((r["macro_f1"], b["macro_f1"]))
-                    line += f" {r['macro_f1']:.2f} ({r['macro_f1'] - b['macro_f1']:+.2f}) |"
+                    means[g].append((r[METRIC], b[METRIC]))
+                    line += f" {r[METRIC]:.2f} ({r[METRIC] - b[METRIC]:+.2f}) |"
                 else:
                     line += " -- |"
             out.append(line)
         if any(means.values()):
-            bm = statistics.fmean(base[c]["macro_f1"] for c in TABLE_BERTS if c in base)
+            bm = statistics.fmean(base[c][METRIC] for c in TABLE_BERTS if c in base)
             line = f"| **Mean of {sum(c in base for c in TABLE_BERTS)} BERTs** | **{bm:.2f}** |"
             for g in GENS:
                 v = means[g]
@@ -252,10 +268,10 @@ def per_model_tables(rows: list[dict], registry: dict, split: str = "test") -> l
                 if g == c:
                     line += " – |"
                 elif r and b42 is not None:
-                    changes[g].append(r["macro_f1"] - b42)
-                    line += f" {r['macro_f1']:.2f} ({r['macro_f1'] - b42:+.2f}) |"
+                    changes[g].append(r[METRIC] - b42)
+                    line += f" {r[METRIC]:.2f} ({r[METRIC] - b42:+.2f}) |"
                 elif r:
-                    line += f" {r['macro_f1']:.2f} |"
+                    line += f" {r[METRIC]:.2f} |"
                 else:
                     line += " -- |"
             out.append(line)
@@ -319,9 +335,10 @@ def comparisons(rows: list[dict], registry: dict, classes: list[str], terrs: dic
            "Each cell: one BERT with one generator's set, mean of its 3 seeds under A minus the same under B "
            "(a real-only side has one value per BERT). Two-sided exact sign test over the cells, ties dropped; "
            "p (Holm) adjusts over the comparisons of one split. Improvement is claimed only when the test-split "
-           "mean Δ is positive and p (Holm) < 0.05. Target-pair errors: test errors between the four region pairs "
-           f"{registry['target_pairs']['run']} was aimed at ({', '.join('-'.join(x) for x in registry['target_pairs']['pairs'])}), "
-           "both directions, mean per run, on the split of the table.", ""]
+           "mean Δ is positive and p (Holm) < 0.05."
+           + (" Target-pair errors: test errors between the four region pairs "
+              f"{registry['target_pairs']['run']} was aimed at ({', '.join('-'.join(x) for x in registry['target_pairs']['pairs'])}), "
+              "both directions, mean per run, on the split of the table." if terrs else ""), ""]
     for split in SPLITS:
         results = []
         for c in plan:
@@ -333,26 +350,27 @@ def comparisons(rows: list[dict], registry: dict, classes: list[str], terrs: dic
                     if ka not in cell or kb not in cell:
                         continue
                     ra, rb = cell[ka], cell[kb]
-                    deltas.append(ra["macro_f1"] - rb["macro_f1"])
+                    deltas.append(ra[METRIC] - rb[METRIC])
                     for cl in classes:
                         region[cl].append(ra[f"f1_{cl}"] - rb[f"f1_{cl}"])
-                    terr.append(terrs[(ra["folder"], split)] - terrs[(rb["folder"], split)])
+                    if terrs:
+                        terr.append(terrs[(ra["folder"], split)] - terrs[(rb["folder"], split)])
             if not deltas:
                 continue
             w, l = sum(d > 0 for d in deltas), sum(d < 0 for d in deltas)
             results.append((c, deltas, w, l, len(deltas) - w - l, sign_test(w, l), region, terr))
         adj = holm([r[5] for r in results])
         out += [f"### {split.capitalize()}", "",
-                "| A | B | Question | Cells | Mean Δ macro F1 | Wins / losses / ties | p | p (Holm) | "
-                + " | ".join(f"Δ F1 {cl}" for cl in classes) + " | Δ target-pair errors |",
-                "|---|---|---|---|---|---|---|---|" + "---|" * len(classes) + "---|"]
+                f"| A | B | Question | Cells | Mean Δ {'macro F1' if METRIC == 'macro_f1' else LABEL} | Wins / losses / ties | p | p (Holm) | "
+                + " | ".join(f"Δ F1 {cl}" for cl in classes) + (" | Δ target-pair errors |" if terrs else " |"),
+                "|---|---|---|---|---|---|---|---|" + "---|" * (len(classes) + bool(terrs))]
         for (c, deltas, w, l, t, pv, region, terr), pa in zip(results, adj):
             out.append(f"| {c['a']} | {c['b']} | {c['question']} | {len(deltas)} | {statistics.fmean(deltas):+.2f} | "
                        f"{w} / {l} / {t} | {pv:.3f} | {pa:.3f} | "
                        + " | ".join(f"{statistics.fmean(region[cl]):+.1f}" for cl in classes)
-                       + f" | {statistics.fmean(terr):+.1f} |")
+                       + (f" | {statistics.fmean(terr):+.1f} |" if terrs else " |"))
         out.append("")
-    for split in SPLITS:
+    for split in SPLITS if terrs else ():
         base = [terrs[(r["folder"], split)] for r in rows if r["run"] == BASELINE and r["classifier"] in BERTS and r["split"] == split]
         if base:
             out.append(f"- Target-pair errors of {BASELINE} (real only) on {split}, mean of the 7 BERTs: {statistics.fmean(base):.1f} "
@@ -361,33 +379,156 @@ def comparisons(rows: list[dict], registry: dict, classes: list[str], terrs: dic
     return out
 
 
+def quality_table(files: list[dict]) -> list[str]:
+    """Rows of the sets' quality files (src.sentiment.measure_quality): the real reference once, then every set."""
+    out = ["| Set | Generator | Texts | Imbalance | MSA share | Dialectness | MTLD | Topics (of 30) | Vendi | Repeats | Judge agreement | Judge agreement NEG / NEU / POS |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for k, item in enumerate(files):
+        if not Path(item["file"]).exists():
+            continue
+        q = json.loads(Path(item["file"]).read_text(encoding="utf-8"))
+        for g in (["real"] if k == 0 else []) + GENS:
+            r = q["sets"][g]
+            out.append(f"| {'Real (reference)' if g == 'real' else item['set']} | {'' if g == 'real' else NAMES[g]} | {r['n']:,} | "
+                       f"{r['imbalance']:.2f} | {100 * r['msa_share']:.1f}% | {r['dialectness']:.3f} | {r['mtld']:.1f} | "
+                       f"{r['topic_spread']} | {r['vendi']:.1f} | {100 * r['repeats']:.1f}% | {100 * r['fidelity']:.1f}% | "
+                       + " / ".join(f"{100 * v:.1f}%" for v in r["fidelity_per_class"].values()) + " |")
+    return out
+
+
+def split_table(spec: dict, classes: list[str]) -> list[str]:
+    """Per real split file: texts, share, class counts and sarcastic texts per dialect."""
+    out = []
+    for title, path in spec["files"].items():
+        with open(path, encoding="utf-8") as f:
+            rows = [json.loads(line) for line in f if line.strip()]
+        out += [f"**{title}**", "", "| Dialect | Texts | Share | " + " | ".join(classes) + " | Sarcastic |",
+                "|---" * (len(classes) + 4) + "|"]
+        for key, name in [*spec["groups"].items(), (None, "**All**")]:
+            part = [r for r in rows if key is None or r["dialect"] == key]
+            n = len(part)
+            if not n:
+                continue
+            counts = [sum(r["sentiment"] == c for r in part) for c in classes] + [sum(bool(r["sarcasm"]) for r in part)]
+            out.append(f"| {name} | {n:,} | {100 * n / len(rows):.1f}% | "
+                       + " | ".join(f"{k:,} ({100 * k / n:.1f}%)" for k in counts) + " |")
+        out.append("")
+    return out[:-1]
+
+
+def run_table(spec: dict, classes: list[str]) -> list[str]:
+    """What each run trains on: added set, its size and class counts (read from the files; equal for every generator)."""
+    out = [f"| Run | What it is | Training data | Generated texts | {' / '.join(classes)} (generated) |", "|---|---|---|---|---|"]
+    for run in spec["rows"]:
+        size, mix = run.get("size", "0"), "–"
+        if run.get("set"):
+            counts = set()
+            for g in GENS:
+                with open(run["set"].format(g=g), encoding="utf-8") as f:
+                    labels = [json.loads(line)["sentiment"] for line in f if line.strip()]
+                counts.add(tuple(labels.count(c) for c in classes))
+            if len(counts) != 1:
+                sys.exit(f"{run['run']}: class counts differ between generators: {counts}")
+            c0 = counts.pop()
+            mix = " / ".join(str(c) for c in c0)
+            size = f"{sum(c0):,} ({sum(c0) / spec['n_real']:.2f} x real)"
+        out.append(f"| {run['run']} | {run['what']} | {run['data']} | {size} | {mix} |")
+    return out + ["", spec["note"]]
+
+
+def full_size_table(rows: list[dict], registry: dict) -> list[str]:
+    """Test scores of each run next to its counterpart on the full training set (same test set)."""
+    spec = registry["full_size"]
+    with open(spec["csv"], encoding="utf-8", newline="") as f:
+        full = {(r["run"], r["classifier"], r["generator"]): float(r[METRIC]) for r in csv.DictReader(f)
+                if r["split"] == "test" and r[METRIC] and r["train_corpus"] == r["eval_corpus"]}
+    small = {(r["run"], r["classifier"], r["generator"]): r[METRIC] for r in rows if r["split"] == "test"}
+    base_full = spec["runs"][BASELINE]
+    out = [spec["note"], "", f"Mean over the 7 BERTs ({LABEL}, test); in brackets the change from real only at the same size:", "",
+           f"| Run | Set | 2,000 real texts | {spec['label']} | 2,000 minus full |", "|---|---|---|---|---|"]
+    for run, ref in spec["runs"].items():
+        for g in [""] if run == BASELINE else GENS:
+            have = [b for b in TABLE_BERTS if (run, b, g) in small and (ref, b, g) in full]
+            if not have:
+                continue
+            s, f_ = (statistics.fmean(d[(r, b, g)] for b in have) for d, r in ((small, run), (full, ref)))
+            s0, f0 = (statistics.fmean(d[(r, b, "")] for b in have) for d, r in ((small, BASELINE), (full, base_full)))
+            name = "real only" if not g else f"+ {registry['run_data'][run]['generation']} {NAMES[g]}"
+            gain = ("", "") if not g else (f" ({s - s0:+.2f})", f" ({f_ - f0:+.2f})")
+            out.append(f"| {run} / {ref} | {name} | {s:.2f}{gain[0]} | {f_:.2f}{gain[1]} | {s - f_:+.2f} |")
+    out += ["", f"Real only, per classifier ({LABEL}, test, mean over seeds):", "",
+            f"| Classifier | {BASELINE} | {base_full} (full) | 2,000 minus full |", "|---|---|---|---|"]
+    for c in TABLE_BERTS + LLMS:
+        a, b = small.get((BASELINE, c, "")), full.get((base_full, c, ""))
+        if a is not None and b is not None:
+            out.append(f"| {NAMES[c]}{' (LLM)' if c in LLMS else ''} | {a:.2f} | {b:.2f} | {a - b:+.2f} |")
+    return out
+
+
+def update_chron(registry: dict, lines: list[str], path: Path) -> None:
+    """Put the main tables between the generated markers of the chron file (added at its end the first time)."""
+    chron, name = Path(registry["chron"]), registry["out_name"]
+    start, end = f"<!-- generated:{name}:start -->", f"<!-- generated:{name}:end -->"
+    text = chron.read_text(encoding="utf-8")
+    body = [("#" + x if x.startswith("##") else x) for x in lines[2:]]   # one heading level down, title left out
+    link = Path("tables") / path.name
+    block = "\n".join([start, registry["chron_heading"], "", *body,
+                       f"Per-seed scores, best epochs and per-class F1 of every model: [{path.name}]({link.as_posix()}).", end])
+    if text.count(start) != text.count(end) or text.count(start) > 1:
+        sys.exit(f"{chron}: broken markers for {name}; not changed")
+    if start in text:
+        text = text[: text.index(start)] + block + text[text.index(end) + len(end):]
+    else:
+        text = text.rstrip("\n") + "\n\n" + block + "\n"
+    chron.write_text(text, encoding="utf-8", newline="\n")
+
+
 def write_markdown(registry: dict, rows: list[dict], classes: list[str], path: Path,
-                   extra: list[str] | None = None, reg_path: Path = REGISTRY) -> None:
+                   extra: list[str] | None = None, reg_path: Path = REGISTRY, setup_only: bool = False) -> None:
     """Per run: dev and test scores side by side and per-class F1; then the BERT means."""
     by_id: dict[str, dict[str, dict]] = defaultdict(dict)
     for r in rows:
         by_id[r["id"]][r["split"]] = r
     cmd = "python -m src.evaluation.summarize_dialect_runs" + ("" if reg_path == REGISTRY else f" --registry {reg_path.as_posix()}")
     lines = [f"# {registry.get('title', 'MADAR MA1 dialect scores')}", "",
-             f"Generated by `{cmd}` from `results/dialect/runs/*` and "
+             f"Generated by `{cmd}` from `{RUNS_DIR.as_posix()}/*` and "
              f"`{reg_path.as_posix()}`. Do not edit by hand. Full precision: `{path.with_suffix('.csv').name}`.", "",
              f"- **Data:** {registry['data_note']}",
              "- **Dev** is used for reading results during the work; **test** was scored once per model and chose nothing.",
-             "- **Macro F1** over the 5 regions is the main score. Scores are mean ± std over seeds; a model with "
-             "1 seed has no spread and is not a result on its own.", "",
-             "## Mean over the 7 BERTs", ""] + bert_means(rows, registry) + [""] + per_model_tables(rows, registry) + (extra or [])
+             "- " + registry.get("metric_note", "**Macro F1** over the 5 regions is the main score. Scores are mean ± std over seeds; a model with "
+                                 "1 seed has no spread and is not a result on its own."), ""]
+    if registry.get("split_table"):
+        lines += [f"## {registry['split_table']['title']}", ""] + split_table(registry["split_table"], classes) + [""]
+    if registry.get("run_table"):
+        lines += ["## Runs", ""] + run_table(registry["run_table"], classes) + [""]
+    if registry.get("quality"):
+        lines += ["## Quality of the generated sets", ""] + quality_table(registry["quality"]) + [""]
+        if registry.get("quality_note"):
+            lines += [registry["quality_note"], ""]
+    if setup_only:
+        lines += ["No scores yet: the tables below this point are added when the runs finish.", ""]
+        path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+        return
+    lines += ["## Mean over the 7 BERTs", ""] + bert_means(rows, registry) + [""] + per_model_tables(rows, registry) + (extra or [])
+    if registry.get("full_size"):
+        lines += ["## Compared with the full-size runs", ""] + full_size_table(rows, registry) + [""]
+    if registry.get("chron"):
+        update_chron(registry, lines, path)
+    macro = METRIC != "macro_f1"   # macro F1 as an extra column when it is not the main score
     for run in dict.fromkeys(r["run"] for r in rows):
         ids = [i for i, s in by_id.items() if s["dev"]["run"] == run]
         lines += [f"## {run}: {registry['runs'].get(run, 'not in ' + reg_path.as_posix())}", "",
-                  "| ID | Seeds | Dev F1 | Dev acc | Dev F1 per seed | Test F1 | Test acc | Test F1 per seed | "
-                  "Best epoch | Min/seed | Result folder |",
-                  "|---|---|---|---|---|---|---|---|---|---|---|"]
+                  ("| ID | Seeds | Dev F1-PN | Dev macro F1 | Dev acc | Dev F1-PN per seed | Test F1-PN | Test macro F1 | Test acc | "
+                   "Test F1-PN per seed | " if macro else
+                   "| ID | Seeds | Dev F1 | Dev acc | Dev F1 per seed | Test F1 | Test acc | Test F1 per seed | ")
+                  + "Best epoch | Min/seed | Result folder |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|" + "---|---|" * macro]
         for i in ids:
             d, t = by_id[i]["dev"], by_id[i]["test"]
-            lines.append(f"| {i} | {d['seeds']} | **{pm(d, 'macro_f1')}** | {pm(d, 'accuracy')} | {d['seed_f1']} | "
-                         f"**{pm(t, 'macro_f1')}** | {pm(t, 'accuracy')} | {t['seed_f1']} | {d['best_epochs']} | "
+            lines.append(f"| {i} | {d['seeds']} | **{pm(d, METRIC)}** | {pm(d, 'macro_f1') + ' | ' if macro else ''}{pm(d, 'accuracy')} | {d['seed_f1']} | "
+                         f"**{pm(t, METRIC)}** | {pm(t, 'macro_f1') + ' | ' if macro else ''}{pm(t, 'accuracy')} | {t['seed_f1']} | {d['best_epochs']} | "
                          f"{d['minutes_per_seed']:.0f} | `{d['folder']}` |")
-        lines += ["", "Per-region F1 (mean over seeds):", "",
+        lines += ["", f"Per-{registry.get('class_word', 'region')} F1 (mean over seeds):", "",
                   "| ID | " + " | ".join(f"Dev {c}" for c in classes) + " | " + " | ".join(f"Test {c}" for c in classes) + " |",
                   "|---" * (2 * len(classes) + 1) + "|"]
         for i in ids:
@@ -402,21 +543,29 @@ def main() -> None:
     """Group result folders by model, average over seeds, write the CSV and markdown tables."""
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    p.add_argument("--out-dir", type=Path, default=None)
     p.add_argument("--registry", type=Path, default=REGISTRY)
+    p.add_argument("--setup-only", action="store_true", help="write only the title, the split and the runs (no scores yet)")
     args = p.parse_args()
 
-    global BASELINE
+    global BASELINE, METRIC, LABEL, RUNS_DIR
     registry = json.loads(args.registry.read_text(encoding="utf-8"))
     BASELINE = registry.get("baseline", BASELINE)
+    METRIC, LABEL = registry.get("metric", METRIC), registry.get("metric_label", LABEL)
+    RUNS_DIR = Path(registry.get("runs_dir", RUNS_DIR))
+    args.out_dir = args.out_dir or Path(registry.get("out_dir", OUT_DIR))
     stem = registry.get("out_name", "madar_summary")
+    if args.setup_only:
+        write_markdown(registry, [], registry["classes"], args.out_dir / f"{stem}.md", None, args.registry, True)
+        print(f"wrote the setup part of {stem}.md in {args.out_dir}")
+        return
     groups = load_logs(set(registry.get("not_results", [])), registry.get("folder_pattern", ""))
     if not groups:
         sys.exit(f"no finished result folders match {registry.get('folder_pattern')!r}")
-    classes = groups[next(iter(groups))][0]["config"]["classes"]
+    classes = registry.get("classes") or groups[next(iter(groups))][0]["config"]["classes"]
     rows, unassigned = [], []
     for folder, logs in groups.items():
-        if logs[0]["config"]["classes"] != classes:
+        if logs[0]["config"].get("classes", classes) != classes:
             sys.exit(f"{folder}: classes {logs[0]['config']['classes']} differ from {classes}")
         member = registry["members"].get(folder)
         if member is None:
@@ -424,7 +573,7 @@ def main() -> None:
             member = {"run": "unassigned", "model": folder}
         rows += make_rows(member, folder, logs, registry["run_data"], classes)
     order = {run: k for k, run in enumerate(registry["runs"])}
-    dev_f1 = {r["id"]: r["macro_f1"] for r in rows if r["split"] == "dev"}
+    dev_f1 = {r["id"]: r[METRIC] for r in rows if r["split"] == "dev"}
     rows.sort(key=lambda r: (order.get(r["run"], len(order)), -dev_f1[r["id"]], r["id"], r["split"]))
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -433,7 +582,7 @@ def main() -> None:
         writer = csv.DictWriter(f, fieldnames=list(rounded[0]))
         writer.writeheader()
         writer.writerows(rounded)
-    extra = comparisons(rows, registry, classes, target_errors(groups, registry, classes)) if registry.get("comparisons") else []
+    extra = comparisons(rows, registry, classes, target_errors(groups, registry, classes) if "target_pairs" in registry else {}) if registry.get("comparisons") else []
     write_markdown(registry, rows, classes, args.out_dir / f"{stem}.md", extra, args.registry)
     print(f"wrote {len(rows)} rows ({len(rows) // 2} models) to {stem}.csv and {stem}.md in {args.out_dir}"
           + (f"; unassigned: {unassigned}" if unassigned else ""))

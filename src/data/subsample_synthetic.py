@@ -5,7 +5,9 @@
 
 Plain sets are stratified by `dialect`. Pair sets (records with `pair_id`) keep whole pairs, stratified by
 pair type and direction (`pair_id` = <set>:<pair_type>:<A-side region>:<n>), so the region mix and the pair
-plan keep their proportions. Every stratum must divide exactly. A sidecar <out>.subsample.json records the
+plan keep their proportions. Every stratum must divide exactly.
+--sentiment (ArSarcasm-v2 sets, SR0x-2k): plain sets are stratified by `dialect` x `sentiment`; pair sets by
+pair type and, inside a pair type, by variety, both with the largest-remainder rule. A sidecar <out>.subsample.json records the
 input and output SHA-256, seed and fraction. --limit N reads only the first N rows (tiny-subset check).
 """
 from __future__ import annotations
@@ -43,6 +45,41 @@ def subsample(rows: list[dict], fraction: float, seed: int) -> list[dict]:
     return [r for r in rows if (r["pair_id"] if pairs else r["text_id"]) in keep]
 
 
+def largest_remainder(sizes: dict[str, int], total: int) -> dict[str, int]:
+    """Whole shares of `total` in proportion to `sizes` (ties: alphabetical)."""
+    exact = {k: total * n / sum(sizes.values()) for k, n in sizes.items()}
+    out = {k: int(v + 1e-9) for k, v in exact.items()}
+    for k in sorted(sizes, key=lambda k: (out[k] - exact[k], k))[: total - sum(out.values())]:
+        out[k] += 1
+    return out
+
+
+def subsample_sentiment(rows: list[dict], fraction: float, seed: int) -> list[dict]:
+    """Seeded draw for the sentiment sets: dialect x sentiment cells, or whole pairs by pair type and variety."""
+    pairs = all("pair_id" in r for r in rows)
+    groups: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))   # group -> variety -> unit ids
+    seen: set[str] = set()
+    for r in rows:
+        unit = r["pair_id"] if pairs else r["text_id"]
+        if unit in seen:
+            continue
+        seen.add(unit)
+        group = r["pair_id"].split(":")[1] if pairs else f"{r['dialect']}:{r['sentiment']}"
+        groups[group][r["dialect"]].append(unit)
+    rng = random.Random(seed)
+    keep: set[str] = set()
+    sizes = {g: sum(len(u) for u in v.values()) for g, v in groups.items()}
+    total = sum(sizes.values()) * fraction
+    if abs(total - round(total)) > 1e-9:
+        sys.exit(f"{sum(sizes.values())} units x {fraction} is not whole")
+    per_group = largest_remainder(sizes, round(total))
+    for group in sorted(groups):
+        share = largest_remainder({v: len(u) for v, u in groups[group].items()}, per_group[group])
+        for v in sorted(groups[group]):
+            keep.update(rng.sample(groups[group][v], share[v]))
+    return [r for r in rows if (r["pair_id"] if pairs else r["text_id"]) in keep]
+
+
 def main() -> None:
     """Read, draw, write the subset and its sidecar; print counts."""
     sys.stdout.reconfigure(encoding="utf-8")
@@ -52,12 +89,13 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--limit", type=int, default=None)
+    p.add_argument("--sentiment", action="store_true", help="stratify a sentiment set (see above)")
     args = p.parse_args()
     with open(args.data, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f if line.strip()]
     if args.limit:
         rows = rows[: args.limit]
-    sub = subsample(rows, args.fraction, args.seed)
+    sub = (subsample_sentiment if args.sentiment else subsample)(rows, args.fraction, args.seed)
     if args.out.exists():
         sys.exit(f"{args.out} exists; not overwritten")
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
@@ -69,6 +107,11 @@ def main() -> None:
     side = {"input": args.data.as_posix(), "input_sha256": sha256(args.data), "fraction": args.fraction,
             "seed": args.seed, "rows_in": len(rows), "rows_out": len(sub), "per_dialect": dict(sorted(counts.items())),
             "output_sha256": sha256(args.out), "script": "src/data/subsample_synthetic.py"}
+    if args.sentiment:
+        cells: dict[str, int] = defaultdict(int)
+        for r in sub:
+            cells[f"{r['dialect']}:{r['sentiment']}"] += 1
+        side["per_cell"] = dict(sorted(cells.items()))
     Path(str(args.out) + ".subsample.json").write_text(json.dumps(side, indent=1) + "\n", encoding="utf-8")
     print(f"{args.out.name}: {len(sub)} of {len(rows)}; per dialect {side['per_dialect']}")
 

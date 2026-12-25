@@ -23,6 +23,8 @@ Generated sets are named by prompt style and corpus (D-029): SG01 zero-shot, SG0
 | S1 | `data/processed/sentiment/arsarcasm_v2_train.jsonl` | `8244d8a1ed18` | 11,208 | Official train, deduplicated on cleaned text, 25 sentiment-conflict texts (50 rows) and 4 test-overlapping texts dropped, minus dev. Links → `URL`, mentions → `USER`; no other normalization | `python -m src.sentiment.build_dataset` (seed 42, dev fraction 0.1) |
 | S1 | `data/processed/sentiment/arsarcasm_v2_dev.jsonl` | `38713d095d1d` | 1,246 | 10% of the cleaned train, stratified by sentiment × sarcasm | same |
 | S1 | `data/processed/sentiment/arsarcasm_v2_test.jsonl` | `53ed8f4dc09a` | 3,000 | Official test, all rows kept as released, same cleaning | same |
+| S1-2k | `data/processed/sentiment/arsarcasm_v2_train2k.jsonl` | `beceb256efbd` | 2,001 | Balanced subset of S1 train (D-046): 667 per sentiment, balanced inside every dialect (MSA 699, Egypt 600, Levant 363, Gulf 321, Maghreb 18) | `python -m src.data.balanced_subset --field dialect --cross sentiment --quotas msa=233 egypt=200 gulf=107 levant=121 magreb=6` (seed 42) |
+| S1-2k | `data/processed/sentiment/arsarcasm_v2_dev2k.jsonl` | `298331922d81` | 222 | Balanced subset of S1 dev (D-046): 74 per sentiment (MSA 79, Egypt 66, Levant 39, Gulf 36, Maghreb 2: 1 NEG, 1 NEU). An earlier cut without Maghreb is kept as `arsarcasm_v2_dev2k_nomaghreb.jsonl` | `python -m src.data.balanced_subset --field dialect --cross sentiment --quotas msa:NEG=26 msa:NEU=26 msa:POS=27 egypt=22 gulf=12 levant=13 magreb:NEG=1 magreb:NEU=1` (seed 42) |
 
 The build is deterministic: a rerun gives byte-identical files.
 

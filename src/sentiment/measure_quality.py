@@ -34,6 +34,10 @@ Usage:
   python -m src.sentiment.measure_quality
   python -m src.sentiment.measure_quality --set sg02
   python -m src.sentiment.measure_quality --n 300        # tiny mode
+  python -m src.sentiment.measure_quality --set sg01_ar2k --filter-set sg01 --n 720 \
+      --real data/processed/sentiment/arsarcasm_v2_train2k.jsonl     # subsets of the 2,000-text runs (D-046)
+--real changes only the reference row (topics are always fitted on the corpus's train set), uses the fixed MSA
+cut-off 0.11 and turns tiny mode off. --filter-set names the set whose filter statistics give `repeats`.
 """
 from __future__ import annotations
 
@@ -69,10 +73,12 @@ SET_GENERATORS = {"sg01": ["jais2", "fanar", "qwen3", "aya"], "sg02": ["fanar", 
                   # Steered sets on EESA (D-041): vectors (SVG) and neurons (SNG); SVG03 only where its layer differs.
                   "svg02_eesa": ["fanar", "qwen3", "aya"], "svg03_eesa": ["qwen3"],
                   "sng01_eesa": ["fanar", "qwen3", "aya"], "sng02_eesa": ["fanar", "qwen3", "aya"],
-                  "sng06_eesa": ["qwen3"]}
+                  "sng06_eesa": ["qwen3"],
+                  # 18% subsets for the 2,000-text ArSarcasm-v2 runs (D-046).
+                  **{f"{s}_ar2k": ["fanar", "qwen3", "aya"] for s in ("sg01", "sg02", "sg03", "sg03r")}}
 # Minimal-pair sets request only some variety x sentiment cells (e.g. no msa complaints); their
 # imbalance is over the requested (non-empty) cells only.
-PAIR_SETS = {"sg03", "sg03r", "sg04", "sg04pn", "sg03_eesa", "sg03r_eesa"}
+PAIR_SETS = {"sg03", "sg03r", "sg04", "sg04pn", "sg03_eesa", "sg03r_eesa", "sg03_ar2k", "sg03r_ar2k"}
 VARIETIES, SENTIMENTS = ["msa", "egypt", "gulf", "levant"], ["NEG", "NEU", "POS"]
 DIALECTS = {"egypt", "gulf", "levant"}
 TRAIN = Path("data/processed/sentiment/arsarcasm_v2_train.jsonl")
@@ -147,6 +153,8 @@ def main() -> None:
     p.add_argument("--device", default="cuda")
     p.add_argument("--generators", nargs="+", default=None,
                    help="measure only these generators of the set (a set generated in stages, D-037)")
+    p.add_argument("--real", type=Path, default=None, help="real reference row from this file")
+    p.add_argument("--filter-set", default=None, help="set whose filter statistics give `repeats`")
     args = p.parse_args()
     started = time.time()
     tag = args.set
@@ -157,10 +165,11 @@ def main() -> None:
     train = [r for r in read(corpus["train"]) if r["dialect"] in corpus["varieties"]]
     dev = [r for r in read(corpus["dev"]) if r["dialect"] in corpus["varieties"]]
     # Tiny mode (--n < 1000): fewer real texts for the cutoff, the topics and the dev fidelity.
-    if args.n < 1000:
+    if args.n < 1000 and not args.real:
         train, dev = random.Random(args.seed).sample(train, 2000), dev[:300]
-    sets = {"real": {"name": corpus["real_name"], "all": train,
-                     "sample": random.Random(args.seed).sample(train, min(args.n, len(train)))}}
+    real = [r for r in read(args.real) if r["dialect"] in corpus["varieties"]] if args.real else train
+    sets = {"real": {"name": corpus["real_name"], "all": real,
+                     "sample": random.Random(args.seed).sample(real, min(args.n, len(real)))}}
     for g, name in GENERATORS.items():
         sel = read(SYN / f"{tag}_{g}.selected.jsonl")
         sets[g] = {"name": name, "all": sel, "sample": random.Random(args.seed).sample(sel, min(args.n, len(sel)))}
@@ -168,12 +177,12 @@ def main() -> None:
     # ALDi: cutoff from S1 train (msa vs dialect labels), then scores for every set's dialect cells.
     from src.quality.scorers import ALDiScorer, E5Embedder
     aldi = ALDiScorer(CACHE, args.device)
-    if corpus["aldi_cutoff"] is None:
+    if corpus["aldi_cutoff"] is None and not args.real:
         train_aldi = np.asarray(aldi.score([r["text"] for r in train]))
         cutoff = aldi_cutoff(train_aldi, np.asarray([r["dialect"] == "msa" for r in train]))
         print(f"ALDi cutoff {cutoff} (from S1 train)", flush=True)
     else:
-        cutoff = corpus["aldi_cutoff"]
+        cutoff = corpus["aldi_cutoff"] or 0.11
         print(f"ALDi cutoff {cutoff} (fixed, universal matrix)", flush=True)
     for s in sets.values():
         dia = [r["text"] for r in s["all"] if cell(r)[0] in DIALECTS]
@@ -203,7 +212,7 @@ def main() -> None:
 
     # Repeats: synthetic from the filter statistics (raw output); real from duplicates in its sample.
     for g in GENERATORS:
-        f = json.load(open(f"results/filtering/{tag}_{g}.json", encoding="utf-8"))
+        f = json.load(open(f"results/filtering/{args.filter_set or tag}_{g}.json", encoding="utf-8"))
         rb = f["rejected_by_first_failing_check"]
         sets[g]["repeats"] = (rb["exact_dup_within"] + rb["near_dup_within"]) / f["n_in"]
     keys = [dedup_key(r["text"]) for r in sets["real"]["sample"]]
@@ -219,7 +228,7 @@ def main() -> None:
 
     # Write JSON and tables.
     cols = ["imbalance", "msa_share", "dialectness", "mtld", "topic_spread", "vendi", "repeats", "fidelity"]
-    out = {"set": tag, "corpus": corpus_of(tag), "n_sample": args.n, "seed": args.seed, "aldi_cutoff": cutoff,
+    out = {"set": tag, "corpus": corpus_of(tag), "n_sample": args.n, "seed": args.seed, "aldi_cutoff": cutoff, "real_file": str(args.real or corpus["train"]),
            "sets": {k: {c: s[c] for c in cols + ["fidelity_per_class"]} | {"name": s["name"], "n": len(s["all"])}
                     for k, s in sets.items()},
            "inputs": {k: sha256(SYN / f"{tag}_{k}.selected.jsonl") for k in GENERATORS} | {"train": sha256(corpus["train"]), "dev": sha256(corpus["dev"])},

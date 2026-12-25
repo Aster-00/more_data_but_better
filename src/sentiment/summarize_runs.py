@@ -80,6 +80,9 @@ def load_logs() -> dict[str, list[dict]]:
         # Smoke tests check that code runs; they are not results.
         if re.search(r"_limit\d+$", run_dir.name) or not (run_dir / "train_log.json").exists():
             continue
+        # The 2,000-text runs (D-046) have their own registry and table (configs/sentiment/runs_ar2k.json).
+        if "_ar2k" in run_dir.name:
+            continue
         log = json.loads((run_dir / "train_log.json").read_text(encoding="utf-8"))
         log["folder_seed"] = run_dir.name
         # RAG few-shot runs (SR14) have one folder per split, <prefix>_k<K>_dev and <prefix>_k<K>_test:
