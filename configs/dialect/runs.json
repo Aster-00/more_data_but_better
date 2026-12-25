@@ -1,5 +1,10 @@
 {
  "_doc": "Dialect run registry for MADAR MA1 (D-043), read by src.evaluation.summarize_dialect_runs; separate from configs/runs.json (the MLADI multi-label track) and configs/sentiment/runs.json. A run (DR<NN>) is one fixed setup; each model under it is a member. 'members' maps a result folder under results/dialect/runs/ (without _seed<N>) to its run and model tag; for runs on generated data the tag is <classifier>_<generator> and 'run_data' names the set. 'not_results' lists smoke-test folders that are kept but never tabulated. 'comparisons' lists the paired comparisons the summary tests (A against B over the 21 BERT x generator cells; a real-only B has one value per BERT). 'target_pairs' names the region pairs DR05 was aimed at.",
+ "folder_pattern": "^dr\\d+(en|ar)?_(madar|dart)_",
+ "out_name": "madar_summary",
+ "title": "MADAR MA1 dialect scores",
+ "data_note": "MA1 (D-043), 5 regions (EGY, GLF, IRQ, LEV, MGH), single label; train 8,000, dev 1,000, test 1,000 (official MADAR Corpus-26 split by sentence).",
+ "baseline": "DR01",
  "runs": {
   "DR00-En": "Zero-shot, no training: 5 LLMs score the 5 region letters after an English prompt (prompts/dialect/zeroshot_cls_en_v2.json, approved 2026-12-14). One deterministic pass, seed 42.",
   "DR00-Ar": "Zero-shot, no training: as DR00-En with the Arabic prompt prompts/dialect/zeroshot_cls_ar_v1.json (Arabic answer letters; draft by Claude, not reviewed by Ammar before the run, 2026-12-19).",

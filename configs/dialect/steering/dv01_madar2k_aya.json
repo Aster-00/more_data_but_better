@@ -1,0 +1,162 @@
+{
+  "run_name": "dv01_madar2k_aya",
+  "data_name": "MADAR MA1 train, balanced 2,000 (400 per region)",
+  "generator": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "train_data": "data/processed/dialect/madar_train_2000.jsonl",
+  "text_field": "text",
+  "class_field": "dialect",
+  "variety_value": "all",
+  "varieties": [
+    "all"
+  ],
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "user_prompt": "Write one sentence in Arabic.",
+  "batch_size": 8,
+  "max_text_tokens": 128,
+  "text_vector_layer_step": 2,
+  "min_group_size": 30,
+  "seed": 42,
+  "output_dir": "data/steering/dv01_madar2k_aya",
+  "report_root": "results/dialect/steering",
+  "vectors": {
+    "egy": {
+      "target": [
+        [
+          "EGY",
+          false
+        ]
+      ],
+      "contrast": [
+        [
+          "GLF",
+          false
+        ],
+        [
+          "IRQ",
+          false
+        ],
+        [
+          "LEV",
+          false
+        ],
+        [
+          "MGH",
+          false
+        ]
+      ]
+    },
+    "glf": {
+      "target": [
+        [
+          "GLF",
+          false
+        ]
+      ],
+      "contrast": [
+        [
+          "EGY",
+          false
+        ],
+        [
+          "IRQ",
+          false
+        ],
+        [
+          "LEV",
+          false
+        ],
+        [
+          "MGH",
+          false
+        ]
+      ]
+    },
+    "irq": {
+      "target": [
+        [
+          "IRQ",
+          false
+        ]
+      ],
+      "contrast": [
+        [
+          "EGY",
+          false
+        ],
+        [
+          "GLF",
+          false
+        ],
+        [
+          "LEV",
+          false
+        ],
+        [
+          "MGH",
+          false
+        ]
+      ]
+    },
+    "lev": {
+      "target": [
+        [
+          "LEV",
+          false
+        ]
+      ],
+      "contrast": [
+        [
+          "EGY",
+          false
+        ],
+        [
+          "GLF",
+          false
+        ],
+        [
+          "IRQ",
+          false
+        ],
+        [
+          "MGH",
+          false
+        ]
+      ]
+    },
+    "mgh": {
+      "target": [
+        [
+          "MGH",
+          false
+        ]
+      ],
+      "contrast": [
+        [
+          "EGY",
+          false
+        ],
+        [
+          "GLF",
+          false
+        ],
+        [
+          "IRQ",
+          false
+        ],
+        [
+          "LEV",
+          false
+        ]
+      ]
+    }
+  },
+  "_notes": "DV01-2k (D-045; Ammar, 2026-12-23: 'rerun the vector steering and neuron steering scans on the 2000 set'): the DV01 MADAR reading pass with only the data changed to the balanced 2,000-text subset of MA1 train (400 per region, seed 42). Original notes: DV01 on MADAR (D-043): the SV01 reading pass with the dialect region as the class. Each generator reads MA1 train (8,000 sentences, 1,600 per region) as if it had written it; one direction per region (region minus the other four). The user turn names no dialect. Train only; dev and test are never read."
+}

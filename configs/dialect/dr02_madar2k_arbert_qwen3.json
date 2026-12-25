@@ -1,0 +1,33 @@
+{
+  "run_name": "dr02_madar2k_arbert_qwen3_seed42",
+  "condition": "real_plus_open_synthetic",
+  "train_data": "data/processed/dialect/madar_train_2000.jsonl",
+  "dev_data": "data/processed/dialect/madar_dev.jsonl",
+  "test_data": "data/processed/dialect/madar_test.jsonl",
+  "text_field": "text",
+  "label_field": "dialect",
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "runs_dir": "results/dialect/runs",
+  "model": "UBC-NLP/ARBERT",
+  "seed": 42,
+  "max_length": 128,
+  "batch_size": 24,
+  "epochs": 3,
+  "learning_rate": 5e-05,
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.3,
+  "freeze_layers": 8,
+  "fp16": true,
+  "patience": 2,
+  "limit": null,
+  "epoch_selection": "train_loss",
+  "_notes": "DR02-2k (D-045): the DR02 config (dr02_madar_arbert_qwen3.json) with only the real training data changed to the balanced 2,000-text subset of MA1 train (400 per region, seed 42; Ammar, 2026-12-23). Synthetic set: a stratified 25% of the 8,000-text run's set (1,080 texts = 0.54 x real; src/data/subsample_synthetic.py, seed 42; Ammar, 2026-12-23: 'use your usual ratio of 0.54'). Same dev, test and recipe. Original notes: DR02 on MADAR MA1 (D-043): real + the DG01 (open zero-shot) set of qwen3 (4,320 texts, 0.54 x real). Same recipe as DR01 (3 epochs).",
+  "synthetic_data": "data/synthetic/dialect/dg01_madar2k_qwen3.selected.jsonl"
+}

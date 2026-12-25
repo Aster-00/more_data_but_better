@@ -1,0 +1,566 @@
+{
+ "_doc": "Dialect run registry for the 2,000-text MADAR MA1 runs (D-045), read by src.evaluation.summarize_dialect_runs --registry configs/dialect/runs_madar2k.json. Same layout as configs/dialect/runs.json; the runs repeat DR01-DR06 with only the real training data cut to a balanced 2,000 (400 per region, seed 42) and the same generated sets. 'folder_pattern' picks this registry's result folders; 'out_name', 'title', 'data_note' and 'baseline' set the summary file. Superseded on 2026-12-23 by configs/dialect/runs_madar2kdev.json (epoch by dev macro F1); the 125 training-loss runs finished before the switch are kept here. Summary not generated unless asked.",
+ "folder_pattern": "^dr\\d+_madar2k_",
+ "out_name": "madar2k_trainloss_summary",
+ "title": "MADAR MA1 dialect scores, 2,000 real training texts (epoch by training loss; stopped 2026-12-23, superseded)",
+ "data_note": "MA1 (D-043), 5 regions (EGY, GLF, IRQ, LEV, MGH), single label; real training data: a balanced 2,000 of MA1 train (400 per region, seed 42, D-045); dev 1,000, test 1,000 as in `madar_summary.md`. Synthetic sets: stratified 25% subsets of the 8,000-text runs' sets (DG01 / DG02 1,080 = 0.54 x real; DG03 / DG03-random 720 = 0.36 x real; `data/synthetic/dialect/*_madar2k_*.selected.jsonl`).",
+ "baseline": "DR01-2k",
+ "runs": {
+  "DR01-2k": "Real only (condition 1): the balanced 2,000-text subset of MA1 train (400 per region, seed 42; data/processed/dialect/madar_train_2000.jsonl). 7 BERTs and 5 LLM classifiers, recipes of DR01, seeds 42/43/44.",
+  "DR02-2k": "Real (2,000) + a stratified 25% of DR02's DG01 set (open zero-shot; 1,080 texts = 0.54 x real, 216 per region) of one generator. 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only, never on their own generator's set.",
+  "DR04-2k": "Real (2,000) + a stratified 25% of DR04's DG02 set (open few-shot; 1,080 texts = 0.54 x real; its few-shot examples were drawn from all 8,000 train texts) of one generator. 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only.",
+  "DR05-2k": "Real (2,000) + a 25% of DR05's DG03 set, whole pairs, stratified by pair type and direction (360 pairs = 720 texts = 0.36 x real; GLF 360, others 90) of one generator. 7 BERTs x seeds 42/43/44. Target pairs from DR01 on 8,000, not re-targeted.",
+  "DR06-2k": "Real (2,000) + a 25% of DR06's DG03-random set, whole pairs, stratified (720 texts, 144 per region) of one generator: size-matched control of DR05-2k. 7 BERTs x seeds 42/43/44."
+ },
+ "run_data": {
+  "DR02-2k": {
+   "generation": "DG01"
+  },
+  "DR04-2k": {
+   "generation": "DG02"
+  },
+  "DR05-2k": {
+   "generation": "DG03"
+  },
+  "DR06-2k": {
+   "generation": "DG03-random"
+  }
+ },
+ "not_results": [],
+ "comparisons": [
+  {
+   "a": "DR02-2k",
+   "b": "DR01-2k",
+   "question": "Does the open zero-shot set help? (more data)"
+  },
+  {
+   "a": "DR04-2k",
+   "b": "DR01-2k",
+   "question": "Does the open few-shot set help? (more data)"
+  },
+  {
+   "a": "DR05-2k",
+   "b": "DR01-2k",
+   "question": "Do the targeted minimal pairs help?"
+  },
+  {
+   "a": "DR06-2k",
+   "b": "DR01-2k",
+   "question": "Do random minimal pairs help?"
+  },
+  {
+   "a": "DR04-2k",
+   "b": "DR02-2k",
+   "question": "Few-shot vs zero-shot prompt, same size (1,080): better data at equal quantity?"
+  },
+  {
+   "a": "DR05-2k",
+   "b": "DR06-2k",
+   "question": "Targeted vs random pairs, same size (720): does targeting help at equal quantity? (dev-informed on dev)"
+  }
+ ],
+ "target_pairs": {
+  "run": "DR05-2k",
+  "pairs": [
+   [
+    "GLF",
+    "MGH"
+   ],
+   [
+    "GLF",
+    "IRQ"
+   ],
+   [
+    "GLF",
+    "LEV"
+   ],
+   [
+    "EGY",
+    "GLF"
+   ]
+  ],
+  "note": "The region pairs DG03 was aimed at (D-044); errors between them are counted on test for every BERT run."
+ },
+ "members": {
+  "dr01_madar2k_arabertv02_twitter": {
+   "run": "DR01-2k",
+   "model": "arabertv02_twitter"
+  },
+  "dr01_madar2k_arbert": {
+   "run": "DR01-2k",
+   "model": "arbert"
+  },
+  "dr01_madar2k_arbertv2": {
+   "run": "DR01-2k",
+   "model": "arbertv2"
+  },
+  "dr01_madar2k_aya": {
+   "run": "DR01-2k",
+   "model": "aya"
+  },
+  "dr01_madar2k_camelbert_da": {
+   "run": "DR01-2k",
+   "model": "camelbert_da"
+  },
+  "dr01_madar2k_camelbert_mix": {
+   "run": "DR01-2k",
+   "model": "camelbert_mix"
+  },
+  "dr01_madar2k_falcon_h1": {
+   "run": "DR01-2k",
+   "model": "falcon_h1"
+  },
+  "dr01_madar2k_fanar": {
+   "run": "DR01-2k",
+   "model": "fanar"
+  },
+  "dr01_madar2k_jais2": {
+   "run": "DR01-2k",
+   "model": "jais2"
+  },
+  "dr01_madar2k_marbert": {
+   "run": "DR01-2k",
+   "model": "marbert"
+  },
+  "dr01_madar2k_marbertv2": {
+   "run": "DR01-2k",
+   "model": "marbertv2"
+  },
+  "dr01_madar2k_qwen3": {
+   "run": "DR01-2k",
+   "model": "qwen3"
+  },
+  "dr02_madar2k_arabertv02_twitter_aya": {
+   "run": "DR02-2k",
+   "model": "arabertv02_twitter_aya"
+  },
+  "dr02_madar2k_arabertv02_twitter_fanar": {
+   "run": "DR02-2k",
+   "model": "arabertv02_twitter_fanar"
+  },
+  "dr02_madar2k_arabertv02_twitter_qwen3": {
+   "run": "DR02-2k",
+   "model": "arabertv02_twitter_qwen3"
+  },
+  "dr02_madar2k_arbert_aya": {
+   "run": "DR02-2k",
+   "model": "arbert_aya"
+  },
+  "dr02_madar2k_arbert_fanar": {
+   "run": "DR02-2k",
+   "model": "arbert_fanar"
+  },
+  "dr02_madar2k_arbert_qwen3": {
+   "run": "DR02-2k",
+   "model": "arbert_qwen3"
+  },
+  "dr02_madar2k_arbertv2_aya": {
+   "run": "DR02-2k",
+   "model": "arbertv2_aya"
+  },
+  "dr02_madar2k_arbertv2_fanar": {
+   "run": "DR02-2k",
+   "model": "arbertv2_fanar"
+  },
+  "dr02_madar2k_arbertv2_qwen3": {
+   "run": "DR02-2k",
+   "model": "arbertv2_qwen3"
+  },
+  "dr02_madar2k_aya_fanar": {
+   "run": "DR02-2k",
+   "model": "aya_fanar"
+  },
+  "dr02_madar2k_aya_qwen3": {
+   "run": "DR02-2k",
+   "model": "aya_qwen3"
+  },
+  "dr02_madar2k_camelbert_da_aya": {
+   "run": "DR02-2k",
+   "model": "camelbert_da_aya"
+  },
+  "dr02_madar2k_camelbert_da_fanar": {
+   "run": "DR02-2k",
+   "model": "camelbert_da_fanar"
+  },
+  "dr02_madar2k_camelbert_da_qwen3": {
+   "run": "DR02-2k",
+   "model": "camelbert_da_qwen3"
+  },
+  "dr02_madar2k_camelbert_mix_aya": {
+   "run": "DR02-2k",
+   "model": "camelbert_mix_aya"
+  },
+  "dr02_madar2k_camelbert_mix_fanar": {
+   "run": "DR02-2k",
+   "model": "camelbert_mix_fanar"
+  },
+  "dr02_madar2k_camelbert_mix_qwen3": {
+   "run": "DR02-2k",
+   "model": "camelbert_mix_qwen3"
+  },
+  "dr02_madar2k_falcon_h1_aya": {
+   "run": "DR02-2k",
+   "model": "falcon_h1_aya"
+  },
+  "dr02_madar2k_falcon_h1_fanar": {
+   "run": "DR02-2k",
+   "model": "falcon_h1_fanar"
+  },
+  "dr02_madar2k_falcon_h1_qwen3": {
+   "run": "DR02-2k",
+   "model": "falcon_h1_qwen3"
+  },
+  "dr02_madar2k_fanar_aya": {
+   "run": "DR02-2k",
+   "model": "fanar_aya"
+  },
+  "dr02_madar2k_fanar_qwen3": {
+   "run": "DR02-2k",
+   "model": "fanar_qwen3"
+  },
+  "dr02_madar2k_jais2_aya": {
+   "run": "DR02-2k",
+   "model": "jais2_aya"
+  },
+  "dr02_madar2k_jais2_fanar": {
+   "run": "DR02-2k",
+   "model": "jais2_fanar"
+  },
+  "dr02_madar2k_jais2_qwen3": {
+   "run": "DR02-2k",
+   "model": "jais2_qwen3"
+  },
+  "dr02_madar2k_marbert_aya": {
+   "run": "DR02-2k",
+   "model": "marbert_aya"
+  },
+  "dr02_madar2k_marbert_fanar": {
+   "run": "DR02-2k",
+   "model": "marbert_fanar"
+  },
+  "dr02_madar2k_marbert_qwen3": {
+   "run": "DR02-2k",
+   "model": "marbert_qwen3"
+  },
+  "dr02_madar2k_marbertv2_aya": {
+   "run": "DR02-2k",
+   "model": "marbertv2_aya"
+  },
+  "dr02_madar2k_marbertv2_fanar": {
+   "run": "DR02-2k",
+   "model": "marbertv2_fanar"
+  },
+  "dr02_madar2k_marbertv2_qwen3": {
+   "run": "DR02-2k",
+   "model": "marbertv2_qwen3"
+  },
+  "dr02_madar2k_qwen3_aya": {
+   "run": "DR02-2k",
+   "model": "qwen3_aya"
+  },
+  "dr02_madar2k_qwen3_fanar": {
+   "run": "DR02-2k",
+   "model": "qwen3_fanar"
+  },
+  "dr04_madar2k_arabertv02_twitter_aya": {
+   "run": "DR04-2k",
+   "model": "arabertv02_twitter_aya"
+  },
+  "dr04_madar2k_arabertv02_twitter_fanar": {
+   "run": "DR04-2k",
+   "model": "arabertv02_twitter_fanar"
+  },
+  "dr04_madar2k_arabertv02_twitter_qwen3": {
+   "run": "DR04-2k",
+   "model": "arabertv02_twitter_qwen3"
+  },
+  "dr04_madar2k_arbert_aya": {
+   "run": "DR04-2k",
+   "model": "arbert_aya"
+  },
+  "dr04_madar2k_arbert_fanar": {
+   "run": "DR04-2k",
+   "model": "arbert_fanar"
+  },
+  "dr04_madar2k_arbert_qwen3": {
+   "run": "DR04-2k",
+   "model": "arbert_qwen3"
+  },
+  "dr04_madar2k_arbertv2_aya": {
+   "run": "DR04-2k",
+   "model": "arbertv2_aya"
+  },
+  "dr04_madar2k_arbertv2_fanar": {
+   "run": "DR04-2k",
+   "model": "arbertv2_fanar"
+  },
+  "dr04_madar2k_arbertv2_qwen3": {
+   "run": "DR04-2k",
+   "model": "arbertv2_qwen3"
+  },
+  "dr04_madar2k_aya_fanar": {
+   "run": "DR04-2k",
+   "model": "aya_fanar"
+  },
+  "dr04_madar2k_aya_qwen3": {
+   "run": "DR04-2k",
+   "model": "aya_qwen3"
+  },
+  "dr04_madar2k_camelbert_da_aya": {
+   "run": "DR04-2k",
+   "model": "camelbert_da_aya"
+  },
+  "dr04_madar2k_camelbert_da_fanar": {
+   "run": "DR04-2k",
+   "model": "camelbert_da_fanar"
+  },
+  "dr04_madar2k_camelbert_da_qwen3": {
+   "run": "DR04-2k",
+   "model": "camelbert_da_qwen3"
+  },
+  "dr04_madar2k_camelbert_mix_aya": {
+   "run": "DR04-2k",
+   "model": "camelbert_mix_aya"
+  },
+  "dr04_madar2k_camelbert_mix_fanar": {
+   "run": "DR04-2k",
+   "model": "camelbert_mix_fanar"
+  },
+  "dr04_madar2k_camelbert_mix_qwen3": {
+   "run": "DR04-2k",
+   "model": "camelbert_mix_qwen3"
+  },
+  "dr04_madar2k_falcon_h1_aya": {
+   "run": "DR04-2k",
+   "model": "falcon_h1_aya"
+  },
+  "dr04_madar2k_falcon_h1_fanar": {
+   "run": "DR04-2k",
+   "model": "falcon_h1_fanar"
+  },
+  "dr04_madar2k_falcon_h1_qwen3": {
+   "run": "DR04-2k",
+   "model": "falcon_h1_qwen3"
+  },
+  "dr04_madar2k_fanar_aya": {
+   "run": "DR04-2k",
+   "model": "fanar_aya"
+  },
+  "dr04_madar2k_fanar_qwen3": {
+   "run": "DR04-2k",
+   "model": "fanar_qwen3"
+  },
+  "dr04_madar2k_jais2_aya": {
+   "run": "DR04-2k",
+   "model": "jais2_aya"
+  },
+  "dr04_madar2k_jais2_fanar": {
+   "run": "DR04-2k",
+   "model": "jais2_fanar"
+  },
+  "dr04_madar2k_jais2_qwen3": {
+   "run": "DR04-2k",
+   "model": "jais2_qwen3"
+  },
+  "dr04_madar2k_marbert_aya": {
+   "run": "DR04-2k",
+   "model": "marbert_aya"
+  },
+  "dr04_madar2k_marbert_fanar": {
+   "run": "DR04-2k",
+   "model": "marbert_fanar"
+  },
+  "dr04_madar2k_marbert_qwen3": {
+   "run": "DR04-2k",
+   "model": "marbert_qwen3"
+  },
+  "dr04_madar2k_marbertv2_aya": {
+   "run": "DR04-2k",
+   "model": "marbertv2_aya"
+  },
+  "dr04_madar2k_marbertv2_fanar": {
+   "run": "DR04-2k",
+   "model": "marbertv2_fanar"
+  },
+  "dr04_madar2k_marbertv2_qwen3": {
+   "run": "DR04-2k",
+   "model": "marbertv2_qwen3"
+  },
+  "dr04_madar2k_qwen3_aya": {
+   "run": "DR04-2k",
+   "model": "qwen3_aya"
+  },
+  "dr04_madar2k_qwen3_fanar": {
+   "run": "DR04-2k",
+   "model": "qwen3_fanar"
+  },
+  "dr05_madar2k_arabertv02_twitter_aya": {
+   "run": "DR05-2k",
+   "model": "arabertv02_twitter_aya"
+  },
+  "dr05_madar2k_arabertv02_twitter_fanar": {
+   "run": "DR05-2k",
+   "model": "arabertv02_twitter_fanar"
+  },
+  "dr05_madar2k_arabertv02_twitter_qwen3": {
+   "run": "DR05-2k",
+   "model": "arabertv02_twitter_qwen3"
+  },
+  "dr05_madar2k_arbert_aya": {
+   "run": "DR05-2k",
+   "model": "arbert_aya"
+  },
+  "dr05_madar2k_arbert_fanar": {
+   "run": "DR05-2k",
+   "model": "arbert_fanar"
+  },
+  "dr05_madar2k_arbert_qwen3": {
+   "run": "DR05-2k",
+   "model": "arbert_qwen3"
+  },
+  "dr05_madar2k_arbertv2_aya": {
+   "run": "DR05-2k",
+   "model": "arbertv2_aya"
+  },
+  "dr05_madar2k_arbertv2_fanar": {
+   "run": "DR05-2k",
+   "model": "arbertv2_fanar"
+  },
+  "dr05_madar2k_arbertv2_qwen3": {
+   "run": "DR05-2k",
+   "model": "arbertv2_qwen3"
+  },
+  "dr05_madar2k_camelbert_da_aya": {
+   "run": "DR05-2k",
+   "model": "camelbert_da_aya"
+  },
+  "dr05_madar2k_camelbert_da_fanar": {
+   "run": "DR05-2k",
+   "model": "camelbert_da_fanar"
+  },
+  "dr05_madar2k_camelbert_da_qwen3": {
+   "run": "DR05-2k",
+   "model": "camelbert_da_qwen3"
+  },
+  "dr05_madar2k_camelbert_mix_aya": {
+   "run": "DR05-2k",
+   "model": "camelbert_mix_aya"
+  },
+  "dr05_madar2k_camelbert_mix_fanar": {
+   "run": "DR05-2k",
+   "model": "camelbert_mix_fanar"
+  },
+  "dr05_madar2k_camelbert_mix_qwen3": {
+   "run": "DR05-2k",
+   "model": "camelbert_mix_qwen3"
+  },
+  "dr05_madar2k_marbert_aya": {
+   "run": "DR05-2k",
+   "model": "marbert_aya"
+  },
+  "dr05_madar2k_marbert_fanar": {
+   "run": "DR05-2k",
+   "model": "marbert_fanar"
+  },
+  "dr05_madar2k_marbert_qwen3": {
+   "run": "DR05-2k",
+   "model": "marbert_qwen3"
+  },
+  "dr05_madar2k_marbertv2_aya": {
+   "run": "DR05-2k",
+   "model": "marbertv2_aya"
+  },
+  "dr05_madar2k_marbertv2_fanar": {
+   "run": "DR05-2k",
+   "model": "marbertv2_fanar"
+  },
+  "dr05_madar2k_marbertv2_qwen3": {
+   "run": "DR05-2k",
+   "model": "marbertv2_qwen3"
+  },
+  "dr06_madar2k_arabertv02_twitter_aya": {
+   "run": "DR06-2k",
+   "model": "arabertv02_twitter_aya"
+  },
+  "dr06_madar2k_arabertv02_twitter_fanar": {
+   "run": "DR06-2k",
+   "model": "arabertv02_twitter_fanar"
+  },
+  "dr06_madar2k_arabertv02_twitter_qwen3": {
+   "run": "DR06-2k",
+   "model": "arabertv02_twitter_qwen3"
+  },
+  "dr06_madar2k_arbert_aya": {
+   "run": "DR06-2k",
+   "model": "arbert_aya"
+  },
+  "dr06_madar2k_arbert_fanar": {
+   "run": "DR06-2k",
+   "model": "arbert_fanar"
+  },
+  "dr06_madar2k_arbert_qwen3": {
+   "run": "DR06-2k",
+   "model": "arbert_qwen3"
+  },
+  "dr06_madar2k_arbertv2_aya": {
+   "run": "DR06-2k",
+   "model": "arbertv2_aya"
+  },
+  "dr06_madar2k_arbertv2_fanar": {
+   "run": "DR06-2k",
+   "model": "arbertv2_fanar"
+  },
+  "dr06_madar2k_arbertv2_qwen3": {
+   "run": "DR06-2k",
+   "model": "arbertv2_qwen3"
+  },
+  "dr06_madar2k_camelbert_da_aya": {
+   "run": "DR06-2k",
+   "model": "camelbert_da_aya"
+  },
+  "dr06_madar2k_camelbert_da_fanar": {
+   "run": "DR06-2k",
+   "model": "camelbert_da_fanar"
+  },
+  "dr06_madar2k_camelbert_da_qwen3": {
+   "run": "DR06-2k",
+   "model": "camelbert_da_qwen3"
+  },
+  "dr06_madar2k_camelbert_mix_aya": {
+   "run": "DR06-2k",
+   "model": "camelbert_mix_aya"
+  },
+  "dr06_madar2k_camelbert_mix_fanar": {
+   "run": "DR06-2k",
+   "model": "camelbert_mix_fanar"
+  },
+  "dr06_madar2k_camelbert_mix_qwen3": {
+   "run": "DR06-2k",
+   "model": "camelbert_mix_qwen3"
+  },
+  "dr06_madar2k_marbert_aya": {
+   "run": "DR06-2k",
+   "model": "marbert_aya"
+  },
+  "dr06_madar2k_marbert_fanar": {
+   "run": "DR06-2k",
+   "model": "marbert_fanar"
+  },
+  "dr06_madar2k_marbert_qwen3": {
+   "run": "DR06-2k",
+   "model": "marbert_qwen3"
+  },
+  "dr06_madar2k_marbertv2_aya": {
+   "run": "DR06-2k",
+   "model": "marbertv2_aya"
+  },
+  "dr06_madar2k_marbertv2_fanar": {
+   "run": "DR06-2k",
+   "model": "marbertv2_fanar"
+  },
+  "dr06_madar2k_marbertv2_qwen3": {
+   "run": "DR06-2k",
+   "model": "marbertv2_qwen3"
+  }
+ }
+}

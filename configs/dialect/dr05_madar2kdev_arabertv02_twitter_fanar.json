@@ -1,0 +1,33 @@
+{
+  "run_name": "dr05_madar2kdev_arabertv02_twitter_fanar_seed42",
+  "condition": "real_plus_pairs_targeted",
+  "train_data": "data/processed/dialect/madar_train_2000.jsonl",
+  "dev_data": "data/processed/dialect/madar_dev.jsonl",
+  "test_data": "data/processed/dialect/madar_test.jsonl",
+  "text_field": "text",
+  "label_field": "dialect",
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "runs_dir": "results/dialect/runs",
+  "model": "aubmindlab/bert-base-arabertv02-twitter",
+  "seed": 42,
+  "max_length": 128,
+  "batch_size": 24,
+  "epochs": 3,
+  "learning_rate": 5e-05,
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.3,
+  "freeze_layers": 8,
+  "fp16": true,
+  "patience": 2,
+  "limit": null,
+  "epoch_selection": "dev_macro_f1",
+  "_notes": "Epoch by dev macro F1 (Ammar, 2026-12-23: \"dont use the training loss, use the dev score and for MADAR that means macro F1\"): the dr05_madar2k_arabertv02_twitter_fanar.json config with only epoch_selection changed from train_loss to dev_macro_f1 (best of the epochs on MA1 dev; patience as before). DR05-2k (D-045): the DR05 config (dr05_madar_arabertv02_twitter_fanar.json) with only the real training data changed to the balanced 2,000-text subset of MA1 train (400 per region, seed 42; Ammar, 2026-12-23). Synthetic set: a stratified 25% of the 8,000-text run's set (720 texts = 360 pairs = 0.36 x real; src/data/subsample_synthetic.py, seed 42; Ammar, 2026-12-23: 'use your usual ratio of 0.54'). Same dev, test and recipe. Original notes: DR05 on MADAR MA1 (D-043): real + the DG03 (minimal pairs, most-confused region pairs) set of fanar (2,880 texts, 0.36 x real). Same recipe as DR01 (3 epochs). The pair types come from the dev confusion table, so dev scores of DR05 are dev-informed.",
+  "synthetic_data": "data/synthetic/dialect/dg03_madar2k_fanar.selected.jsonl"
+}
