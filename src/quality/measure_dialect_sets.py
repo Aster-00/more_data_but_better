@@ -23,6 +23,10 @@ Outputs: results/quality/dialect/<set>_quality.json and .md
 Usage:
   python -m src.quality.measure_dialect_sets --set dg01_madar
   python -m src.quality.measure_dialect_sets --set dg01_madar --n 300        # tiny mode
+  python -m src.quality.measure_dialect_sets --set dg01_madar2k --filter-set dg01_madar \
+      --real data/processed/dialect/madar_train_2000.jsonl --n 720            # subsets of the 2,000-text runs (D-045)
+--real changes only the reference row; the 30 topics are always fitted on MA1 train. --filter-set names the
+set whose filter statistics give `repeats` (a subset has the repeats of the set it was drawn from).
 """
 from __future__ import annotations
 
@@ -86,13 +90,16 @@ def main() -> None:
     p.add_argument("--n", type=int, default=3000, help="sample size for the size-dependent measures")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--device", default="cuda")
+    p.add_argument("--real", type=Path, default=TRAIN, help="real reference row (default MA1 train)")
+    p.add_argument("--filter-set", default=None, help="set tag of the filter statistics (default --set)")
     args = p.parse_args()
     started, tag = time.time(), args.set
     judges = [Path(f"results/dialect/runs/dr01_madar_{args.judge}_seed{s}/model") for s in (42, 43, 44)]
     train, dev = read(TRAIN), read(DEV)
-    if args.n < 1000:   # tiny mode
+    if args.n < 500:   # tiny mode
         train, dev = random.Random(args.seed).sample(train, 2000), dev[:300]
-    sets = {"real": {"name": "MA1 real (reference)", "all": train}}
+    real = train if args.real == TRAIN else read(args.real)
+    sets = {"real": {"name": "MA1 real (reference)" if args.real == TRAIN else f"real reference ({args.real.name})", "all": real}}
     for g in args.generators:
         sets[g] = {"name": GENERATOR_NAMES[g], "all": read(SYN / f"{tag}_{g}.selected.jsonl")}
     for s in sets.values():
@@ -124,7 +131,7 @@ def main() -> None:
             keys = [dedup_key(r["text"]) for r in s["sample"]]
             s["repeats"] = len(set(exact_duplicates(keys)) | set(near_duplicates_within(keys, 0.8, 5))) / len(keys)
         else:
-            with open(f"results/filtering/{tag}_{key}.json", encoding="utf-8") as f:
+            with open(f"results/filtering/{args.filter_set or tag}_{key}.json", encoding="utf-8") as f:
                 flt = json.load(f)
             rb = flt["rejected_by_first_failing_check"]
             s["repeats"] = (rb.get("exact_dup_within", 0) + rb.get("near_dup_within", 0)) / flt["n_in"]
@@ -143,7 +150,7 @@ def main() -> None:
            "judges": [str(j) for j in judges],
            "sets": {k: {c: s[c] for c in cols + ["fidelity_per_class", "requested_rows_judged_cols"]} | {"name": s["name"], "n": len(s["all"])}
                     for k, s in sets.items()},
-           "inputs": {g: sha256(SYN / f"{tag}_{g}.selected.jsonl") for g in args.generators} | {"train": sha256(TRAIN), "dev": sha256(DEV)},
+           "inputs": {g: sha256(SYN / f"{tag}_{g}.selected.jsonl") for g in args.generators} | {"train": sha256(TRAIN), "real": sha256(args.real), "dev": sha256(DEV)},
            "git_commit": git_commit(), "seconds": round(time.time() - started), "finished": time.strftime("%Y-%m-%d %H:%M")}
     suffix = f"_n{args.n}" if args.n < 1000 else ""
     OUT.mkdir(parents=True, exist_ok=True)
