@@ -1,0 +1,54 @@
+{
+  "_notes": "Label check (manual reading of a random sample of the generated sets; Ammar, 2026-12-27). 30 texts per set for every set, 30 real texts per dataset. Pairs are sampled whole (15 pairs = 30 texts) and shown as two rows, A directly above B. Generator hidden in the sheet; run type shown. Not included: ArSarcasm SG04 (test-error pairs, not on the 2k subset). The steered MADAR sets are added as a second batch when they exist.",
+  "seed": 20261227,
+  "per_set": 30,
+  "real_per_dataset": 30,
+  "out_dir": "data/label_check/v1",
+  "generators": ["fanar", "qwen3", "aya"],
+  "tabs": [
+    {
+      "name": "ArSarcasm",
+      "prefix": "AS",
+      "kind": "arsarcasm",
+      "real": "data/processed/sentiment/arsarcasm_v2_train2k.jsonl",
+      "sets": [
+        {"id": "sg01_ar2k", "path": "data/synthetic/sentiment/sg01_ar2k_{gen}.selected.jsonl", "run_type": "Zero-shot", "family": "open"},
+        {"id": "sg02_ar2k", "path": "data/synthetic/sentiment/sg02_ar2k_{gen}.selected.jsonl", "run_type": "Few-shot", "family": "fewshot"},
+        {"id": "sg03_ar2k720", "path": "data/synthetic/sentiment/sg03_ar2k720_{gen}.selected.jsonl", "run_type": "Targeted minimal pairs", "family": "pairs_targeted"},
+        {"id": "sg03r_ar2k720", "path": "data/synthetic/sentiment/sg03r_ar2k720_{gen}.selected.jsonl", "run_type": "Random minimal pairs", "family": "pairs_random"}
+      ]
+    },
+    {
+      "name": "EESA",
+      "prefix": "EE",
+      "kind": "eesa",
+      "real": "data/processed/sentiment/eesa_train.jsonl",
+      "sets": [
+        {"id": "sg01_eesa", "path": "data/synthetic/sentiment/sg01_eesa_{gen}.selected.jsonl", "run_type": "Zero-shot", "family": "open"},
+        {"id": "sg02_eesa", "path": "data/synthetic/sentiment/sg02_eesa_{gen}.selected.jsonl", "run_type": "Few-shot, targeted examples (error types)", "family": "fewshot_typed"},
+        {"id": "sg02r_eesa", "path": "data/synthetic/sentiment/sg02r_eesa_{gen}.selected.jsonl", "run_type": "Few-shot, random examples", "family": "fewshot"},
+        {"id": "sg03nm_eesa", "path": "data/synthetic/sentiment/sg03nm_eesa_{gen}.selected.jsonl", "run_type": "Matrix language: none stated", "family": "matrix_nm"},
+        {"id": "sg03dm3_eesa", "path": "data/synthetic/sentiment/sg03dm3_eesa_{gen}.selected.jsonl", "run_type": "Matrix language: Egyptian Arabic", "family": "matrix_dm"},
+        {"id": "sg03em_eesa", "path": "data/synthetic/sentiment/sg03em_eesa_{gen}.selected.jsonl", "run_type": "Matrix language: English", "family": "matrix_em"},
+        {"id": "sg04_eesa", "path": "data/synthetic/sentiment/sg04_eesa_{gen}.selected.jsonl", "run_type": "Dislike comments, targeted examples (dev errors)", "family": "fewshot_typed"},
+        {"id": "sg04r_eesa", "path": "data/synthetic/sentiment/sg04r_eesa_{gen}.selected.jsonl", "run_type": "Dislike comments, random examples", "family": "fewshot_typed"},
+        {"id": "svg02_eesa", "path": "data/synthetic/sentiment/svg02_eesa_{gen}.selected.jsonl", "run_type": "Steered: activation vector", "family": "steered"},
+        {"id": "sng01_eesa", "path": "data/synthetic/sentiment/sng01_eesa_{gen}.selected.jsonl", "run_type": "Steered: neurons (LAPE, scaled)", "family": "steered"},
+        {"id": "sng02_eesa", "path": "data/synthetic/sentiment/sng02_eesa_{gen}.selected.jsonl", "run_type": "Steered: neurons (AP, fixed at median)", "family": "steered"}
+      ]
+    },
+    {
+      "name": "MADAR",
+      "prefix": "MA",
+      "kind": "madar",
+      "real": "data/processed/dialect/madar_train_2000.jsonl",
+      "real_parallel": "data/processed/dialect/madar_train.jsonl",
+      "sets": [
+        {"id": "dg01_madar2k", "path": "data/synthetic/dialect/dg01_madar2k_{gen}.selected.jsonl", "run_type": "Zero-shot", "family": "open"},
+        {"id": "dg02_madar2k", "path": "data/synthetic/dialect/dg02_madar2k_{gen}.selected.jsonl", "run_type": "Few-shot", "family": "fewshot"},
+        {"id": "dg03_madar2k", "path": "data/synthetic/dialect/dg03_madar2k_{gen}.selected.jsonl", "run_type": "Targeted dialect pairs", "family": "pairs"},
+        {"id": "dg03r_madar2k", "path": "data/synthetic/dialect/dg03r_madar2k_{gen}.selected.jsonl", "run_type": "Random dialect pairs", "family": "pairs"}
+      ]
+    }
+  ]
+}

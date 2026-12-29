@@ -10,6 +10,7 @@ Entry points that are not part of the `src/` pipeline modules. Run everything fr
 | | `plot_topic_clusters.py` | Interactive HTML view of that analysis (`clusters.html`); the same figures are in `notebooks/topic_clusters.ipynb` |
 | | `sample_reassignments.py` | Sample texts of unnamed clusters moved to their nearest named topic |
 | `quality/` | `measure_dataset_quality.py` | Descriptive quality statistics of the real datasets (`python -m scripts.quality.measure_dataset_quality`) |
+| | `build_label_check_sheets.py` | Seeded sample of every generated set as a workbook for the manual label check (`configs/label_check.json`, D-047) |
 | `generation/` | `check_generators.py` | G01 generator feasibility check (4-bit load, VRAM, sample sentences) |
 | | `g01_to_records.py` | Converts the G01 outputs to synthetic records |
 | `hub/` | `download_models.py` | Downloads roster models to the model cache |

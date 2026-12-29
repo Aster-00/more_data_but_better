@@ -15,7 +15,7 @@
   "metric_label": "F1-PN",
   "metric_note": "**F1-PN** (mean F1 of POS and NEG, the WANLP 2021 metric) is the main score; macro F1 over NEG / NEU / POS is shown next to it. Scores are mean ± std over seeds; a model with 1 seed has no spread and is not a result on its own.",
   "data_note": "S1 (ArSarcasm-v2), 3 classes; real training data: 2,001 texts of S1 train, 667 per sentiment and balanced inside every dialect (MSA 699, Egypt 600, Levant 363, Gulf 321, Maghreb 18; seed 42, D-046). Dev is a balanced 222 texts of S1 dev (74 per sentiment, 11.1% of the training size as in the full-size runs), cut like the training set because dev picks the epoch; test is the full official test set (3,000). Dev scores rest on 222 texts and are noisy, and are not comparable with the full-size runs' dev scores. Synthetic sets: stratified subsets of the full-size runs' sets, all 1,080 texts = 0.54 x real (`data/synthetic/sentiment/*_ar2k_*.selected.jsonl`); SG01 and SG02 have 360 texts per sentiment, the SG03-random pairs 540 NEU, 270 NEG, 270 POS. SR05-2k (targeted pairs) is postponed until the errors of the 2k models have been read. Epoch chosen by dev macro F1 in every run (so dev scores are optimistic; test chose nothing).",
-  "model_table_note": "",
+  "model_table_note": "SR06-2k was run with the 7 BERTs only: the -- in its LLM rows means not planned, not unfinished.",
   "baseline": "SR01-2k",
   "chron": "docs/sentiment/chron-ArSarcasm-V2.md",
   "chron_heading": "## SR01-2k to SR06-2k: 2,000 real training texts",
