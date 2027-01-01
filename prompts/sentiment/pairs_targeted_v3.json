@@ -1,0 +1,350 @@
+{
+  "id": "sentiment_pairs_targeted_v3",
+  "version": 3,
+  "status": "DRAFT 2026-12-30, not approved: do not generate with it yet",
+  "condition": "controlled",
+  "description": "Sentiment track, SR05-2k: minimal pairs for error groups of the 2k models on dev (D-048). Types sad_warm (C7), tip (C5), joy_emoji (C6), good_neg_words (C9) agreed by Ammar 2026-12-30; irony (C3) and the pair counts are Claude's proposal. Tweet B is always NEU, so 540 pairs give 270 NEG / 540 NEU / 270 POS, the class mix of the SR06-2k control. Side A of every example is a real tweet of the 2,001 training texts (ids in source_ids; outer quotes and a leading 'RT USER :' trimmed), side B is written by Claude, to be checked by Ammar. Varieties repeat MSA so that it gets 3 of 9 requests, near the control (183 of 540 pairs). System and user text as v1. No dev tweet is used as an example.",
+  "system": "You are an Arabic-speaking social media user who writes posts on Twitter.",
+  "user": "{task}\n\nExamples:\n{examples}\n\nNow write one new pair in {variety_name}. {variety_instruction}\nSubject: {hint}\nDo not copy the examples. Keep tweet B as close to tweet A as possible: same subject and mostly the same words; change only what decides the sentiment. Tweet B must not be identical to tweet A.\nOutput exactly two lines and nothing else, with no translation or explanation:\nA: <tweet A>\nB: <tweet B>",
+  "example_item": "A: {a}\nB: {b}",
+  "variety": {
+    "msa": {
+      "name": "Modern Standard Arabic",
+      "instruction": "Use Modern Standard Arabic (Fusha), not a dialect."
+    },
+    "egypt": {
+      "name": "Egyptian Arabic",
+      "instruction": "Use the Egyptian dialect, not Modern Standard Arabic."
+    },
+    "gulf": {
+      "name": "Gulf Arabic",
+      "instruction": "Use the Gulf dialect (as spoken in Saudi Arabia, Kuwait, the UAE, Qatar, Bahrain or Oman), not Modern Standard Arabic."
+    },
+    "levant": {
+      "name": "Levantine Arabic",
+      "instruction": "Use the Levantine dialect (as spoken in Syria, Lebanon, Jordan or Palestine), not Modern Standard Arabic."
+    }
+  },
+  "types": {
+    "irony": {
+      "group": "C3",
+      "a": "NEG",
+      "b": "NEU",
+      "target_pairs": 135,
+      "varieties": [
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa"
+      ],
+      "task": "Write a pair of tweets about the same subject.\nTweet A mocks or criticises the subject through irony: a mocking question, a joke or exaggerated praise. It contains no plainly negative word; the reader understands the criticism from the situation, so its sentiment is negative.\nTweet B is about the same subject but means exactly what it says: plain information or a sincere question, with no mockery and no feeling, so its sentiment is neutral.",
+      "source_ids": [
+        "sfa64358ba5c69f73",
+        "sea0ce3848b1c7afc",
+        "s26a1c20ec50349f9"
+      ],
+      "pairs": [
+        [
+          "موقع طقس العرب مش مسترجي يحط حالة الطقس لعشرة أيام 😂😂",
+          "موقع طقس العرب حط حالة الطقس لعشرة أيام"
+        ],
+        [
+          "شركات الاتصالات مدري وش يبون من اعلاناتهم.. لاتكوني بطاطا ؟؟ واختاري نوع الخدمة ؟؟ حاولت اربط بين الاثنين عجزت #الاتصالات #اعلان_ذكي",
+          "شركات الاتصالات نزلت اعلان جديد عن اختيار نوع الخدمة #الاتصالات"
+        ],
+        [
+          "و القضاء بقى حلو دلوقتي عشان قفل قناة مش عاجبانا؟مش ده القضاء الفاسد المسيس بتاع مبارك اللي حل المجلس؟ بقى فلة دلوقتي؟",
+          "القضاء أصدر دلوقتي حكم بقفل قناة، حد يعرف انهي قناة؟"
+        ]
+      ],
+      "hints": [
+        "a government promise",
+        "a talent show",
+        "a mobile network's offers",
+        "a road that is always under repair",
+        "a football referee",
+        "a celebrity giving advice",
+        "a new tax",
+        "the price of tomatoes",
+        "a minister's speech",
+        "a delivery that arrives a week late",
+        "a friend who is always on a diet",
+        "an expensive cup of coffee",
+        "a TV talk show",
+        "a customer service line",
+        "a group project at university",
+        "a team that keeps changing its coach",
+        "a weather forecast",
+        "a self-help book",
+        "a long meeting",
+        "an airline's food",
+        "a politician's selfie",
+        "a phone that costs a full salary",
+        "an influencer's daily routine",
+        "a new traffic light",
+        "a school timetable"
+      ]
+    },
+    "sad_warm": {
+      "group": "C7",
+      "a": "NEG",
+      "b": "NEU",
+      "target_pairs": 135,
+      "varieties": [
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa"
+      ],
+      "task": "Write a pair of tweets about the same subject.\nTweet A expresses the writer's own sadness, longing or hurt in warm, tender or poetic words: words of love, an image from nature or a heart emoji. The words sound beautiful, but the message is sad, so its sentiment is negative. It is the writer speaking about their own feeling; it does not quote a song or a poem.\nTweet B is about the same subject and reuses some of the same words, but only gives plain information or asks a question, with no sadness and no feeling, so its sentiment is neutral.",
+      "source_ids": [
+        "s78565a4038be5248",
+        "s1c7d495a1aedd986",
+        "sf83efba9874b4b90"
+      ],
+      "pairs": [
+        [
+          "#علموني_كيف_احباحذر تعطي اكثر مما يجب، حتى لاتتحول إنسانيتك واجبات عليك، انت مطالب فيها في كل مره، ولو كان على حساب صحتك، ووقتك، وسعادتك،وحياتك الخاصه💔",
+          "#علموني_كيف_احب هل العطاء واجب عليك في كل مرة، أم حسب صحتك ووقتك؟"
+        ],
+        [
+          "وعلى قولة #فيروز ..وينن وين صواتن وين وجوهن وينن؟صار في وادي بيني وبينن ..بيوجعني قلبي من هالمنظر..حىتى لو عالتلفزيون ..بحس بالغربة #دمشق",
+          "أغنية #فيروز \"وينن\" كانت اليوم عالتلفزيون مع صور من #دمشق"
+        ],
+        [
+          "خلاص يازين من حبهم عزلنا #اكتب_عبارة_على_باب_قلبك",
+          "وش كتبتوا في هاشتاق #اكتب_عبارة_على_باب_قلبك ؟"
+        ]
+      ],
+      "hints": [
+        "a friend who moved abroad",
+        "an empty chair at the table",
+        "the first rain of winter",
+        "an old photo",
+        "a grandmother's house",
+        "a message that was never answered",
+        "the sea at night",
+        "a last goodbye at the airport",
+        "a birthday spent alone",
+        "a childhood street",
+        "a letter kept in a drawer",
+        "the moon",
+        "a promise that was not kept",
+        "an old song on the radio",
+        "a homeland far away",
+        "a brother who is travelling",
+        "the end of the summer",
+        "a coffee for two",
+        "a closed door",
+        "a garden without flowers",
+        "a father's voice",
+        "waiting for a phone call",
+        "an old school friend",
+        "a long night",
+        "a train station"
+      ]
+    },
+    "tip": {
+      "group": "C5",
+      "a": "POS",
+      "b": "NEU",
+      "target_pairs": 90,
+      "varieties": [
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa"
+      ],
+      "task": "Write a pair of tweets about the same product, service, place or skill.\nTweet A is a helpful tip or recommendation in a calm tone: the writer advises others to use or try it and names one concrete benefit. There are no emotional words and it is not a joke, so its sentiment is positive because it recommends.\nTweet B is about the same thing but recommends nothing: plain information or a question, with no benefit and no advice, so its sentiment is neutral.",
+      "source_ids": [
+        "s96892cde626f1d7b",
+        "s3047a0cbd0005663",
+        "s935b7f86d1a1c569"
+      ],
+      "pairs": [
+        [
+          "أفضل الطرق لإلتقاط الصور لسطح المكتب في ويندوز 10 بدون برامج URL URL",
+          "كيف يمكن التقاط صورة لسطح المكتب في ويندوز 10؟ URL"
+        ],
+        [
+          "تطبيق إسلامي رائع حمله أكثر من 10 مليون مسلم !للتحميل #آندرويد: URL #آيفون: URL",
+          "تطبيق إسلامي جديد للتحميل #آندرويد: URL #آيفون: URL"
+        ],
+        [
+          "USER على فكره شركة محترمه حداعطوني كيبل كهديه ويوم قتله انه شحنه بيكلفني اكثر من قيمته قال دش امازون واختار اي شي قيمته ٣٠ دولار",
+          "USER قالوا لي ادش امازون واختار كيبل قيمته ٣٠ دولار"
+        ]
+      ],
+      "hints": [
+        "a phone charger",
+        "a study method",
+        "a delivery service",
+        "a language learning app",
+        "a small restaurant",
+        "a way to save battery",
+        "a dentist",
+        "a website for used books",
+        "a walking route",
+        "a budgeting app",
+        "a car workshop",
+        "a coffee machine",
+        "a way to sleep earlier",
+        "an online course",
+        "a cleaning product",
+        "a hotel near the airport",
+        "a keyboard shortcut",
+        "a recipe for lentil soup",
+        "a photo editing app",
+        "a running shoe",
+        "a library with quiet rooms",
+        "a power bank",
+        "a note-taking method",
+        "a barber",
+        "a travel booking site"
+      ]
+    },
+    "joy_emoji": {
+      "group": "C6",
+      "a": "POS",
+      "b": "NEU",
+      "target_pairs": 90,
+      "varieties": [
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa"
+      ],
+      "task": "Write a pair of short tweets about the same thing, each under 15 words.\nTweet A shows the writer's joy, excitement or a hopeful wish mainly through emojis, stretched letters or the wish itself. It uses no word of praise such as beautiful, wonderful or best; its sentiment is positive.\nTweet B is about the same thing in similar words, but only gives plain information or asks a question, with no joyful emoji and no wish, so its sentiment is neutral.",
+      "source_ids": [
+        "s0c50d3ac9136d4d0",
+        "s1dbcd62490786e53",
+        "s76e5186dfbde9b4f"
+      ],
+      "pairs": [
+        [
+          "USER ابي ايفووووووووون نفسسسسسسسي بالايفوووووووون اللله يسعددددك 😭😭😭😭😭😭😭",
+          "USER ابي اعرف كم سعر الايفون؟"
+        ],
+        [
+          "حلمت اني اخت جستن بيبر والبنات يجتمعون عليه واصوره بسنابي😭😭😂",
+          "جستن بيبر صور مع اخته بسنابه"
+        ],
+        [
+          "الله الله 😍 #حزب_الاعاده",
+          "#حزب_الاعاده الامتحان الساعة كام؟"
+        ]
+      ],
+      "hints": [
+        "a new phone",
+        "concert tickets",
+        "a favourite series returning",
+        "exam results",
+        "a trip to the beach",
+        "a new kitten",
+        "the start of the holidays",
+        "a favourite team's match tonight",
+        "meeting a favourite singer",
+        "a birthday party",
+        "a parcel that arrived",
+        "the first day of Ramadan",
+        "a wedding in the family",
+        "a new car",
+        "an account that works again",
+        "snow in the city",
+        "a new game",
+        "dinner at a grandmother's house",
+        "a cousin's newborn baby",
+        "a day off",
+        "a new haircut",
+        "a graduation day",
+        "a signed football shirt",
+        "a picnic with friends",
+        "a new pair of shoes"
+      ]
+    },
+    "good_neg_words": {
+      "group": "C9",
+      "a": "POS",
+      "b": "NEU",
+      "target_pairs": 90,
+      "varieties": [
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa",
+        "egypt",
+        "gulf",
+        "levant",
+        "msa"
+      ],
+      "task": "Write a pair of tweets about the same subject.\nTweet A is a positive message (love, hope, gratitude, pride or reassurance) that contains negative words such as fear, hard, tired, defeat, crying or never, because these are denied, overcome or contrasted. The message as a whole is clearly positive.\nTweet B is about the same subject but only gives plain information or asks a question, with no praise, no hope and no feeling, so its sentiment is neutral.",
+      "source_ids": [
+        "s881ac35360585f6d",
+        "s4c1ea1121c8d0fe5",
+        "sa9c7e52f4fd0bfa4"
+      ],
+      "pairs": [
+        [
+          "قال الله تعالى{ وهو معكم أينما كُنتم }تكفي هذه الآية لتشعربطمأنينة قلبك وهدوء نفسك وسكون روحك لا تخف ولا تقلق.فالله معك في كل حين سبحانه وتعالى",
+          "قال الله تعالى { وهو معكم أينما كنتم } سورة الحديد، الآية 4"
+        ],
+        [
+          "ريال مدريد ..والله واحشني موترغم ان القادم صعبالا اني اعد الايام والدقايقلـ شوفة ..",
+          "ريال مدريد.. متى المباراة القادمة؟"
+        ],
+        [
+          "أنا بقعد أسأل جوجل أسئلة في منتهي الغباء وساعات بكتبله موضوع تعبير وبردو بلاقي إجابة وبلاقي ناس سألت نفس الأسئلة فبحمد ربنا والله #جوجل_الحب",
+          "أنا بقعد أسأل جوجل أسئلة وساعات بكتبله موضوع تعبير"
+        ]
+      ],
+      "hints": [
+        "recovering from an illness",
+        "a mother's support",
+        "passing a difficult exam",
+        "a team that came back after a loss",
+        "a friend in hard times",
+        "finishing a marathon",
+        "a patient teacher",
+        "quitting smoking",
+        "a long wait that ended",
+        "rebuilding a house",
+        "a first job after many rejections",
+        "a brother who never gives up",
+        "a small business after a crisis",
+        "a child's first steps",
+        "learning to swim as an adult",
+        "a nurse on the night shift",
+        "moving to a new city",
+        "a grandfather's advice",
+        "a promise between two friends",
+        "a farmer after a dry year",
+        "a stranger who helped",
+        "a surgery that went well",
+        "a shy student giving a speech",
+        "prayer in a hard moment",
+        "a love that lasted for years"
+      ]
+    }
+  }
+}

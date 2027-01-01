@@ -1,6 +1,6 @@
 {
   "_doc": "Dialect run registry for the 2,000-text MADAR MA1 runs (D-045), read by src.evaluation.summarize_dialect_runs --registry configs/dialect/runs_madar2kdev.json. Same layout as configs/dialect/runs.json; the runs repeat DR01-DR06 with only the real training data cut to a balanced 2,000 (400 per region, seed 42) and the same generated sets. 'folder_pattern' picks this registry's result folders; 'out_name', 'title', 'data_note' and 'baseline' set the summary file. Epoch by dev macro F1 (Ammar, 2026-12-23); the earlier training-loss 2k runs are in configs/dialect/runs_madar2k_trainloss.json. 'compare_to' in run_data names the run in the per-model table's comparison column (Ammar, 2026-12-24).",
-  "folder_pattern": "^dr\\d+_madar2kdev_",
+  "folder_pattern": "^dr0[1-6]_madar2kdev_",
   "out_name": "madar2k_summary",
   "title": "MADAR MA1 dialect scores, 2,000 real training texts (epoch by dev macro F1)",
   "data_note": "MA1 (D-043), 5 regions (EGY, GLF, IRQ, LEV, MGH), single label; real training data: a balanced 2,000 of MA1 train (400 per region, seed 42, D-045); dev 1,000, test 1,000 as in `madar_summary.md`. Synthetic sets: stratified 25% subsets of the 8,000-text runs' sets (DG01 / DG02 1,080 = 0.54 x real; DG03 / DG03-random 720 = 0.36 x real; `data/synthetic/dialect/*_madar2k_*.selected.jsonl`). Epoch chosen by dev macro F1 in every run (so dev scores are optimistic; test chose nothing).",

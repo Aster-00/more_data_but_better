@@ -1,0 +1,44 @@
+{
+  "set_name": "sng01_ar2k_fanar",
+  "condition": "open",
+  "generator": "QCRI/Fanar-1-9B-Instruct",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/sentiment/open_v1.json",
+  "varieties": [
+    "msa",
+    "egypt",
+    "gulf",
+    "levant"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "per_cell": 117,
+  "batch_size": 8,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "output": "data/synthetic/sentiment/sng01_ar2k_fanar.jsonl",
+  "_notes": "SNG01-2k (D-050): SG01 prompt + the class neurons of SV01-2k (2,001 real texts), setting ap_median (chosen by the rule; this generator passes the pilot gates). Prompt, sampling and batch size of sg01; 117 requests per variety x sentiment cell for 90 kept (1,080 = 0.54 x real).",
+  "neuron_steering": {
+    "neurons": "data/steering/sv01_ar2k_fanar_neurons_pertext/neurons.pt",
+    "method": "ap",
+    "intervention": "fix_median",
+    "alpha": 1.0,
+    "suppress_others": false,
+    "by_sentiment": {
+      "NEG": "NEG",
+      "NEU": "NEU",
+      "POS": "POS"
+    }
+  }
+}

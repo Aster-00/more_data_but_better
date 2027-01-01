@@ -1,0 +1,74 @@
+{
+  "run_name": "dng00_madar2k_aya",
+  "generator": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "varieties": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "sentiments": [
+    "any"
+  ],
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 48,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "judge_corpus": "MADAR",
+  "per_cell": 100,
+  "neurons": "data/steering/dv01_madar2k_aya_neurons_pertext/neurons.pt",
+  "template": "prompts/dialect/open_madar_v1.json",
+  "output_dir": "data/steering/dng00_madar2k_aya",
+  "settings": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "lape_a2",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 2
+    },
+    {
+      "name": "lape_a4",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 4
+    },
+    {
+      "name": "random_lape_a2",
+      "method": "random_lape",
+      "intervention": "scale",
+      "alpha": 2
+    },
+    {
+      "name": "ap_median",
+      "method": "ap",
+      "intervention": "fix_median"
+    },
+    {
+      "name": "lape_a2_suppress",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 2,
+      "suppress_others": true
+    }
+  ],
+  "_notes": "D-049. Vectors / neurons from the 2,000 real texts (DV01-2k); sampling and batch size of DG01; judge = the DR01 MARBERT seeds of the dialect quality rows. Neuron pilot, the prompt names the region, 500 texts per setting (100 per region). random_lape_a2 is a control and is never chosen."
+}

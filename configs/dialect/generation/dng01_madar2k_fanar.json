@@ -1,0 +1,44 @@
+{
+  "set_name": "dng01_madar2k_fanar",
+  "condition": "open",
+  "generator": "QCRI/Fanar-1-9B-Instruct",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/dialect/open_madar_v1.json",
+  "varieties": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "sentiments": [
+    "any"
+  ],
+  "per_cell": 281,
+  "batch_size": 8,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 48,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "output": "data/synthetic/dialect/dng01_madar2k_fanar.jsonl",
+  "_notes": "DNG01-2k (D-049): DG01 prompt (region named) + the LAPE neurons of the asked region x2. For this generator the setting is over the pilot's unknown-word gate (+6.2 points, limit +5); generated and trained on Ammar's decision, 2026-12-30. Prompt, sampling and batch size of dg01_madar_fanar.json; 281 requests per region for 216 kept (1,080 = 0.54 x 2,000 real), filter dialect_madar; vectors / neurons from the 2,000 real texts only (DV01-2k).",
+  "neuron_steering": {
+    "neurons": "data/steering/dv01_madar2k_fanar_neurons_pertext/neurons.pt",
+    "method": "lape",
+    "intervention": "scale",
+    "alpha": 2,
+    "by_sentiment": {
+      "EGY": "EGY",
+      "GLF": "GLF",
+      "IRQ": "IRQ",
+      "LEV": "LEV",
+      "MGH": "MGH"
+    }
+  }
+}

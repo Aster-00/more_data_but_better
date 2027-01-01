@@ -1,0 +1,225 @@
+{
+  "_doc": "Plan of queue_steer_madar2k_llm.sh (D-049, 2027-01-01). est_min = mean time of the same LLM's DR02-2k and DR04-2k runs. Chained after queue_steer_ar2k_llm.sh (first queue here).",
+  "runs_dir": "results/dialect/runs",
+  "logs_dir": "results/dialect/logs",
+  "drives": [
+    "C:/Thesis",
+    "D:/Thesis",
+    "E:/Thesis"
+  ],
+  "rest": {
+    "file": "results/dialect/queue_steer_madar2k.last_rest",
+    "every_hours": 20,
+    "rest_hours": 1
+  },
+  "queues": [
+    {
+      "name": "ArSarcasm 2k steered sets, LLM classifiers",
+      "log": "results/sentiment/queue_steer_ar2k_llm.log",
+      "epochs": 2,
+      "runs": [
+        {
+          "run": "sr15_ar2k_qwen3_aya_seed42",
+          "est_min": 22
+        },
+        {
+          "run": "sr17_ar2k_qwen3_aya_seed42",
+          "est_min": 22
+        },
+        {
+          "run": "sr15_ar2k_qwen3_fanar_seed42",
+          "est_min": 22
+        },
+        {
+          "run": "sr17_ar2k_qwen3_fanar_seed42",
+          "est_min": 22
+        },
+        {
+          "run": "sr15_ar2k_aya_qwen3_seed42",
+          "est_min": 25
+        },
+        {
+          "run": "sr17_ar2k_aya_qwen3_seed42",
+          "est_min": 25
+        },
+        {
+          "run": "sr15_ar2k_aya_fanar_seed42",
+          "est_min": 25
+        },
+        {
+          "run": "sr17_ar2k_aya_fanar_seed42",
+          "est_min": 25
+        },
+        {
+          "run": "sr15_ar2k_jais2_qwen3_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr17_ar2k_jais2_qwen3_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr15_ar2k_jais2_aya_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr17_ar2k_jais2_aya_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr15_ar2k_jais2_fanar_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr17_ar2k_jais2_fanar_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr15_ar2k_fanar_qwen3_seed42",
+          "est_min": 35
+        },
+        {
+          "run": "sr17_ar2k_fanar_qwen3_seed42",
+          "est_min": 35
+        },
+        {
+          "run": "sr15_ar2k_fanar_aya_seed42",
+          "est_min": 35
+        },
+        {
+          "run": "sr17_ar2k_fanar_aya_seed42",
+          "est_min": 35
+        },
+        {
+          "run": "sr15_ar2k_falcon_h1_qwen3_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr17_ar2k_falcon_h1_qwen3_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr15_ar2k_falcon_h1_aya_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr17_ar2k_falcon_h1_aya_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr15_ar2k_falcon_h1_fanar_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr17_ar2k_falcon_h1_fanar_seed42",
+          "est_min": 70
+        }
+      ],
+      "runs_dir": "results/sentiment/runs",
+      "logs_dir": "results/sentiment/logs"
+    },
+    {
+      "name": "LLM classifiers on the steered MADAR 2k sets (queue_steer_madar2k_llm.sh)",
+      "log": "results/dialect/queue_steer_madar2k_llm.log",
+      "epochs": 2,
+      "runs": [
+        {
+          "run": "dr07_madar2kdev_qwen3_aya_seed42",
+          "est_min": 14
+        },
+        {
+          "run": "dr08_madar2kdev_qwen3_aya_seed42",
+          "est_min": 14
+        },
+        {
+          "run": "dr07_madar2kdev_qwen3_fanar_seed42",
+          "est_min": 14
+        },
+        {
+          "run": "dr08_madar2kdev_qwen3_fanar_seed42",
+          "est_min": 14
+        },
+        {
+          "run": "dr07_madar2kdev_aya_fanar_seed42",
+          "est_min": 21
+        },
+        {
+          "run": "dr08_madar2kdev_aya_fanar_seed42",
+          "est_min": 21
+        },
+        {
+          "run": "dr07_madar2kdev_aya_qwen3_seed42",
+          "est_min": 21
+        },
+        {
+          "run": "dr08_madar2kdev_aya_qwen3_seed42",
+          "est_min": 21
+        },
+        {
+          "run": "dr07_madar2kdev_jais2_aya_seed42",
+          "est_min": 19
+        },
+        {
+          "run": "dr08_madar2kdev_jais2_aya_seed42",
+          "est_min": 19
+        },
+        {
+          "run": "dr07_madar2kdev_jais2_fanar_seed42",
+          "est_min": 19
+        },
+        {
+          "run": "dr08_madar2kdev_jais2_fanar_seed42",
+          "est_min": 19
+        },
+        {
+          "run": "dr07_madar2kdev_jais2_qwen3_seed42",
+          "est_min": 19
+        },
+        {
+          "run": "dr08_madar2kdev_jais2_qwen3_seed42",
+          "est_min": 19
+        },
+        {
+          "run": "dr07_madar2kdev_fanar_aya_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "dr08_madar2kdev_fanar_aya_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "dr07_madar2kdev_fanar_qwen3_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "dr08_madar2kdev_fanar_qwen3_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "dr07_madar2kdev_falcon_h1_aya_seed42",
+          "est_min": 82
+        },
+        {
+          "run": "dr08_madar2kdev_falcon_h1_aya_seed42",
+          "est_min": 82
+        },
+        {
+          "run": "dr07_madar2kdev_falcon_h1_fanar_seed42",
+          "est_min": 82
+        },
+        {
+          "run": "dr08_madar2kdev_falcon_h1_fanar_seed42",
+          "est_min": 82
+        },
+        {
+          "run": "dr07_madar2kdev_falcon_h1_qwen3_seed42",
+          "est_min": 82
+        },
+        {
+          "run": "dr08_madar2kdev_falcon_h1_qwen3_seed42",
+          "est_min": 82
+        }
+      ]
+    }
+  ]
+}

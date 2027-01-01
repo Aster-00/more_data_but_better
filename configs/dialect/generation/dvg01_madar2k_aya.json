@@ -1,0 +1,46 @@
+{
+  "set_name": "dvg01_madar2k_aya",
+  "condition": "open",
+  "generator": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "template": "prompts/dialect/open_madar_v1.json",
+  "varieties": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "sentiments": [
+    "any"
+  ],
+  "per_cell": 281,
+  "batch_size": 8,
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 48,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "output": "data/synthetic/dialect/dvg01_madar2k_aya.jsonl",
+  "_notes": "DVG01-2k (D-049): DG01 prompt (region named) + the region vector at the layer and alpha chosen by the pilot DVGP-2k. Prompt, sampling and batch size of dg01_madar_aya.json; 281 requests per region for 216 kept (1,080 = 0.54 x 2,000 real), filter dialect_madar; vectors / neurons from the 2,000 real texts only (DV01-2k).",
+  "steering": {
+    "vectors": "data/steering/dv01_madar2k_aya/vectors.pt",
+    "mode": "per_dialect",
+    "layer": 21,
+    "alpha": 0.1,
+    "strength": "equal",
+    "token_budget": null,
+    "by_sentiment": {
+      "EGY": "egy",
+      "GLF": "glf",
+      "IRQ": "irq",
+      "LEV": "lev",
+      "MGH": "mgh"
+    }
+  }
+}

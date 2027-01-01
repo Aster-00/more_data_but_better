@@ -1,0 +1,68 @@
+{
+  "run_name": "sng00_ar2k_qwen3",
+  "generator": "Qwen/Qwen3-8B",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "varieties": [
+    "msa",
+    "egypt",
+    "gulf",
+    "levant"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "judge_corpus": "ArSarcasm-v2",
+  "per_cell": 42,
+  "neurons": "data/steering/sv01_ar2k_qwen3_neurons_pertext/neurons.pt",
+  "template": "prompts/sentiment/open_v1.json",
+  "output_dir": "data/steering/sng00_ar2k_qwen3",
+  "settings": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "lape_a2",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 2
+    },
+    {
+      "name": "lape_a4",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 4
+    },
+    {
+      "name": "random_lape_a2",
+      "method": "random_lape",
+      "intervention": "scale",
+      "alpha": 2
+    },
+    {
+      "name": "ap_median",
+      "method": "ap",
+      "intervention": "fix_median"
+    },
+    {
+      "name": "lape_a2_suppress",
+      "method": "lape",
+      "intervention": "scale",
+      "alpha": 2,
+      "suppress_others": true
+    }
+  ],
+  "_notes": "D-050. Vectors / neurons from the 2,001 real texts only (SV01-2k); prompt style, sampling and batch size of SG01; judge = the SR01 MARBERT seeds of the quality rows (trained on all of S1 train). Dev and test are not read. Neuron pilot, the prompt names the sentiment, 504 texts per setting; the settings of the MADAR 2k pilot. random_lape_a2 is a control and is never chosen."
+}

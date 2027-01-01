@@ -1,0 +1,63 @@
+{
+  "run_name": "dvm1_madar2k_fanar",
+  "stage": "screen",
+  "generator": "QCRI/Fanar-1-9B-Instruct",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "varieties": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "sentiments": [
+    "any"
+  ],
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 48,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "judge_corpus": "MADAR",
+  "per_cell": 40,
+  "vectors": "data/steering/dv01_madar2k_fanar/vectors.pt",
+  "mode": "per_dialect",
+  "strength": "equal",
+  "alpha": null,
+  "token_budget": null,
+  "condition": "open",
+  "skip_layers": [],
+  "kl": {
+    "prompts": "prompts/dialect/kl_neutral_madar_v1.json",
+    "mode": "add",
+    "max_kl": 0.1
+  },
+  "template": "prompts/dialect/open_madar_nolabel_v1.json",
+  "layers": {
+    "below_depth": 0.8
+  },
+  "calibration": {
+    "layer": 21,
+    "alphas": [
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ]
+  },
+  "output_dir": "data/steering/dvm1_madar2k_fanar",
+  "_notes": "D-049. Vectors / neurons from the 2,000 real texts (DV01-2k); sampling and batch size of DG01; judge = the DR01 MARBERT seeds of the dialect quality rows. Method 1 screen, no region in the prompt, 200 texts per layer (40 per region); alpha on the command line (own folder _alpha<a>)."
+}

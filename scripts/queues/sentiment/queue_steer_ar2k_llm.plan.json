@@ -1,0 +1,120 @@
+{
+  "_doc": "Plan of queue_steer_ar2k_llm.sh (D-050). est_min from the LLM runs of SR02-2k / SR04-2k in queue_ar2k.log.",
+  "runs_dir": "results/sentiment/runs",
+  "logs_dir": "results/sentiment/logs",
+  "drives": [
+    "C:/Thesis",
+    "D:/Thesis",
+    "E:/Thesis"
+  ],
+  "rest": {
+    "file": "results/sentiment/queue_steer_ar2k_llm.last_rest",
+    "every_hours": 20,
+    "rest_hours": 1
+  },
+  "queues": [
+    {
+      "name": "ArSarcasm 2k steered sets, LLM classifiers",
+      "log": "results/sentiment/queue_steer_ar2k_llm.log",
+      "epochs": 2,
+      "runs": [
+        {
+          "run": "sr15_ar2k_qwen3_aya_seed42",
+          "est_min": 22
+        },
+        {
+          "run": "sr17_ar2k_qwen3_aya_seed42",
+          "est_min": 22
+        },
+        {
+          "run": "sr15_ar2k_qwen3_fanar_seed42",
+          "est_min": 22
+        },
+        {
+          "run": "sr17_ar2k_qwen3_fanar_seed42",
+          "est_min": 22
+        },
+        {
+          "run": "sr15_ar2k_aya_qwen3_seed42",
+          "est_min": 25
+        },
+        {
+          "run": "sr17_ar2k_aya_qwen3_seed42",
+          "est_min": 25
+        },
+        {
+          "run": "sr15_ar2k_aya_fanar_seed42",
+          "est_min": 25
+        },
+        {
+          "run": "sr17_ar2k_aya_fanar_seed42",
+          "est_min": 25
+        },
+        {
+          "run": "sr15_ar2k_jais2_qwen3_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr17_ar2k_jais2_qwen3_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr15_ar2k_jais2_aya_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr17_ar2k_jais2_aya_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr15_ar2k_jais2_fanar_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr17_ar2k_jais2_fanar_seed42",
+          "est_min": 42
+        },
+        {
+          "run": "sr15_ar2k_fanar_qwen3_seed42",
+          "est_min": 35
+        },
+        {
+          "run": "sr17_ar2k_fanar_qwen3_seed42",
+          "est_min": 35
+        },
+        {
+          "run": "sr15_ar2k_fanar_aya_seed42",
+          "est_min": 35
+        },
+        {
+          "run": "sr17_ar2k_fanar_aya_seed42",
+          "est_min": 35
+        },
+        {
+          "run": "sr15_ar2k_falcon_h1_qwen3_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr17_ar2k_falcon_h1_qwen3_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr15_ar2k_falcon_h1_aya_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr17_ar2k_falcon_h1_aya_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr15_ar2k_falcon_h1_fanar_seed42",
+          "est_min": 70
+        },
+        {
+          "run": "sr17_ar2k_falcon_h1_fanar_seed42",
+          "est_min": 70
+        }
+      ]
+    }
+  ]
+}

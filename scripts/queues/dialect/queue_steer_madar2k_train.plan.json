@@ -1,0 +1,592 @@
+{
+  "_doc": "Plan of queue_steer_madar2k_train.sh (D-049, 2026-12-30). est_min from the pilots and the DR02-2k runs.",
+  "runs_dir": "results/dialect/runs",
+  "logs_dir": "results/dialect/logs",
+  "drives": [
+    "C:/Thesis",
+    "D:/Thesis",
+    "E:/Thesis"
+  ],
+  "rest": {
+    "file": "results/dialect/queue_steer_madar2k.last_rest",
+    "every_hours": 20,
+    "rest_hours": 1
+  },
+  "queues": [
+    {
+      "name": "MADAR 2k steered sets (queue_steer_madar2k_train.sh)",
+      "log": "results/dialect/queue_steer_madar2k_train.log",
+      "epochs": 3,
+      "runs": [
+        {
+          "run": "gen_dvg01_madar2k_aya",
+          "est_min": 14,
+          "done_file": "data/synthetic/dialect/dvg01_madar2k_aya.selected.jsonl",
+          "progress": {
+            "file": "data/synthetic/dialect/dvg01_madar2k_aya.jsonl",
+            "total": 1405
+          }
+        },
+        {
+          "run": "gen_dvg01_madar2k_fanar",
+          "est_min": 18,
+          "done_file": "data/synthetic/dialect/dvg01_madar2k_fanar.selected.jsonl",
+          "progress": {
+            "file": "data/synthetic/dialect/dvg01_madar2k_fanar.jsonl",
+            "total": 1405
+          }
+        },
+        {
+          "run": "gen_dvg01_madar2k_qwen3",
+          "est_min": 11,
+          "done_file": "data/synthetic/dialect/dvg01_madar2k_qwen3.selected.jsonl",
+          "progress": {
+            "file": "data/synthetic/dialect/dvg01_madar2k_qwen3.jsonl",
+            "total": 1405
+          }
+        },
+        {
+          "run": "gen_dng01_madar2k_aya",
+          "est_min": 14,
+          "done_file": "data/synthetic/dialect/dng01_madar2k_aya.selected.jsonl",
+          "progress": {
+            "file": "data/synthetic/dialect/dng01_madar2k_aya.jsonl",
+            "total": 1405
+          }
+        },
+        {
+          "run": "gen_dng01_madar2k_fanar",
+          "est_min": 18,
+          "done_file": "data/synthetic/dialect/dng01_madar2k_fanar.selected.jsonl",
+          "progress": {
+            "file": "data/synthetic/dialect/dng01_madar2k_fanar.jsonl",
+            "total": 1405
+          }
+        },
+        {
+          "run": "gen_dng01_madar2k_qwen3",
+          "est_min": 11,
+          "done_file": "data/synthetic/dialect/dng01_madar2k_qwen3.selected.jsonl",
+          "progress": {
+            "file": "data/synthetic/dialect/dng01_madar2k_qwen3.jsonl",
+            "total": 1405
+          }
+        },
+        {
+          "run": "quality_dvg01_madar2k",
+          "est_min": 3,
+          "done_file": "results/quality/dialect/dvg01_madar2k_quality_n720.json"
+        },
+        {
+          "run": "quality_dng01_madar2k",
+          "est_min": 3,
+          "done_file": "results/quality/dialect/dng01_madar2k_quality_n720.json"
+        },
+        {
+          "run": "dr07_madar2kdev_marbertv2_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbertv2_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbertv2_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbertv2_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbertv2_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbertv2_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arabertv02_twitter_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arabertv02_twitter_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arabertv02_twitter_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arabertv02_twitter_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arabertv02_twitter_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arabertv02_twitter_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbert_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbert_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbert_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbert_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbert_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbert_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_mix_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_mix_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_mix_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_mix_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_mix_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_mix_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_da_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_da_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_da_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_da_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_da_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_da_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbert_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbert_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbert_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbert_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbert_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbert_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbertv2_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbertv2_aya_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbertv2_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbertv2_fanar_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbertv2_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbertv2_qwen3_seed42",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbertv2_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbertv2_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbertv2_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbertv2_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbertv2_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbertv2_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arabertv02_twitter_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arabertv02_twitter_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arabertv02_twitter_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arabertv02_twitter_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arabertv02_twitter_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arabertv02_twitter_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbert_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbert_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbert_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbert_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbert_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbert_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_mix_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_mix_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_mix_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_mix_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_mix_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_mix_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_da_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_da_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_da_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_da_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_da_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_da_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbert_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbert_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbert_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbert_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbert_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbert_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbertv2_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbertv2_aya_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbertv2_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbertv2_fanar_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbertv2_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbertv2_qwen3_seed43",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbertv2_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbertv2_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbertv2_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbertv2_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbertv2_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbertv2_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arabertv02_twitter_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arabertv02_twitter_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arabertv02_twitter_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arabertv02_twitter_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arabertv02_twitter_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arabertv02_twitter_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbert_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbert_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbert_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbert_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_marbert_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_marbert_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_mix_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_mix_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_mix_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_mix_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_mix_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_mix_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_da_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_da_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_da_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_da_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_camelbert_da_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_camelbert_da_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbert_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbert_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbert_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbert_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbert_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbert_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbertv2_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbertv2_aya_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbertv2_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbertv2_fanar_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr07_madar2kdev_arbertv2_qwen3_seed44",
+          "est_min": 1.2
+        },
+        {
+          "run": "dr08_madar2kdev_arbertv2_qwen3_seed44",
+          "est_min": 1.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "_doc": "Registry of the ArSarcasm-v2 runs with 2,001 real training texts (D-046), read by src.evaluation.summarize_dialect_runs --registry configs/sentiment/runs_ar2k.json (same layout as configs/dialect/runs_madar2kdev.json). src.sentiment.summarize_runs skips these folders (_ar2k_).",
   "runs_dir": "results/sentiment/runs",
-  "folder_pattern": "^sr\\d+_ar2k_",
+  "folder_pattern": "^sr0[1-9]_ar2k_",
   "out_dir": "docs/sentiment/tables",
   "out_name": "arsarcasm2k_summary",
   "title": "ArSarcasm-v2 sentiment scores, 2,000 real training texts (epoch by dev macro F1)",

@@ -1,0 +1,32 @@
+{
+  "id": "dialect_open_madar_nolabel_v1",
+  "version": 1,
+  "condition": "open",
+  "description": "open_madar_v1 without the region, for the Method 1 layer screen (the region must come from the steering vector). The prompt asks for spoken dialect but names none. DRAFT for Ammar's review.",
+  "system": "You are a native speaker of Arabic dialects who writes down short things people say in everyday and travel situations: at a hotel, a restaurant, a shop, an airport, in a taxi, at the doctor, or when asking for directions or help.",
+  "user": "Write one short sentence in spoken Arabic dialect, as someone would say it in an everyday or travel situation. Use an everyday spoken dialect, not Modern Standard Arabic.\nWrite it in Arabic script only, with no English or French words.\nOutput only the sentence itself, on one line, with no quotes, translation or explanation.",
+  "options": {
+    "variety": {
+      "EGY": {
+        "name": "",
+        "instruction": ""
+      },
+      "GLF": {
+        "name": "",
+        "instruction": ""
+      },
+      "IRQ": {
+        "name": "",
+        "instruction": ""
+      },
+      "LEV": {
+        "name": "",
+        "instruction": ""
+      },
+      "MGH": {
+        "name": "",
+        "instruction": ""
+      }
+    }
+  }
+}

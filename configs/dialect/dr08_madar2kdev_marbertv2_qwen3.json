@@ -1,0 +1,33 @@
+{
+  "run_name": "dr08_madar2kdev_marbertv2_qwen3_seed42",
+  "condition": "real_plus_open_synthetic",
+  "train_data": "data/processed/dialect/madar_train_2000.jsonl",
+  "dev_data": "data/processed/dialect/madar_dev.jsonl",
+  "test_data": "data/processed/dialect/madar_test.jsonl",
+  "text_field": "text",
+  "label_field": "dialect",
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "runs_dir": "results/dialect/runs",
+  "model": "UBC-NLP/MARBERTv2",
+  "seed": 42,
+  "max_length": 128,
+  "batch_size": 24,
+  "epochs": 3,
+  "learning_rate": 5e-05,
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.01,
+  "dropout": 0.3,
+  "freeze_layers": 8,
+  "fp16": true,
+  "patience": 2,
+  "limit": null,
+  "epoch_selection": "dev_macro_f1",
+  "_notes": "DR08-2k (D-049): dr02_madar2kdev_marbertv2_qwen3.json with only the synthetic set changed to the neuron-steered set DNG01-2k (1,080 texts, 216 per region). Same real data, dev, test and recipe; epoch by dev macro F1.",
+  "synthetic_data": "data/synthetic/dialect/dng01_madar2k_qwen3.selected.jsonl"
+}

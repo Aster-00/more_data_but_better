@@ -1,0 +1,47 @@
+{
+  "run_name": "svgp_ar2k_qwen3",
+  "stage": "pilot",
+  "generator": "Qwen/Qwen3-8B",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "varieties": [
+    "msa",
+    "egypt",
+    "gulf",
+    "levant"
+  ],
+  "sentiments": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "judge_corpus": "ArSarcasm-v2",
+  "per_cell": 42,
+  "vectors": "data/steering/sv01_ar2k_qwen3/vectors.pt",
+  "mode": "per_dialect",
+  "strength": "equal",
+  "alpha": null,
+  "token_budget": null,
+  "condition": "open",
+  "skip_layers": [],
+  "kl": {
+    "prompts": "prompts/sentiment/kl_neutral_v1.json",
+    "mode": "add",
+    "max_kl": 0.1
+  },
+  "template": "prompts/sentiment/open_v1.json",
+  "with_label": true,
+  "layers": [],
+  "output_dir": "data/steering/svgp_ar2k_qwen3",
+  "_notes": "D-050. Vectors / neurons from the 2,001 real texts only (SV01-2k); prompt style, sampling and batch size of SG01; judge = the SR01 MARBERT seeds of the quality rows (trained on all of S1 train). Dev and test are not read. With-label vector pilot (prompt names the sentiment + vector; the trained condition), 504 texts per cell (42 per variety x sentiment); layers from the screen (command line), alpha 0.1 / 0.2 / 0.4."
+}

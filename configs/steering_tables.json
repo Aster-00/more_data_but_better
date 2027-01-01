@@ -1,0 +1,65 @@
+{
+  "_doc": "Datasets with classifiers trained on steered sets, read by src.evaluation.steering_tables. One combined table per dataset goes into docs/sentiment/neuron-chron.md. 'real' and each column's 'bert' / 'llm' are run-folder prefixes: <prefix>_<classifier>[_<generator>]_seed<N>. The first column is the reference of every change in brackets. 'other_size': the set does not have the same number of generated texts, so it is never bold.",
+  "chron": "docs/sentiment/neuron-chron.md",
+  "csv": "docs/tables/steering_comparison.csv",
+  "datasets": [
+    {
+      "key": "arsarcasm2k", "title": "ArSarcasm-v2, 2,001 real texts (D-046, D-050)",
+      "runs_dir": "results/sentiment/runs", "metric": "f1_pn", "label": "Test F1-PN",
+      "real": {"bert": "sr01_ar2k", "llm": "sr01_ar2k"},
+      "columns": [
+        {"name": "Few-shot (SR04-2k)", "bert": "sr04_ar2k", "llm": "sr04_ar2k"},
+        {"name": "Plain (SR02-2k)", "bert": "sr02_ar2k", "llm": "sr02_ar2k"},
+        {"name": "Vector (SR15-2k)", "bert": "sr15_ar2k", "llm": "sr15_ar2k"},
+        {"name": "Neurons (SR17-2k)", "bert": "sr17_ar2k", "llm": "sr17_ar2k"},
+        {"name": "Random pairs (SR06-2k)", "bert": "sr06_ar2k"}
+      ],
+      "notes": ["Every set has 1,080 generated texts. Random pairs (SG03-random) have a different class mix: half of the texts are NEU."]
+    },
+    {
+      "key": "eesa", "title": "EESA, 2,463 real texts (D-036, D-041)",
+      "runs_dir": "results/sentiment/runs", "metric": "accuracy", "label": "Test micro F1",
+      "fewer_seeds": {"sr09r_eesa_marbert_fanar": [42, 44]},
+      "real": {"bert": "sr05_eesa", "llm": "sr01_eesa"},
+      "columns": [
+        {"name": "Few-shot, random examples (SR06-random)", "bert": "sr06r_eesa", "llm": "sr04r_eesa"},
+        {"name": "Plain (SR05)", "bert": "sr05_eesa", "llm": "sr02_eesa"},
+        {"name": "Vector, NEU layer (SR15)", "bert": "sr15_eesa"},
+        {"name": "Neurons, LAPE x2 (SR17)", "bert": "sr17_eesa"},
+        {"name": "Vector, NEG layer (SR16)", "bert": "sr16_eesa", "generators": ["qwen3"]},
+        {"name": "Neurons, AP median (SR18)", "bert": "sr18_eesa"},
+        {"name": "Neurons, LAPE x2 + suppression (SR19)", "bert": "sr19_eesa", "generators": ["qwen3"]},
+        {"name": "Few-shot, targeted (SR06)", "bert": "sr06_eesa", "llm": "sr04_eesa"},
+        {"name": "No matrix language named (SR08-NM)", "bert": "sr08nm_eesa"},
+        {"name": "Egyptian matrix, prompt v2 (SR08-DM)", "bert": "sr08dm_eesa", "generators": ["qwen3"]},
+        {"name": "Egyptian matrix, prompt v3 (SR08-DM3)", "bert": "sr08dm3_eesa"},
+        {"name": "English matrix (SR08-EM)", "bert": "sr08em_eesa"},
+        {"name": "Dislike comments, targeted (SR09) †", "bert": "sr09_eesa", "other_size": true},
+        {"name": "Dislike comments, random (SR09-random) †", "bert": "sr09r_eesa", "other_size": true}
+      ],
+      "notes": [
+        "Every set has 1,320 generated texts, except † with 2,640 (NEG and NEU only).",
+        "The BERT rows are the 8-epoch runs, the recipe of the steered runs. The LLM rows are the 2-epoch runs (real only SR01-EESA, plain SR02-EESA, random few-shot SR04-random-EESA, targeted few-shot SR04-EESA); no LLM classifier was trained on a steered EESA set.",
+        "The targeted few-shot set and the targeted dislike comments use EESA dev texts as examples (dev-contaminated); the random-example set is therefore the few-shot reference here.",
+        "‡: seeds 42 and 44 only; the seed-43 run was aborted on 2026-11-17 and not repeated."
+      ]
+    },
+    {
+      "key": "madar2k", "title": "MADAR MA1 dialect, 2,000 real texts (D-045, D-049)",
+      "runs_dir": "results/dialect/runs", "metric": "macro_f1", "label": "Test macro F1",
+      "real": {"bert": "dr01_madar2kdev", "llm": "dr01_madar2kdev"},
+      "columns": [
+        {"name": "Few-shot (DR04-2k)", "bert": "dr04_madar2kdev", "llm": "dr04_madar2kdev"},
+        {"name": "Plain (DR02-2k)", "bert": "dr02_madar2kdev", "llm": "dr02_madar2kdev"},
+        {"name": "Vector (DR07-2k)", "bert": "dr07_madar2kdev", "llm": "dr07_madar2kdev"},
+        {"name": "Neurons (DR08-2k)", "bert": "dr08_madar2kdev", "llm": "dr08_madar2kdev"},
+        {"name": "Targeted pairs (DR05-2k) †", "bert": "dr05_madar2kdev", "other_size": true},
+        {"name": "Random pairs (DR06-2k) †", "bert": "dr06_madar2kdev", "other_size": true}
+      ],
+      "notes": [
+        "Every set has 1,080 generated texts, except † with 720.",
+        "The neuron sets of Fanar and Qwen3 were over the pilot's limit for unknown words (D-049)."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "_doc": "Registry of the steered ArSarcasm 2k runs (D-050), read by src.evaluation.summarize_dialect_runs --registry configs/sentiment/runs_ar2k_steer.json. Separate from runs_ar2k.json so that the Holm adjustment of the SR01-SR06 comparisons stays as reported; SR01-2k and SR02-2k are the same finished runs. The four comparisons were fixed before any pilot.",
+  "runs_dir": "results/sentiment/runs",
+  "out_dir": "docs/sentiment/tables",
+  "classes": [
+    "NEG",
+    "NEU",
+    "POS"
+  ],
+  "class_word": "class",
+  "metric": "f1_pn",
+  "metric_label": "F1-PN",
+  "metric_note": "**F1-PN** (mean F1 of POS and NEG, the WANLP 2021 metric) is the main score; macro F1 over NEG / NEU / POS is shown next to it. Scores are mean ± std over seeds; a model with 1 seed has no spread and is not a result on its own.",
+  "folder_pattern": "^sr(01|02|15|17)_ar2k_",
+  "out_name": "arsarcasm2k_steering_summary",
+  "title": "ArSarcasm-v2 sentiment, 2,000 real training texts: vector- and neuron-steered sets",
+  "data_note": "Real data, dev, test and recipe as in `arsarcasm2k_summary.md` (D-046). Steered sets (D-050): 1,080 texts per generator, 90 per variety x sentiment cell, SG01 prompt. SG01 here is the 18% subset of the full-size set.",
+  "model_table_note": "Dev chose the epoch, so dev scores are optimistic; test chose nothing.",
+  "baseline": "SR01-2k",
+  "runs": {
+    "SR01-2k": "Real only (condition 1): the balanced 2,001-text subset of S1 train (data/processed/sentiment/arsarcasm_v2_train2k.jsonl). 7 BERTs and 5 LLM classifiers, recipes of SR01, seeds 42/43/44.",
+    "SR02-2k": "Real (2,001) + a stratified 18% of SR02's SG01 set (open zero-shot; 1,080 texts = 0.54 x real, 90 per variety x sentiment cell) of one generator. 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only, never on their own generator's set.",
+    "SR15-2k": "Real (2,001) + SVG02-2k (SG01 prompt + class vector at the piloted layer and alpha; 1,080 texts) of one generator. 7 BERTs x seeds 42/43/44. LLM classifiers seed 42 only, never on their own generator's set.",
+    "SR17-2k": "Real (2,001) + SNG01-2k (SG01 prompt + the class neurons, setting from the pilot; 1,080 texts) of one generator. 7 BERTs x seeds 42/43/44. LLM classifiers seed 42 only, never on their own generator's set."
+  },
+  "run_data": {
+    "SR02-2k": {
+      "generation": "SG01",
+      "compare_to": "SR01-2k"
+    },
+    "SR15-2k": {
+      "generation": "SVG02",
+      "compare_to": "SR02-2k"
+    },
+    "SR17-2k": {
+      "generation": "SNG01",
+      "compare_to": "SR02-2k"
+    }
+  },
+  "quality": [
+    {
+      "set": "SG01-2k",
+      "file": "results/quality/sentiment/sg01_ar2k_quality.json"
+    },
+    {
+      "set": "SVG02-2k",
+      "file": "results/quality/sentiment/svg02_ar2k_quality.json"
+    },
+    {
+      "set": "SNG01-2k",
+      "file": "results/quality/sentiment/sng01_ar2k_quality.json"
+    }
+  ],
+  "not_results": [],
+  "comparisons": [
+    {
+      "a": "SR15-2k",
+      "b": "SR02-2k",
+      "question": "Vector steering vs the same prompt unsteered, same size: better data at equal quantity? (main)"
+    },
+    {
+      "a": "SR17-2k",
+      "b": "SR02-2k",
+      "question": "Neuron steering vs the same prompt unsteered, same size: better data at equal quantity? (main)"
+    },
+    {
+      "a": "SR15-2k",
+      "b": "SR01-2k",
+      "question": "Does the vector-steered set help over real only?"
+    },
+    {
+      "a": "SR17-2k",
+      "b": "SR01-2k",
+      "question": "Does the neuron-steered set help over real only?"
+    }
+  ],
+  "members": {
+    "sr01_ar2k_arabertv02_twitter": {
+      "run": "SR01-2k",
+      "model": "arabertv02_twitter"
+    },
+    "sr01_ar2k_arbert": {
+      "run": "SR01-2k",
+      "model": "arbert"
+    },
+    "sr01_ar2k_arbertv2": {
+      "run": "SR01-2k",
+      "model": "arbertv2"
+    },
+    "sr01_ar2k_camelbert_da": {
+      "run": "SR01-2k",
+      "model": "camelbert_da"
+    },
+    "sr01_ar2k_camelbert_mix": {
+      "run": "SR01-2k",
+      "model": "camelbert_mix"
+    },
+    "sr01_ar2k_marbert": {
+      "run": "SR01-2k",
+      "model": "marbert"
+    },
+    "sr01_ar2k_marbertv2": {
+      "run": "SR01-2k",
+      "model": "marbertv2"
+    },
+    "sr02_ar2k_arabertv02_twitter_aya": {
+      "run": "SR02-2k",
+      "model": "arabertv02_twitter_aya"
+    },
+    "sr02_ar2k_arabertv02_twitter_fanar": {
+      "run": "SR02-2k",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "sr02_ar2k_arabertv02_twitter_qwen3": {
+      "run": "SR02-2k",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr02_ar2k_arbert_aya": {
+      "run": "SR02-2k",
+      "model": "arbert_aya"
+    },
+    "sr02_ar2k_arbert_fanar": {
+      "run": "SR02-2k",
+      "model": "arbert_fanar"
+    },
+    "sr02_ar2k_arbert_qwen3": {
+      "run": "SR02-2k",
+      "model": "arbert_qwen3"
+    },
+    "sr02_ar2k_arbertv2_aya": {
+      "run": "SR02-2k",
+      "model": "arbertv2_aya"
+    },
+    "sr02_ar2k_arbertv2_fanar": {
+      "run": "SR02-2k",
+      "model": "arbertv2_fanar"
+    },
+    "sr02_ar2k_arbertv2_qwen3": {
+      "run": "SR02-2k",
+      "model": "arbertv2_qwen3"
+    },
+    "sr02_ar2k_camelbert_da_aya": {
+      "run": "SR02-2k",
+      "model": "camelbert_da_aya"
+    },
+    "sr02_ar2k_camelbert_da_fanar": {
+      "run": "SR02-2k",
+      "model": "camelbert_da_fanar"
+    },
+    "sr02_ar2k_camelbert_da_qwen3": {
+      "run": "SR02-2k",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr02_ar2k_camelbert_mix_aya": {
+      "run": "SR02-2k",
+      "model": "camelbert_mix_aya"
+    },
+    "sr02_ar2k_camelbert_mix_fanar": {
+      "run": "SR02-2k",
+      "model": "camelbert_mix_fanar"
+    },
+    "sr02_ar2k_camelbert_mix_qwen3": {
+      "run": "SR02-2k",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr02_ar2k_marbert_aya": {
+      "run": "SR02-2k",
+      "model": "marbert_aya"
+    },
+    "sr02_ar2k_marbert_fanar": {
+      "run": "SR02-2k",
+      "model": "marbert_fanar"
+    },
+    "sr02_ar2k_marbert_qwen3": {
+      "run": "SR02-2k",
+      "model": "marbert_qwen3"
+    },
+    "sr02_ar2k_marbertv2_aya": {
+      "run": "SR02-2k",
+      "model": "marbertv2_aya"
+    },
+    "sr02_ar2k_marbertv2_fanar": {
+      "run": "SR02-2k",
+      "model": "marbertv2_fanar"
+    },
+    "sr02_ar2k_marbertv2_qwen3": {
+      "run": "SR02-2k",
+      "model": "marbertv2_qwen3"
+    },
+    "sr15_ar2k_marbertv2_aya": {
+      "run": "SR15-2k",
+      "model": "marbertv2_aya"
+    },
+    "sr17_ar2k_marbertv2_aya": {
+      "run": "SR17-2k",
+      "model": "marbertv2_aya"
+    },
+    "sr15_ar2k_marbertv2_fanar": {
+      "run": "SR15-2k",
+      "model": "marbertv2_fanar"
+    },
+    "sr17_ar2k_marbertv2_fanar": {
+      "run": "SR17-2k",
+      "model": "marbertv2_fanar"
+    },
+    "sr15_ar2k_marbertv2_qwen3": {
+      "run": "SR15-2k",
+      "model": "marbertv2_qwen3"
+    },
+    "sr17_ar2k_marbertv2_qwen3": {
+      "run": "SR17-2k",
+      "model": "marbertv2_qwen3"
+    },
+    "sr15_ar2k_arabertv02_twitter_aya": {
+      "run": "SR15-2k",
+      "model": "arabertv02_twitter_aya"
+    },
+    "sr17_ar2k_arabertv02_twitter_aya": {
+      "run": "SR17-2k",
+      "model": "arabertv02_twitter_aya"
+    },
+    "sr15_ar2k_arabertv02_twitter_fanar": {
+      "run": "SR15-2k",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "sr17_ar2k_arabertv02_twitter_fanar": {
+      "run": "SR17-2k",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "sr15_ar2k_arabertv02_twitter_qwen3": {
+      "run": "SR15-2k",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr17_ar2k_arabertv02_twitter_qwen3": {
+      "run": "SR17-2k",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "sr15_ar2k_marbert_aya": {
+      "run": "SR15-2k",
+      "model": "marbert_aya"
+    },
+    "sr17_ar2k_marbert_aya": {
+      "run": "SR17-2k",
+      "model": "marbert_aya"
+    },
+    "sr15_ar2k_marbert_fanar": {
+      "run": "SR15-2k",
+      "model": "marbert_fanar"
+    },
+    "sr17_ar2k_marbert_fanar": {
+      "run": "SR17-2k",
+      "model": "marbert_fanar"
+    },
+    "sr15_ar2k_marbert_qwen3": {
+      "run": "SR15-2k",
+      "model": "marbert_qwen3"
+    },
+    "sr17_ar2k_marbert_qwen3": {
+      "run": "SR17-2k",
+      "model": "marbert_qwen3"
+    },
+    "sr15_ar2k_camelbert_mix_aya": {
+      "run": "SR15-2k",
+      "model": "camelbert_mix_aya"
+    },
+    "sr17_ar2k_camelbert_mix_aya": {
+      "run": "SR17-2k",
+      "model": "camelbert_mix_aya"
+    },
+    "sr15_ar2k_camelbert_mix_fanar": {
+      "run": "SR15-2k",
+      "model": "camelbert_mix_fanar"
+    },
+    "sr17_ar2k_camelbert_mix_fanar": {
+      "run": "SR17-2k",
+      "model": "camelbert_mix_fanar"
+    },
+    "sr15_ar2k_camelbert_mix_qwen3": {
+      "run": "SR15-2k",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr17_ar2k_camelbert_mix_qwen3": {
+      "run": "SR17-2k",
+      "model": "camelbert_mix_qwen3"
+    },
+    "sr15_ar2k_camelbert_da_aya": {
+      "run": "SR15-2k",
+      "model": "camelbert_da_aya"
+    },
+    "sr17_ar2k_camelbert_da_aya": {
+      "run": "SR17-2k",
+      "model": "camelbert_da_aya"
+    },
+    "sr15_ar2k_camelbert_da_fanar": {
+      "run": "SR15-2k",
+      "model": "camelbert_da_fanar"
+    },
+    "sr17_ar2k_camelbert_da_fanar": {
+      "run": "SR17-2k",
+      "model": "camelbert_da_fanar"
+    },
+    "sr15_ar2k_camelbert_da_qwen3": {
+      "run": "SR15-2k",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr17_ar2k_camelbert_da_qwen3": {
+      "run": "SR17-2k",
+      "model": "camelbert_da_qwen3"
+    },
+    "sr15_ar2k_arbert_aya": {
+      "run": "SR15-2k",
+      "model": "arbert_aya"
+    },
+    "sr17_ar2k_arbert_aya": {
+      "run": "SR17-2k",
+      "model": "arbert_aya"
+    },
+    "sr15_ar2k_arbert_fanar": {
+      "run": "SR15-2k",
+      "model": "arbert_fanar"
+    },
+    "sr17_ar2k_arbert_fanar": {
+      "run": "SR17-2k",
+      "model": "arbert_fanar"
+    },
+    "sr15_ar2k_arbert_qwen3": {
+      "run": "SR15-2k",
+      "model": "arbert_qwen3"
+    },
+    "sr17_ar2k_arbert_qwen3": {
+      "run": "SR17-2k",
+      "model": "arbert_qwen3"
+    },
+    "sr15_ar2k_arbertv2_aya": {
+      "run": "SR15-2k",
+      "model": "arbertv2_aya"
+    },
+    "sr17_ar2k_arbertv2_aya": {
+      "run": "SR17-2k",
+      "model": "arbertv2_aya"
+    },
+    "sr15_ar2k_arbertv2_fanar": {
+      "run": "SR15-2k",
+      "model": "arbertv2_fanar"
+    },
+    "sr17_ar2k_arbertv2_fanar": {
+      "run": "SR17-2k",
+      "model": "arbertv2_fanar"
+    },
+    "sr15_ar2k_arbertv2_qwen3": {
+      "run": "SR15-2k",
+      "model": "arbertv2_qwen3"
+    },
+    "sr17_ar2k_arbertv2_qwen3": {
+      "run": "SR17-2k",
+      "model": "arbertv2_qwen3"
+    },
+    "sr15_ar2k_qwen3_aya": {
+      "run": "SR15-2k",
+      "model": "qwen3_aya"
+    },
+    "sr17_ar2k_qwen3_aya": {
+      "run": "SR17-2k",
+      "model": "qwen3_aya"
+    },
+    "sr15_ar2k_qwen3_fanar": {
+      "run": "SR15-2k",
+      "model": "qwen3_fanar"
+    },
+    "sr17_ar2k_qwen3_fanar": {
+      "run": "SR17-2k",
+      "model": "qwen3_fanar"
+    },
+    "sr15_ar2k_aya_qwen3": {
+      "run": "SR15-2k",
+      "model": "aya_qwen3"
+    },
+    "sr17_ar2k_aya_qwen3": {
+      "run": "SR17-2k",
+      "model": "aya_qwen3"
+    },
+    "sr15_ar2k_aya_fanar": {
+      "run": "SR15-2k",
+      "model": "aya_fanar"
+    },
+    "sr17_ar2k_aya_fanar": {
+      "run": "SR17-2k",
+      "model": "aya_fanar"
+    },
+    "sr15_ar2k_jais2_qwen3": {
+      "run": "SR15-2k",
+      "model": "jais2_qwen3"
+    },
+    "sr17_ar2k_jais2_qwen3": {
+      "run": "SR17-2k",
+      "model": "jais2_qwen3"
+    },
+    "sr15_ar2k_jais2_aya": {
+      "run": "SR15-2k",
+      "model": "jais2_aya"
+    },
+    "sr17_ar2k_jais2_aya": {
+      "run": "SR17-2k",
+      "model": "jais2_aya"
+    },
+    "sr15_ar2k_jais2_fanar": {
+      "run": "SR15-2k",
+      "model": "jais2_fanar"
+    },
+    "sr17_ar2k_jais2_fanar": {
+      "run": "SR17-2k",
+      "model": "jais2_fanar"
+    },
+    "sr15_ar2k_fanar_qwen3": {
+      "run": "SR15-2k",
+      "model": "fanar_qwen3"
+    },
+    "sr17_ar2k_fanar_qwen3": {
+      "run": "SR17-2k",
+      "model": "fanar_qwen3"
+    },
+    "sr15_ar2k_fanar_aya": {
+      "run": "SR15-2k",
+      "model": "fanar_aya"
+    },
+    "sr17_ar2k_fanar_aya": {
+      "run": "SR17-2k",
+      "model": "fanar_aya"
+    },
+    "sr15_ar2k_falcon_h1_qwen3": {
+      "run": "SR15-2k",
+      "model": "falcon_h1_qwen3"
+    },
+    "sr17_ar2k_falcon_h1_qwen3": {
+      "run": "SR17-2k",
+      "model": "falcon_h1_qwen3"
+    },
+    "sr15_ar2k_falcon_h1_aya": {
+      "run": "SR15-2k",
+      "model": "falcon_h1_aya"
+    },
+    "sr17_ar2k_falcon_h1_aya": {
+      "run": "SR17-2k",
+      "model": "falcon_h1_aya"
+    },
+    "sr15_ar2k_falcon_h1_fanar": {
+      "run": "SR15-2k",
+      "model": "falcon_h1_fanar"
+    },
+    "sr17_ar2k_falcon_h1_fanar": {
+      "run": "SR17-2k",
+      "model": "falcon_h1_fanar"
+    },
+    "sr01_ar2k_aya": {
+      "run": "SR01-2k",
+      "model": "aya"
+    },
+    "sr01_ar2k_falcon_h1": {
+      "run": "SR01-2k",
+      "model": "falcon_h1"
+    },
+    "sr01_ar2k_fanar": {
+      "run": "SR01-2k",
+      "model": "fanar"
+    },
+    "sr01_ar2k_jais2": {
+      "run": "SR01-2k",
+      "model": "jais2"
+    },
+    "sr01_ar2k_qwen3": {
+      "run": "SR01-2k",
+      "model": "qwen3"
+    },
+    "sr02_ar2k_aya_fanar": {
+      "run": "SR02-2k",
+      "model": "aya_fanar"
+    },
+    "sr02_ar2k_aya_qwen3": {
+      "run": "SR02-2k",
+      "model": "aya_qwen3"
+    },
+    "sr02_ar2k_falcon_h1_aya": {
+      "run": "SR02-2k",
+      "model": "falcon_h1_aya"
+    },
+    "sr02_ar2k_falcon_h1_fanar": {
+      "run": "SR02-2k",
+      "model": "falcon_h1_fanar"
+    },
+    "sr02_ar2k_falcon_h1_qwen3": {
+      "run": "SR02-2k",
+      "model": "falcon_h1_qwen3"
+    },
+    "sr02_ar2k_fanar_aya": {
+      "run": "SR02-2k",
+      "model": "fanar_aya"
+    },
+    "sr02_ar2k_fanar_qwen3": {
+      "run": "SR02-2k",
+      "model": "fanar_qwen3"
+    },
+    "sr02_ar2k_jais2_aya": {
+      "run": "SR02-2k",
+      "model": "jais2_aya"
+    },
+    "sr02_ar2k_jais2_fanar": {
+      "run": "SR02-2k",
+      "model": "jais2_fanar"
+    },
+    "sr02_ar2k_jais2_qwen3": {
+      "run": "SR02-2k",
+      "model": "jais2_qwen3"
+    },
+    "sr02_ar2k_qwen3_aya": {
+      "run": "SR02-2k",
+      "model": "qwen3_aya"
+    },
+    "sr02_ar2k_qwen3_fanar": {
+      "run": "SR02-2k",
+      "model": "qwen3_fanar"
+    }
+  }
+}

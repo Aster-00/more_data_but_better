@@ -1,0 +1,312 @@
+{
+  "_doc": "Plan of queue_steer_ar2k_pilot.sh (D-050). est_min from the SG01 generation speeds plus loading and scoring.",
+  "runs_dir": "results/sentiment/runs",
+  "logs_dir": "results/sentiment/logs",
+  "drives": [
+    "C:/Thesis",
+    "D:/Thesis",
+    "E:/Thesis"
+  ],
+  "rest": {
+    "file": "results/dialect/queue_steer_madar2k.last_rest",
+    "every_hours": 20,
+    "rest_hours": 1
+  },
+  "queues": [
+    {
+      "name": "ArSarcasm 2k steering pilots",
+      "log": "results/sentiment/queue_steer_ar2k_pilot.log",
+      "epochs": 3,
+      "runs": [
+        {
+          "run": "sv01_ar2k_aya_vectors",
+          "est_min": 4,
+          "done_file": "data/steering/sv01_ar2k_aya/meta.json"
+        },
+        {
+          "run": "sv01_ar2k_aya_neurons",
+          "est_min": 6,
+          "done_file": "data/steering/sv01_ar2k_aya_neurons_pertext/meta.json"
+        },
+        {
+          "run": "sv01_ar2k_fanar_vectors",
+          "est_min": 4,
+          "done_file": "data/steering/sv01_ar2k_fanar/meta.json"
+        },
+        {
+          "run": "sv01_ar2k_fanar_neurons",
+          "est_min": 6,
+          "done_file": "data/steering/sv01_ar2k_fanar_neurons_pertext/meta.json"
+        },
+        {
+          "run": "sv01_ar2k_qwen3_vectors",
+          "est_min": 4,
+          "done_file": "data/steering/sv01_ar2k_qwen3/meta.json"
+        },
+        {
+          "run": "sv01_ar2k_qwen3_neurons",
+          "est_min": 6,
+          "done_file": "data/steering/sv01_ar2k_qwen3_neurons_pertext/meta.json"
+        },
+        {
+          "run": "sv01_ar2k_aya_analysis",
+          "est_min": 5,
+          "done_file": "data/steering/sv01_ar2k_aya_neurons_pertext/neurons.json"
+        },
+        {
+          "run": "sv01_ar2k_fanar_analysis",
+          "est_min": 5,
+          "done_file": "data/steering/sv01_ar2k_fanar_neurons_pertext/neurons.json"
+        },
+        {
+          "run": "sv01_ar2k_qwen3_analysis",
+          "est_min": 5,
+          "done_file": "data/steering/sv01_ar2k_qwen3_neurons_pertext/neurons.json"
+        },
+        {
+          "run": "svm1_ar2k_aya_calib_a0.1",
+          "est_min": 6,
+          "done_file": "data/steering/svm1_ar2k_aya_alpha0.1/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 2
+          }
+        },
+        {
+          "run": "svm1_ar2k_aya_calib_a0.2",
+          "est_min": 5,
+          "done_file": "data/steering/svm1_ar2k_aya_alpha0.2/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 1
+          }
+        },
+        {
+          "run": "svm1_ar2k_aya_calib_a0.4",
+          "est_min": 5,
+          "done_file": "data/steering/svm1_ar2k_aya_alpha0.4/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 1
+          }
+        },
+        {
+          "run": "svm1_ar2k_aya_calib_a0.8",
+          "est_min": 5,
+          "done_file": "data/steering/svm1_ar2k_aya_alpha0.8/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 1
+          }
+        },
+        {
+          "run": "svm1_ar2k_aya_screen",
+          "est_min": 47,
+          "done_file": "data/steering/svm1_ar2k_aya_screen_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 25
+          }
+        },
+        {
+          "run": "svgp_ar2k_aya_a0.1",
+          "est_min": 18,
+          "done_file": "data/steering/svgp_ar2k_aya_alpha0.1/pilot_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 4
+          }
+        },
+        {
+          "run": "svgp_ar2k_aya_a0.2",
+          "est_min": 14,
+          "done_file": "data/steering/svgp_ar2k_aya_alpha0.2/pilot_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 3
+          }
+        },
+        {
+          "run": "svgp_ar2k_aya_a0.4",
+          "est_min": 14,
+          "done_file": "data/steering/svgp_ar2k_aya_alpha0.4/pilot_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 3
+          }
+        },
+        {
+          "run": "sng00_ar2k_aya",
+          "est_min": 26,
+          "done_file": "data/steering/sng00_ar2k_aya/summary.json",
+          "progress": {
+            "console": "(base|lape|random|ap)\\w*: \\d+ texts",
+            "total": 6
+          }
+        },
+        {
+          "run": "svm1_ar2k_fanar_calib_a0.1",
+          "est_min": 8,
+          "done_file": "data/steering/svm1_ar2k_fanar_alpha0.1/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 2
+          }
+        },
+        {
+          "run": "svm1_ar2k_fanar_calib_a0.2",
+          "est_min": 6,
+          "done_file": "data/steering/svm1_ar2k_fanar_alpha0.2/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 1
+          }
+        },
+        {
+          "run": "svm1_ar2k_fanar_calib_a0.4",
+          "est_min": 6,
+          "done_file": "data/steering/svm1_ar2k_fanar_alpha0.4/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 1
+          }
+        },
+        {
+          "run": "svm1_ar2k_fanar_calib_a0.8",
+          "est_min": 6,
+          "done_file": "data/steering/svm1_ar2k_fanar_alpha0.8/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 1
+          }
+        },
+        {
+          "run": "svm1_ar2k_fanar_screen",
+          "est_min": 96,
+          "done_file": "data/steering/svm1_ar2k_fanar_screen_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 33
+          }
+        },
+        {
+          "run": "svgp_ar2k_fanar_a0.1",
+          "est_min": 29,
+          "done_file": "data/steering/svgp_ar2k_fanar_alpha0.1/pilot_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 4
+          }
+        },
+        {
+          "run": "svgp_ar2k_fanar_a0.2",
+          "est_min": 23,
+          "done_file": "data/steering/svgp_ar2k_fanar_alpha0.2/pilot_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 3
+          }
+        },
+        {
+          "run": "svgp_ar2k_fanar_a0.4",
+          "est_min": 23,
+          "done_file": "data/steering/svgp_ar2k_fanar_alpha0.4/pilot_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 3
+          }
+        },
+        {
+          "run": "sng00_ar2k_fanar",
+          "est_min": 42,
+          "done_file": "data/steering/sng00_ar2k_fanar/summary.json",
+          "progress": {
+            "console": "(base|lape|random|ap)\\w*: \\d+ texts",
+            "total": 6
+          }
+        },
+        {
+          "run": "svm1_ar2k_qwen3_calib_a0.1",
+          "est_min": 7,
+          "done_file": "data/steering/svm1_ar2k_qwen3_alpha0.1/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 2
+          }
+        },
+        {
+          "run": "svm1_ar2k_qwen3_calib_a0.2",
+          "est_min": 5,
+          "done_file": "data/steering/svm1_ar2k_qwen3_alpha0.2/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 1
+          }
+        },
+        {
+          "run": "svm1_ar2k_qwen3_calib_a0.4",
+          "est_min": 5,
+          "done_file": "data/steering/svm1_ar2k_qwen3_alpha0.4/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 1
+          }
+        },
+        {
+          "run": "svm1_ar2k_qwen3_calib_a0.8",
+          "est_min": 5,
+          "done_file": "data/steering/svm1_ar2k_qwen3_alpha0.8/calib_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 1
+          }
+        },
+        {
+          "run": "svm1_ar2k_qwen3_screen",
+          "est_min": 57,
+          "done_file": "data/steering/svm1_ar2k_qwen3_screen_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 28
+          }
+        },
+        {
+          "run": "svgp_ar2k_qwen3_a0.1",
+          "est_min": 20,
+          "done_file": "data/steering/svgp_ar2k_qwen3_alpha0.1/pilot_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 4
+          }
+        },
+        {
+          "run": "svgp_ar2k_qwen3_a0.2",
+          "est_min": 16,
+          "done_file": "data/steering/svgp_ar2k_qwen3_alpha0.2/pilot_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 3
+          }
+        },
+        {
+          "run": "svgp_ar2k_qwen3_a0.4",
+          "est_min": 16,
+          "done_file": "data/steering/svgp_ar2k_qwen3_alpha0.4/pilot_done",
+          "progress": {
+            "console": "layer \\d+: \\d+ texts",
+            "total": 3
+          }
+        },
+        {
+          "run": "sng00_ar2k_qwen3",
+          "est_min": 29,
+          "done_file": "data/steering/sng00_ar2k_qwen3/summary.json",
+          "progress": {
+            "console": "(base|lape|random|ap)\\w*: \\d+ texts",
+            "total": 6
+          }
+        }
+      ]
+    }
+  ]
+}

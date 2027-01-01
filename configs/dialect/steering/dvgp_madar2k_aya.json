@@ -1,0 +1,53 @@
+{
+  "run_name": "dvgp_madar2k_aya",
+  "stage": "pilot",
+  "generator": "CohereLabs/aya-expanse-8b",
+  "cache_dir": "D:/Thesis/models",
+  "quantization": "nf4",
+  "varieties": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "sentiments": [
+    "any"
+  ],
+  "classes": [
+    "EGY",
+    "GLF",
+    "IRQ",
+    "LEV",
+    "MGH"
+  ],
+  "seed": 42,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 48,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "judge_corpus": "MADAR",
+  "per_cell": 100,
+  "vectors": "data/steering/dv01_madar2k_aya/vectors.pt",
+  "mode": "per_dialect",
+  "strength": "equal",
+  "alpha": null,
+  "token_budget": null,
+  "condition": "open",
+  "skip_layers": [],
+  "kl": {
+    "prompts": "prompts/dialect/kl_neutral_madar_v1.json",
+    "mode": "add",
+    "max_kl": 0.1
+  },
+  "template": "prompts/dialect/open_madar_v1.json",
+  "with_label": true,
+  "layers": [],
+  "output_dir": "data/steering/dvgp_madar2k_aya",
+  "_notes": "D-049. Vectors / neurons from the 2,000 real texts (DV01-2k); sampling and batch size of DG01; judge = the DR01 MARBERT seeds of the dialect quality rows. With-label vector pilot (prompt names the region + vector; the trained condition), 500 texts per cell (100 per region); layers from the screen (command line), alpha 0.1 / 0.2 / 0.4."
+}

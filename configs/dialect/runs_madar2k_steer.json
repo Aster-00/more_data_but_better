@@ -1,0 +1,498 @@
+{
+  "_doc": "Registry of the steered MADAR 2k runs (D-049), read by src.evaluation.summarize_dialect_runs --registry configs/dialect/runs_madar2k_steer.json. Separate from runs_madar2kdev.json so that the Holm adjustment of the DR01-DR06 comparisons stays as reported; DR01-2k and DR02-2k are the same finished runs. The four comparisons were fixed before training.",
+  "folder_pattern": "^dr0[1278]_madar2kdev_",
+  "out_name": "madar2k_steering_summary",
+  "title": "MADAR MA1, 2,000 real training texts: vector- and neuron-steered sets",
+  "data_note": "Real data, dev, test and recipe as in `madar2k_summary.md` (D-045). Steered sets (D-049): 1,080 texts per generator, 216 per region, DG01 prompt. DG01 here is the 25% subset of the 8,000-text run's set. DNG01 uses LAPE x2 for all generators; for Fanar and Qwen3 this setting was over the pilot's unknown-word limit (+6.2 and +5.7 points, limit +5).",
+  "baseline": "DR01-2k",
+  "model_table_note": "Dev chose the epoch, so dev scores are optimistic; test chose nothing.",
+  "runs": {
+    "DR01-2k": "Real only (condition 1): the balanced 2,000-text subset of MA1 train (400 per region, seed 42; data/processed/dialect/madar_train_2000.jsonl). 7 BERTs and 5 LLM classifiers, recipes of DR01 but epoch by dev macro F1, seeds 42/43/44.",
+    "DR02-2k": "Real (2,000) + a stratified 25% of DR02's DG01 set (open zero-shot; 1,080 texts = 0.54 x real, 216 per region) of one generator. 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only, never on their own generator's set.",
+    "DR07-2k": "Real (2,000) + DVG01-2k (DG01 prompt + region vector at the piloted layer and alpha; 1,080 texts) of one generator. 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only, never on their own generator's set.",
+    "DR08-2k": "Real (2,000) + DNG01-2k (DG01 prompt + LAPE neurons of the asked region x2; 1,080 texts) of one generator. 7 BERTs x seeds 42/43/44; LLM classifiers seed 42 only, never on their own generator's set. Fanar and Qwen3 are over the pilot's unknown-word limit."
+  },
+  "run_data": {
+    "DR02-2k": {
+      "generation": "DG01",
+      "compare_to": "DR01-2k"
+    },
+    "DR07-2k": {
+      "generation": "DVG01",
+      "compare_to": "DR02-2k"
+    },
+    "DR08-2k": {
+      "generation": "DNG01",
+      "compare_to": "DR02-2k"
+    }
+  },
+  "not_results": [],
+  "comparisons": [
+    {
+      "a": "DR07-2k",
+      "b": "DR02-2k",
+      "question": "Vector steering vs the same prompt unsteered, same size: better data at equal quantity? (main)"
+    },
+    {
+      "a": "DR08-2k",
+      "b": "DR02-2k",
+      "question": "Neuron steering vs the same prompt unsteered, same size: better data at equal quantity? (main)"
+    },
+    {
+      "a": "DR07-2k",
+      "b": "DR01-2k",
+      "question": "Does the vector-steered set help over real only?"
+    },
+    {
+      "a": "DR08-2k",
+      "b": "DR01-2k",
+      "question": "Does the neuron-steered set help over real only?"
+    }
+  ],
+  "members": {
+    "dr01_madar2kdev_arabertv02_twitter": {
+      "run": "DR01-2k",
+      "model": "arabertv02_twitter"
+    },
+    "dr01_madar2kdev_arbert": {
+      "run": "DR01-2k",
+      "model": "arbert"
+    },
+    "dr01_madar2kdev_arbertv2": {
+      "run": "DR01-2k",
+      "model": "arbertv2"
+    },
+    "dr01_madar2kdev_camelbert_da": {
+      "run": "DR01-2k",
+      "model": "camelbert_da"
+    },
+    "dr01_madar2kdev_camelbert_mix": {
+      "run": "DR01-2k",
+      "model": "camelbert_mix"
+    },
+    "dr01_madar2kdev_marbert": {
+      "run": "DR01-2k",
+      "model": "marbert"
+    },
+    "dr01_madar2kdev_marbertv2": {
+      "run": "DR01-2k",
+      "model": "marbertv2"
+    },
+    "dr02_madar2kdev_arabertv02_twitter_aya": {
+      "run": "DR02-2k",
+      "model": "arabertv02_twitter_aya"
+    },
+    "dr02_madar2kdev_arabertv02_twitter_fanar": {
+      "run": "DR02-2k",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "dr02_madar2kdev_arabertv02_twitter_qwen3": {
+      "run": "DR02-2k",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "dr02_madar2kdev_arbert_aya": {
+      "run": "DR02-2k",
+      "model": "arbert_aya"
+    },
+    "dr02_madar2kdev_arbert_fanar": {
+      "run": "DR02-2k",
+      "model": "arbert_fanar"
+    },
+    "dr02_madar2kdev_arbert_qwen3": {
+      "run": "DR02-2k",
+      "model": "arbert_qwen3"
+    },
+    "dr02_madar2kdev_arbertv2_aya": {
+      "run": "DR02-2k",
+      "model": "arbertv2_aya"
+    },
+    "dr02_madar2kdev_arbertv2_fanar": {
+      "run": "DR02-2k",
+      "model": "arbertv2_fanar"
+    },
+    "dr02_madar2kdev_arbertv2_qwen3": {
+      "run": "DR02-2k",
+      "model": "arbertv2_qwen3"
+    },
+    "dr02_madar2kdev_camelbert_da_aya": {
+      "run": "DR02-2k",
+      "model": "camelbert_da_aya"
+    },
+    "dr02_madar2kdev_camelbert_da_fanar": {
+      "run": "DR02-2k",
+      "model": "camelbert_da_fanar"
+    },
+    "dr02_madar2kdev_camelbert_da_qwen3": {
+      "run": "DR02-2k",
+      "model": "camelbert_da_qwen3"
+    },
+    "dr02_madar2kdev_camelbert_mix_aya": {
+      "run": "DR02-2k",
+      "model": "camelbert_mix_aya"
+    },
+    "dr02_madar2kdev_camelbert_mix_fanar": {
+      "run": "DR02-2k",
+      "model": "camelbert_mix_fanar"
+    },
+    "dr02_madar2kdev_camelbert_mix_qwen3": {
+      "run": "DR02-2k",
+      "model": "camelbert_mix_qwen3"
+    },
+    "dr02_madar2kdev_marbert_aya": {
+      "run": "DR02-2k",
+      "model": "marbert_aya"
+    },
+    "dr02_madar2kdev_marbert_fanar": {
+      "run": "DR02-2k",
+      "model": "marbert_fanar"
+    },
+    "dr02_madar2kdev_marbert_qwen3": {
+      "run": "DR02-2k",
+      "model": "marbert_qwen3"
+    },
+    "dr02_madar2kdev_marbertv2_aya": {
+      "run": "DR02-2k",
+      "model": "marbertv2_aya"
+    },
+    "dr02_madar2kdev_marbertv2_fanar": {
+      "run": "DR02-2k",
+      "model": "marbertv2_fanar"
+    },
+    "dr02_madar2kdev_marbertv2_qwen3": {
+      "run": "DR02-2k",
+      "model": "marbertv2_qwen3"
+    },
+    "dr07_madar2kdev_marbertv2_aya": {
+      "run": "DR07-2k",
+      "model": "marbertv2_aya"
+    },
+    "dr07_madar2kdev_marbertv2_fanar": {
+      "run": "DR07-2k",
+      "model": "marbertv2_fanar"
+    },
+    "dr07_madar2kdev_marbertv2_qwen3": {
+      "run": "DR07-2k",
+      "model": "marbertv2_qwen3"
+    },
+    "dr07_madar2kdev_arabertv02_twitter_aya": {
+      "run": "DR07-2k",
+      "model": "arabertv02_twitter_aya"
+    },
+    "dr07_madar2kdev_arabertv02_twitter_fanar": {
+      "run": "DR07-2k",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "dr07_madar2kdev_arabertv02_twitter_qwen3": {
+      "run": "DR07-2k",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "dr07_madar2kdev_marbert_aya": {
+      "run": "DR07-2k",
+      "model": "marbert_aya"
+    },
+    "dr07_madar2kdev_marbert_fanar": {
+      "run": "DR07-2k",
+      "model": "marbert_fanar"
+    },
+    "dr07_madar2kdev_marbert_qwen3": {
+      "run": "DR07-2k",
+      "model": "marbert_qwen3"
+    },
+    "dr07_madar2kdev_camelbert_mix_aya": {
+      "run": "DR07-2k",
+      "model": "camelbert_mix_aya"
+    },
+    "dr07_madar2kdev_camelbert_mix_fanar": {
+      "run": "DR07-2k",
+      "model": "camelbert_mix_fanar"
+    },
+    "dr07_madar2kdev_camelbert_mix_qwen3": {
+      "run": "DR07-2k",
+      "model": "camelbert_mix_qwen3"
+    },
+    "dr07_madar2kdev_camelbert_da_aya": {
+      "run": "DR07-2k",
+      "model": "camelbert_da_aya"
+    },
+    "dr07_madar2kdev_camelbert_da_fanar": {
+      "run": "DR07-2k",
+      "model": "camelbert_da_fanar"
+    },
+    "dr07_madar2kdev_camelbert_da_qwen3": {
+      "run": "DR07-2k",
+      "model": "camelbert_da_qwen3"
+    },
+    "dr07_madar2kdev_arbert_aya": {
+      "run": "DR07-2k",
+      "model": "arbert_aya"
+    },
+    "dr07_madar2kdev_arbert_fanar": {
+      "run": "DR07-2k",
+      "model": "arbert_fanar"
+    },
+    "dr07_madar2kdev_arbert_qwen3": {
+      "run": "DR07-2k",
+      "model": "arbert_qwen3"
+    },
+    "dr07_madar2kdev_arbertv2_aya": {
+      "run": "DR07-2k",
+      "model": "arbertv2_aya"
+    },
+    "dr07_madar2kdev_arbertv2_fanar": {
+      "run": "DR07-2k",
+      "model": "arbertv2_fanar"
+    },
+    "dr07_madar2kdev_arbertv2_qwen3": {
+      "run": "DR07-2k",
+      "model": "arbertv2_qwen3"
+    },
+    "dr08_madar2kdev_marbertv2_aya": {
+      "run": "DR08-2k",
+      "model": "marbertv2_aya"
+    },
+    "dr08_madar2kdev_marbertv2_fanar": {
+      "run": "DR08-2k",
+      "model": "marbertv2_fanar"
+    },
+    "dr08_madar2kdev_marbertv2_qwen3": {
+      "run": "DR08-2k",
+      "model": "marbertv2_qwen3"
+    },
+    "dr08_madar2kdev_arabertv02_twitter_aya": {
+      "run": "DR08-2k",
+      "model": "arabertv02_twitter_aya"
+    },
+    "dr08_madar2kdev_arabertv02_twitter_fanar": {
+      "run": "DR08-2k",
+      "model": "arabertv02_twitter_fanar"
+    },
+    "dr08_madar2kdev_arabertv02_twitter_qwen3": {
+      "run": "DR08-2k",
+      "model": "arabertv02_twitter_qwen3"
+    },
+    "dr08_madar2kdev_marbert_aya": {
+      "run": "DR08-2k",
+      "model": "marbert_aya"
+    },
+    "dr08_madar2kdev_marbert_fanar": {
+      "run": "DR08-2k",
+      "model": "marbert_fanar"
+    },
+    "dr08_madar2kdev_marbert_qwen3": {
+      "run": "DR08-2k",
+      "model": "marbert_qwen3"
+    },
+    "dr08_madar2kdev_camelbert_mix_aya": {
+      "run": "DR08-2k",
+      "model": "camelbert_mix_aya"
+    },
+    "dr08_madar2kdev_camelbert_mix_fanar": {
+      "run": "DR08-2k",
+      "model": "camelbert_mix_fanar"
+    },
+    "dr08_madar2kdev_camelbert_mix_qwen3": {
+      "run": "DR08-2k",
+      "model": "camelbert_mix_qwen3"
+    },
+    "dr08_madar2kdev_camelbert_da_aya": {
+      "run": "DR08-2k",
+      "model": "camelbert_da_aya"
+    },
+    "dr08_madar2kdev_camelbert_da_fanar": {
+      "run": "DR08-2k",
+      "model": "camelbert_da_fanar"
+    },
+    "dr08_madar2kdev_camelbert_da_qwen3": {
+      "run": "DR08-2k",
+      "model": "camelbert_da_qwen3"
+    },
+    "dr08_madar2kdev_arbert_aya": {
+      "run": "DR08-2k",
+      "model": "arbert_aya"
+    },
+    "dr08_madar2kdev_arbert_fanar": {
+      "run": "DR08-2k",
+      "model": "arbert_fanar"
+    },
+    "dr08_madar2kdev_arbert_qwen3": {
+      "run": "DR08-2k",
+      "model": "arbert_qwen3"
+    },
+    "dr08_madar2kdev_arbertv2_aya": {
+      "run": "DR08-2k",
+      "model": "arbertv2_aya"
+    },
+    "dr08_madar2kdev_arbertv2_fanar": {
+      "run": "DR08-2k",
+      "model": "arbertv2_fanar"
+    },
+    "dr08_madar2kdev_arbertv2_qwen3": {
+      "run": "DR08-2k",
+      "model": "arbertv2_qwen3"
+    },
+    "dr07_madar2kdev_qwen3_aya": {
+      "run": "DR07-2k",
+      "model": "qwen3_aya"
+    },
+    "dr08_madar2kdev_qwen3_aya": {
+      "run": "DR08-2k",
+      "model": "qwen3_aya"
+    },
+    "dr07_madar2kdev_qwen3_fanar": {
+      "run": "DR07-2k",
+      "model": "qwen3_fanar"
+    },
+    "dr08_madar2kdev_qwen3_fanar": {
+      "run": "DR08-2k",
+      "model": "qwen3_fanar"
+    },
+    "dr07_madar2kdev_aya_fanar": {
+      "run": "DR07-2k",
+      "model": "aya_fanar"
+    },
+    "dr08_madar2kdev_aya_fanar": {
+      "run": "DR08-2k",
+      "model": "aya_fanar"
+    },
+    "dr07_madar2kdev_aya_qwen3": {
+      "run": "DR07-2k",
+      "model": "aya_qwen3"
+    },
+    "dr08_madar2kdev_aya_qwen3": {
+      "run": "DR08-2k",
+      "model": "aya_qwen3"
+    },
+    "dr07_madar2kdev_jais2_aya": {
+      "run": "DR07-2k",
+      "model": "jais2_aya"
+    },
+    "dr08_madar2kdev_jais2_aya": {
+      "run": "DR08-2k",
+      "model": "jais2_aya"
+    },
+    "dr07_madar2kdev_jais2_fanar": {
+      "run": "DR07-2k",
+      "model": "jais2_fanar"
+    },
+    "dr08_madar2kdev_jais2_fanar": {
+      "run": "DR08-2k",
+      "model": "jais2_fanar"
+    },
+    "dr07_madar2kdev_jais2_qwen3": {
+      "run": "DR07-2k",
+      "model": "jais2_qwen3"
+    },
+    "dr08_madar2kdev_jais2_qwen3": {
+      "run": "DR08-2k",
+      "model": "jais2_qwen3"
+    },
+    "dr07_madar2kdev_fanar_aya": {
+      "run": "DR07-2k",
+      "model": "fanar_aya"
+    },
+    "dr08_madar2kdev_fanar_aya": {
+      "run": "DR08-2k",
+      "model": "fanar_aya"
+    },
+    "dr07_madar2kdev_fanar_qwen3": {
+      "run": "DR07-2k",
+      "model": "fanar_qwen3"
+    },
+    "dr08_madar2kdev_fanar_qwen3": {
+      "run": "DR08-2k",
+      "model": "fanar_qwen3"
+    },
+    "dr07_madar2kdev_falcon_h1_aya": {
+      "run": "DR07-2k",
+      "model": "falcon_h1_aya"
+    },
+    "dr08_madar2kdev_falcon_h1_aya": {
+      "run": "DR08-2k",
+      "model": "falcon_h1_aya"
+    },
+    "dr07_madar2kdev_falcon_h1_fanar": {
+      "run": "DR07-2k",
+      "model": "falcon_h1_fanar"
+    },
+    "dr08_madar2kdev_falcon_h1_fanar": {
+      "run": "DR08-2k",
+      "model": "falcon_h1_fanar"
+    },
+    "dr07_madar2kdev_falcon_h1_qwen3": {
+      "run": "DR07-2k",
+      "model": "falcon_h1_qwen3"
+    },
+    "dr08_madar2kdev_falcon_h1_qwen3": {
+      "run": "DR08-2k",
+      "model": "falcon_h1_qwen3"
+    },
+    "dr01_madar2kdev_aya": {
+      "run": "DR01-2k",
+      "model": "aya"
+    },
+    "dr01_madar2kdev_falcon_h1": {
+      "run": "DR01-2k",
+      "model": "falcon_h1"
+    },
+    "dr01_madar2kdev_fanar": {
+      "run": "DR01-2k",
+      "model": "fanar"
+    },
+    "dr01_madar2kdev_jais2": {
+      "run": "DR01-2k",
+      "model": "jais2"
+    },
+    "dr01_madar2kdev_qwen3": {
+      "run": "DR01-2k",
+      "model": "qwen3"
+    },
+    "dr02_madar2kdev_aya_fanar": {
+      "run": "DR02-2k",
+      "model": "aya_fanar"
+    },
+    "dr02_madar2kdev_aya_qwen3": {
+      "run": "DR02-2k",
+      "model": "aya_qwen3"
+    },
+    "dr02_madar2kdev_falcon_h1_aya": {
+      "run": "DR02-2k",
+      "model": "falcon_h1_aya"
+    },
+    "dr02_madar2kdev_falcon_h1_fanar": {
+      "run": "DR02-2k",
+      "model": "falcon_h1_fanar"
+    },
+    "dr02_madar2kdev_falcon_h1_qwen3": {
+      "run": "DR02-2k",
+      "model": "falcon_h1_qwen3"
+    },
+    "dr02_madar2kdev_fanar_aya": {
+      "run": "DR02-2k",
+      "model": "fanar_aya"
+    },
+    "dr02_madar2kdev_fanar_qwen3": {
+      "run": "DR02-2k",
+      "model": "fanar_qwen3"
+    },
+    "dr02_madar2kdev_jais2_aya": {
+      "run": "DR02-2k",
+      "model": "jais2_aya"
+    },
+    "dr02_madar2kdev_jais2_fanar": {
+      "run": "DR02-2k",
+      "model": "jais2_fanar"
+    },
+    "dr02_madar2kdev_jais2_qwen3": {
+      "run": "DR02-2k",
+      "model": "jais2_qwen3"
+    },
+    "dr02_madar2kdev_qwen3_aya": {
+      "run": "DR02-2k",
+      "model": "qwen3_aya"
+    },
+    "dr02_madar2kdev_qwen3_fanar": {
+      "run": "DR02-2k",
+      "model": "qwen3_fanar"
+    }
+  }
+}
